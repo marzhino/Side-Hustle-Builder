@@ -50,7 +50,7 @@ export async function ask(env, { system, messages, json = false, maxTokens = 200
     try {
       const text = await fn(env, { system, messages, json, maxTokens });
       if (text && text.trim()) return { text, source: name, tried };
-    } catch (e) { console.log('AI failed', name, e.message); tried.push(e.message); }
+    } catch (e) { console.log('AI failed', name, e.message); tried.push(name + ': ' + e.message); }
   }
   throw new Error('no-ai');
 }
