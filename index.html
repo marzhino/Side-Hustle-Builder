@@ -69,7 +69,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 <label for="avoid"><span>I won't do <span style="font-weight:400;color:var(--soft)">(optional)</span></span><input class="blank" id="avoid" placeholder="e.g. selling on camera" autocomplete="off"></label>
 </div>
 <div class="sign">
-<small>Plans are written by AI and can be wrong. Check prices and rules before you spend money. Don't type private details: what you enter is sent to Google's Gemini to write the plan.</small>
+<small>Plans are written by AI and can be wrong. Check prices and rules before you spend money. Don't type private details: what you enter is sent to an AI service (Claude, or Google's Gemini as a backup) to write the plan.</small>
 <button class="go" id="go" type="submit">Build my plan</button>
 </div>
 <p class="err" id="err" role="alert"></p>
@@ -223,6 +223,7 @@ function show(p,fromLog){
  const html=`<article class="pl">
  <div class="stamp">${fromLog?'From your log':'Plan ready'}</div>
  <div class="ph"><h2>${esc(p.name)}</h2><p>${esc(p.oneLiner)}</p></div>
+ ${p.source==='library'?'<div class="sec in" style="background:color-mix(in srgb,var(--line) 30%,transparent)"><p>Our AI was busy, so this is a quick plan from our built-in library. Try again later for a fully personal one.</p></div>':''}
  <div class="figs"><div><b>${fmtP(p.target)}</b><span>a month, the target</span></div><div><b>${esc(p.unitsNeeded||'')}</b><span>sales or clients needed</span></div><div><b>${esc(hit?hit.m:'Month 18+')}</b><span>when you could hit it</span></div></div>
  <div class="sec"><h3>What you sell</h3><p>${esc(p.whatYouSell)}</p><p style="margin-top:10px"><b>Who buys:</b> ${esc(p.whoBuys)}</p></div>
  <div class="sec"><h3>The prices</h3><div class="scroll"><table><thead><tr><th>What</th><th>Price</th><th>Why</th></tr></thead><tbody>${(p.prices||[]).map(x=>`<tr><td>${esc(x.item)}</td><td class="n">${esc(x.price)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div></div>
@@ -261,6 +262,7 @@ $('f').addEventListener('submit',async e=>{
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.plan)throw new Error(d.error||'The plan could not be built. Try again in a minute.');
   d.plan.cur=input.cur;
+  d.plan.source=d.source;
   const l=store.get();l.unshift({at:Date.now(),input,plan:d.plan});store.set(l);drawLog();
   loading(false);show(d.plan);
  }catch(err){loading(false);$('err').textContent=err.message}

@@ -1,11 +1,11 @@
-import { gemini, reply, clip } from './_gemini.js';
+import { ask, reply, clip } from './_ai.js';
 
 export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return reply({ error: 'Something went wrong. Try again.' }, 400); }
   const msgs = (Array.isArray(body?.messages) ? body.messages : []).slice(-10)
-    .map(m => ({ role: m.role === 'model' ? 'model' : 'user', parts: [{ text: clip(m.text, 1500) }] }))
-    .filter(m => m.parts[0].text);
+    .map(m => ({ role: m.role === 'model' ? 'model' : 'user', text: clip(m.text, 1500) }))
+    .filter(m => m.text);
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return reply({ error: 'Type a question first.' }, 400);
 
   const plan = body?.plan ? clip(JSON.stringify(body.plan), 4000) : 'none yet';
@@ -17,9 +17,9 @@ Their current plan: ${plan}
 Their recent log: ${log}`;
 
   try {
-    const text = await gemini(env, msgs, { system });
+    const { text } = await ask(env, { system, messages: msgs, maxTokens: 600 });
     return reply({ reply: text.trim() });
   } catch (e) {
-    return reply({ error: e.message }, 503);
+    return reply({ reply: 'The help chat is busy right now. Quick tips: fill in every blank on the cheque, be specific about your past jobs, then press Build my plan. Your plans are saved under Your log at the top. Try asking me again in a minute.' });
   }
 }

@@ -1,4 +1,5 @@
-import { gemini, reply, clip } from './_gemini.js';
+import { ask, parseJSON, reply, clip } from './_ai.js';
+import { libraryPlan } from './_library.js';
 
 export async function onRequestPost({ request, env }) {
   let body;
@@ -39,13 +40,15 @@ How to answer:
 Return JSON only, exactly this shape:
 {"name":"short business name","oneLiner":"one sentence","whatYouSell":"2-4 sentences","whoBuys":"one sentence","prices":[{"item":"","price":"${sym.trim()}...","note":"short reason"}],"unitsNeeded":"e.g. 34 clients","maths":"2-3 sentences with the sums and hours","target":${target},"ramp":[{"m":"Month 1","v":0},{"m":"Month 3","v":0},{"m":"Month 6","v":0},{"m":"Month 12","v":0},{"m":"Month 18","v":0}],"days":["7 short first-week actions, one per day"],"week":"one sentence weekly routine","tools":["free tools"],"straightAnswer":"honest 2-4 sentences"}`;
 
+  const usedNames = (Array.isArray(body?.history) ? body.history : []).map(h => clip(h.name, 60));
   try {
-    const text = await gemini(env, [{ role: 'user', parts: [{ text: prompt }] }], { json: true });
-    let plan;
-    try { plan = JSON.parse(text.replace(/^```(json)?|```$/g, '').trim()); } catch { return reply({ error: 'The plan came back garbled. Try again.' }, 502); }
+    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 2500 });
+    const plan = parseJSON(text);
+    if (!plan || !plan.name) throw new Error('bad plan');
     plan.target = +plan.target || target;
-    return reply({ plan });
+    return reply({ plan, source });
   } catch (e) {
-    return reply({ error: e.message }, 503);
+    const plan = libraryPlan({ cur, sym, money, hours, target, skills: i.skills || '', avoid: i.avoid || '', usedNames });
+    return reply({ plan, source: 'library' });
   }
 }
