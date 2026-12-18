@@ -80,7 +80,7 @@ export function libraryPlan({ cur, sym, money, hours, target, skills, avoid, use
   const per = i.monthly ? '/month' : ` per ${i.unit}`;
   return {
     name: i.name,
-    oneLiner: i.sell.split('. ')[0] + '.',
+    oneLiner: i.sell.split('. ')[0].replace(/\.$/, '') + '.',
     whatYouSell: i.sell + (i.cost ? ` Starting kit costs about ${f(i.cost * lvl)}; pay for it from your first job.` : ' You can start with no money.'),
     whoBuys: i.who,
     prices: [
