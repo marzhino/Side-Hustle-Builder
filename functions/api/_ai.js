@@ -17,7 +17,7 @@ async function claude(env, { system, messages, maxTokens }) {
       messages: messages.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.text })),
     }),
   });
-  if (!r.ok) throw new Error('claude ' + r.status);
+  if (!r.ok) { let t=''; try { t=(await r.json())?.error?.type||''; } catch {} throw new Error('claude ' + r.status + ' ' + t); }
   const d = await r.json();
   return (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
 }
@@ -40,15 +40,15 @@ async function gemini(env, { system, messages, json }) {
 }
 
 // Returns { text, source } or throws if no AI answered.
-export async function ask(env, { system, messages, json = false, maxTokens = 2000 }) {
+export async function ask(env, { system, messages, json = false, maxTokens = 2000 }, tried = []) {
   const order = [];
   if (env.ANTHROPIC_API_KEY) order.push(['claude', claude]);
   if (env.GEMINI_API_KEY) order.push(['gemini', gemini]);
   for (const [name, fn] of order) {
     try {
       const text = await fn(env, { system, messages, json, maxTokens });
-      if (text && text.trim()) return { text, source: name };
-    } catch (e) { console.log('AI failed', name, e.message); }
+      if (text && text.trim()) return { text, source: name, tried };
+    } catch (e) { console.log('AI failed', name, e.message); tried.push(e.message); }
   }
   throw new Error('no-ai');
 }

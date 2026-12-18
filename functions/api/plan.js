@@ -41,14 +41,15 @@ Return JSON only, exactly this shape:
 {"name":"short business name","oneLiner":"one sentence","whatYouSell":"2-4 sentences","whoBuys":"one sentence","prices":[{"item":"","price":"${sym.trim()}...","note":"short reason"}],"unitsNeeded":"e.g. 34 clients","maths":"2-3 sentences with the sums and hours","target":${target},"ramp":[{"m":"Month 1","v":0},{"m":"Month 3","v":0},{"m":"Month 6","v":0},{"m":"Month 12","v":0},{"m":"Month 18","v":0}],"days":["7 short first-week actions, one per day"],"week":"one sentence weekly routine","tools":["free tools"],"straightAnswer":"honest 2-4 sentences"}`;
 
   const usedNames = (Array.isArray(body?.history) ? body.history : []).map(h => clip(h.name, 60));
+  const tried = [];
   try {
-    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 2500 });
+    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 2500 }, tried);
     const plan = parseJSON(text);
     if (!plan || !plan.name) throw new Error('bad plan');
     plan.target = +plan.target || target;
-    return reply({ plan, source });
+    return reply({ plan, source, tried });
   } catch (e) {
     const plan = libraryPlan({ cur, sym, money, hours, target, skills: i.skills || '', avoid: i.avoid || '', usedNames });
-    return reply({ plan, source: 'library' });
+    return reply({ plan, source: 'library', tried });
   }
 }
