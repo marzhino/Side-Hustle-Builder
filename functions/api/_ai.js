@@ -9,7 +9,7 @@
 async function claude(env, { system, messages, maxTokens }) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+    headers: { 'content-type': 'application/json', 'x-api-key': String(env.ANTHROPIC_API_KEY).trim(), 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({
       model: env.CLAUDE_MODEL || 'claude-haiku-5-5',
       max_tokens: maxTokens,
@@ -31,7 +31,7 @@ async function gemini(env, { system, messages, json }) {
   if (system) body.systemInstruction = { parts: [{ text: system }] };
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': String(env.GEMINI_API_KEY).trim() },
     body: JSON.stringify(body),
   });
   if (!r.ok) throw new Error('gemini ' + r.status);
