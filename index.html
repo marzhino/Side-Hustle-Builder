@@ -41,7 +41,9 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 .cheque{position:relative;background:var(--card);border:2px solid var(--ink);padding:clamp(18px,4vw,40px);overflow:hidden}
 .cheque::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background:repeating-radial-gradient(circle at 85% 120%,transparent 0 10px,var(--line) 10px 11px),repeating-linear-gradient(115deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px)}
 .cheque>*{position:relative}
-.ctop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:18px}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:18px}
+.curl{display:flex;align-items:center;gap:6px}
+#cur{font-size:16px;padding:6px 8px;border:1.5px solid var(--ink);background:var(--card);border-radius:0;min-height:40px}
 .sentence{font-size:clamp(22px,3.4vw,36px);font-weight:700;font-stretch:85%;line-height:1.75;margin:0}
 .blank{font-family:Caveat,cursive;font-size:1.25em;font-weight:700;color:var(--pen);background:transparent;border:0;border-bottom:2.5px solid var(--ink);padding:0 4px;text-align:center;line-height:1.1;border-radius:0;transition:border-color .2s}
 .blank:focus{outline:none;border-bottom-color:var(--stamp)}
@@ -59,11 +61,11 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 </style>
 <main class="wrap">
 <form class="cheque" id="f" novalidate>
-<div class="ctop"><span>Pay to: your side business</span><span id="today"></span></div>
-<p class="sentence">I have £<input class="blank w3" id="money" inputmode="numeric" placeholder="0" aria-label="Money you have to start, in pounds" autocomplete="off">, <input class="blank w2" id="hours" inputmode="decimal" placeholder="3" aria-label="Free hours a day" autocomplete="off"> hours a day. Build me a £<input class="blank w4" id="target" inputmode="numeric" placeholder="9000" aria-label="Monthly income target, in pounds" autocomplete="off">/month side business from this.</p>
+<div class="ctop"><span>Pay to: your side business</span><label class="curl">Currency <select id="cur" aria-label="Currency"></select></label><span id="today"></span></div>
+<p class="sentence">I have <span class="sym">£</span><input class="blank w3" id="money" inputmode="numeric" placeholder="0" aria-label="Money you have to start, " autocomplete="off">, <input class="blank w2" id="hours" inputmode="decimal" placeholder="3" aria-label="Free hours a day" autocomplete="off"> hours a day. Build me a <span class="sym">£</span><input class="blank w4" id="target" inputmode="numeric" placeholder="9000" aria-label="Monthly income target" autocomplete="off">/month side business from this.</p>
 <div class="more">
 <label for="skills">I'm good at, or I've worked as<input class="blank" id="skills" placeholder="e.g. driving, customer service" autocomplete="off"></label>
-<label for="place">I live in<input class="blank" id="place" placeholder="e.g. Croydon" autocomplete="off"></label>
+<label for="place">I live in<input class="blank" id="place" placeholder="e.g. Toronto, Lagos or Leeds" autocomplete="off"></label>
 <label for="avoid"><span>I won't do <span style="font-weight:400;color:var(--soft)">(optional)</span></span><input class="blank" id="avoid" placeholder="e.g. selling on camera" autocomplete="off"></label>
 </div>
 <div class="sign">
@@ -171,13 +173,23 @@ ol,ul{margin:0;padding-left:22px}li{margin:5px 0}
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=v=>{const n=parseFloat(String(v).replace(/[£,\s]/g,''));return isFinite(n)?n:NaN};
-const gbp=n=>isFinite(+n)?'£'+Math.round(+n).toLocaleString('en-GB'):esc(n);
+const num=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isFinite(n)?n:NaN};
+const CUR=[['GBP','£','UK'],['USD','$','United States'],['EUR','€','Euro area'],['CAD','$','Canada'],['AUD','$','Australia'],['NZD','$','New Zealand'],['NGN','₦','Nigeria'],['GHS','₵','Ghana'],['KES','KSh','Kenya'],['ZAR','R','South Africa'],['INR','₹','India'],['PKR','Rs','Pakistan'],['AED','AED ','UAE'],['JMD','J$','Jamaica'],['XCD','EC$','Eastern Caribbean']];
+const REG={GB:'GBP',US:'USD',CA:'CAD',AU:'AUD',NZ:'NZD',NG:'NGN',GH:'GHS',KE:'KES',ZA:'ZAR',IN:'INR',PK:'PKR',AE:'AED',JM:'JMD',LC:'XCD',IE:'EUR',FR:'EUR',DE:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',PT:'EUR',BE:'EUR'};
+let cur='GBP';
+const sym=c=>(CUR.find(x=>x[0]===c)||CUR[0])[1];
+const fmt=(n,c=cur)=>{if(!isFinite(+n))return esc(n);try{return esc(new Intl.NumberFormat(undefined,{style:'currency',currency:c,maximumFractionDigits:0}).format(+n))}catch{return esc(sym(c)+Math.round(+n).toLocaleString())}};
 const KEY='shb-log-v1';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v.slice(0,30)))}catch{}}};
 let current=null;
 
 $('today').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+/* currency */
+function setCur(c){cur=CUR.some(x=>x[0]===c)?c:'GBP';$('cur').value=cur;document.querySelectorAll('.sym').forEach(e=>e.textContent=sym(cur))}
+$('cur').innerHTML=CUR.map(([c,s,n])=>`<option value="${c}">${esc(s.trim())} ${c} · ${esc(n)}</option>`).join('');
+$('cur').onchange=()=>{setCur($('cur').value);try{localStorage.setItem('shb-cur',cur)}catch{}};
+{let saved=null;try{saved=localStorage.getItem('shb-cur')}catch{};const reg=(navigator.language||'').split('-')[1]?.toUpperCase();setCur(saved||REG[reg]||(reg?'USD':'GBP'))}
 
 /* auto-grow blanks */
 for(const id of['money','hours','target']){const e=$(id);e.addEventListener('input',()=>{e.style.width=Math.max(2.4,e.value.length*.62+1)+'em'})}
@@ -185,7 +197,7 @@ for(const id of['money','hours','target']){const e=$(id);e.addEventListener('inp
 /* ---------- log ---------- */
 function drawLog(){
  const l=store.get();$('logCount').textContent=l.length;
- $('logList').innerHTML=l.length?l.map((e,i)=>`<button class="le" data-i="${i}" type="button"><b>${esc(e.plan.name)}</b><span>${esc(new Date(e.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))} · £${esc(e.input.money)} · ${esc(e.input.hours)} h/day · target ${gbp(e.input.target)}</span></button>`).join(''):'<p class="empty">Nothing yet. Your plans will be saved here as you make them.</p>';
+ $('logList').innerHTML=l.length?l.map((e,i)=>`<button class="le" data-i="${i}" type="button"><b>${esc(e.plan.name)}</b><span>${esc(new Date(e.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))} · ${fmt(e.input.money,e.input.cur||'GBP')} · ${esc(e.input.hours)} h/day · target ${fmt(e.input.target,e.input.cur||'GBP')}</span></button>`).join(''):'<p class="empty">Nothing yet. Your plans will be saved here as you make them.</p>';
 }
 const panel=(el,on)=>{el.classList.toggle('on',on);el.setAttribute('aria-hidden',!on)};
 function openLog(on){panel($('log'),on);$('scrim').classList.toggle('on',on);if(on)$('closeLog').focus()}
@@ -195,7 +207,7 @@ $('clearLog').onclick=()=>{if($('clearLog').dataset.sure){store.set([]);drawLog(
 addEventListener('keydown',e=>{if(e.key==='Escape'){openLog(false);help(false)}});
 drawLog();
 
-function fill(i){for(const k of['money','hours','target','skills','place','avoid']){$(k).value=i[k]??'';$(k).dispatchEvent(new Event('input'))}}
+function fill(i){setCur(i.cur||'GBP');for(const k of['money','hours','target','skills','place','avoid']){$(k).value=i[k]??'';$(k).dispatchEvent(new Event('input'))}}
 
 /* ---------- plan ---------- */
 const msgs=['Reading your numbers…','Picking one thing to sell…','Setting the prices…','Doing the sums…','Writing your first week…'];
@@ -205,17 +217,17 @@ function loading(on){
  clearInterval(mt);if(on){let i=0;$('loadMsg').textContent=msgs[0];mt=setInterval(()=>{i=(i+1)%msgs.length;$('loadMsg').textContent=msgs[i]},2600)}
 }
 function show(p,fromLog){
- current=p;
+ current=p;const fmtP=n=>fmt(n,p.cur||cur);
  const ramp=Array.isArray(p.ramp)?p.ramp:[];const max=Math.max(+p.target||0,...ramp.map(r=>+r.v||0))||1;
  const hit=ramp.find(r=>+r.v>=+p.target);
  const html=`<article class="pl">
  <div class="stamp">${fromLog?'From your log':'Plan ready'}</div>
  <div class="ph"><h2>${esc(p.name)}</h2><p>${esc(p.oneLiner)}</p></div>
- <div class="figs"><div><b>${gbp(p.target)}</b><span>a month, the target</span></div><div><b>${esc(p.unitsNeeded||'')}</b><span>sales or clients needed</span></div><div><b>${esc(hit?hit.m:'Month 18+')}</b><span>when you could hit it</span></div></div>
+ <div class="figs"><div><b>${fmtP(p.target)}</b><span>a month, the target</span></div><div><b>${esc(p.unitsNeeded||'')}</b><span>sales or clients needed</span></div><div><b>${esc(hit?hit.m:'Month 18+')}</b><span>when you could hit it</span></div></div>
  <div class="sec"><h3>What you sell</h3><p>${esc(p.whatYouSell)}</p><p style="margin-top:10px"><b>Who buys:</b> ${esc(p.whoBuys)}</p></div>
  <div class="sec"><h3>The prices</h3><div class="scroll"><table><thead><tr><th>What</th><th>Price</th><th>Why</th></tr></thead><tbody>${(p.prices||[]).map(x=>`<tr><td>${esc(x.item)}</td><td class="n">${esc(x.price)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="sec"><h3>The sums</h3><p>${esc(p.maths)}</p></div>
- <div class="sec"><h3>Month by month</h3><div class="ramp">${ramp.map(r=>`<div><span>${esc(r.m)}</span><i data-w="${Math.max(2,Math.min(100,(+r.v||0)/max*100))}"></i><em>${gbp(r.v)}</em></div>`).join('')}<div class="t"><span>Target</span><i data-w="${(+p.target||0)/max*100}"></i><em>${gbp(p.target)}</em></div></div></div>
+ <div class="sec"><h3>Month by month</h3><div class="ramp">${ramp.map(r=>`<div><span>${esc(r.m)}</span><i data-w="${Math.max(2,Math.min(100,(+r.v||0)/max*100))}"></i><em>${fmtP(r.v)}</em></div>`).join('')}<div class="t"><span>Target</span><i data-w="${(+p.target||0)/max*100}"></i><em>${fmtP(p.target)}</em></div></div></div>
  <div class="sec"><h3>Your first 7 days</h3><ol>${(p.days||[]).map(d=>`<li>${esc(String(d).replace(/^Day\s*\d+:\s*/i,''))}</li>`).join('')}</ol></div>
  <div class="sec"><h3>Every week</h3><p>${esc(p.week)}</p></div>
  <div class="sec"><h3>Free tools</h3><ul>${(p.tools||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
@@ -238,16 +250,17 @@ function wire(p){
 
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();$('err').textContent='';
- const input={money:num($('money').value),hours:num($('hours').value),target:num($('target').value),skills:$('skills').value.trim(),place:$('place').value.trim(),avoid:$('avoid').value.trim()};
+ const input={cur,money:num($('money').value),hours:num($('hours').value),target:num($('target').value),skills:$('skills').value.trim(),place:$('place').value.trim(),avoid:$('avoid').value.trim()};
  if(!isFinite(input.money)){$('err').textContent='Fill in how much money you have to start. Put 0 if you have nothing.';$('money').focus();return}
  if(!isFinite(input.hours)||input.hours<=0){$('err').textContent='Fill in how many hours a day you can give it.';$('hours').focus();return}
- if(!isFinite(input.target)||input.target<=0){$('err').textContent='Fill in your monthly target in pounds.';$('target').focus();return}
+ if(!isFinite(input.target)||input.target<=0){$('err').textContent='Fill in your monthly target.';$('target').focus();return}
  const history=store.get().slice(0,5).map(x=>({at:x.at,input:x.input,name:x.plan.name,oneLiner:x.plan.oneLiner}));
  loading(true);
  try{
   const r=await fetch('/api/plan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input,history})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.plan)throw new Error(d.error||'The plan could not be built. Try again in a minute.');
+  d.plan.cur=input.cur;
   const l=store.get();l.unshift({at:Date.now(),input,plan:d.plan});store.set(l);drawLog();
   loading(false);show(d.plan);
  }catch(err){loading(false);$('err').textContent=err.message}

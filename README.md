@@ -1,7 +1,8 @@
 # Side hustle builder
 
-A free website where anyone fills in one sentence: "I have £__, __ hours a day. Build me a £__/month side business from this." They get a plan back, with what to sell, the prices, the sums, a first week and a straight answer on timing.
+A free website where anyone fills in one sentence: "I have [money], [hours] hours a day. Build me a [target]/month side business from this." They get a plan back, with what to sell, the prices, the sums, a first week and a straight answer on timing.
 
+- **Any country.** Visitors pick their currency, and plans use local prices.
 - **No account needed.** Visitors don't sign in to anything.
 - **Personal log.** Each visitor's plans are saved in their own browser, and the next plan builds on them.
 - **Help box.** A chat in the corner answers questions about the site and the plan.
