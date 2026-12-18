@@ -43,9 +43,10 @@ Return JSON only, exactly this shape:
   const usedNames = (Array.isArray(body?.history) ? body.history : []).map(h => clip(h.name, 60));
   const tried = [];
   try {
-    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 2500 }, tried);
-    const plan = parseJSON(text);
-    if (!plan || !plan.name) throw new Error('bad plan');
+    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 4000 }, tried);
+    let plan;
+    try { plan = parseJSON(text); } catch { tried.push(source + ': unreadable plan (' + text.length + ' chars)'); throw new Error('bad'); }
+    if (!plan || !plan.name) { tried.push(source + ': plan missing fields'); throw new Error('bad'); }
     plan.target = +plan.target || target;
     return reply({ plan, source, tried });
   } catch (e) {
