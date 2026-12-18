@@ -1,0 +1,25 @@
+import { gemini, reply, clip } from './_gemini.js';
+
+export async function onRequestPost({ request, env }) {
+  let body;
+  try { body = await request.json(); } catch { return reply({ error: 'Something went wrong. Try again.' }, 400); }
+  const msgs = (Array.isArray(body?.messages) ? body.messages : []).slice(-10)
+    .map(m => ({ role: m.role === 'model' ? 'model' : 'user', parts: [{ text: clip(m.text, 1500) }] }))
+    .filter(m => m.parts[0].text);
+  if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return reply({ error: 'Type a question first.' }, 400);
+
+  const plan = body?.plan ? clip(JSON.stringify(body.plan), 4000) : 'none yet';
+  const log = body?.log ? clip(JSON.stringify(body.log), 1000) : 'empty';
+
+  const system = `You are the help box on "Side hustle builder", a free website. Visitors fill in a sentence ("I have £X, Y hours a day. Build me a £Z/month side business from this.") plus their skills, where they live and what they won't do, then press "Build my plan". They get one business with prices, the sums, a first week and a straight answer on timing. Each plan is saved in their log (top right), only in their own browser, and later plans use it to get more personal.
+Help them use the site and act on their plan. Be friendly, direct and brief: 2-5 short sentences, plain English, UK spelling, no markdown. Be honest about how long things take. Don't give legal, tax or investment advice beyond pointing them to gov.uk or a professional. Never suggest anything deceptive (fake reviews, misleading claims) or get-rich-quick schemes.
+Their current plan: ${plan}
+Their recent log: ${log}`;
+
+  try {
+    const text = await gemini(env, msgs, { system });
+    return reply({ reply: text.trim() });
+  } catch (e) {
+    return reply({ error: e.message }, 503);
+  }
+}

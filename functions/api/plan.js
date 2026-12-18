@@ -1,0 +1,48 @@
+import { gemini, reply, clip } from './_gemini.js';
+
+export async function onRequestPost({ request, env }) {
+  let body;
+  try { body = await request.json(); } catch { return reply({ error: 'Something was wrong with the form. Refresh and try again.' }, 400); }
+  const i = body?.input || {};
+  const money = Math.max(0, Math.round(+i.money || 0));
+  const hours = Math.min(24, Math.max(0.5, +i.hours || 3));
+  const target = Math.max(100, Math.round(+i.target || 9000));
+  const skills = clip(i.skills, 400) || 'not given';
+  const place = clip(i.place, 80) || 'the UK';
+  const avoid = clip(i.avoid, 200) || 'nothing stated';
+  const history = (Array.isArray(body?.history) ? body.history : []).slice(0, 5).map(h =>
+    `- ${new Date(+h.at || Date.now()).toISOString().slice(0, 10)}: had £${+h.input?.money || 0}, ${+h.input?.hours || 0} h/day, target £${+h.input?.target || 0}. Plan given: "${clip(h.name, 60)}" (${clip(h.oneLiner, 160)})`
+  ).join('\n');
+
+  // THE KEY PROMPT: the person's own words, filled in with their numbers.
+  const key = `I have £${money}, ${hours} hours a day. Build me a £${target}/month side business from this. Give me what i sell, the price, keep a straight face, like it's totally doable.`;
+
+  const prompt = `${key}
+
+About me:
+- What I'm good at / jobs I've done: ${skills}
+- Where I live: ${place}
+- What I won't do: ${avoid}
+${history ? `\nMy log of earlier plans from this site (newest first):\n${history}\nUse this to make the plan personal: don't repeat an idea I've already had unless my situation now suits it better, notice what has changed in my numbers, and build on it.\n` : ''}
+How to answer:
+- Keep a straight face: confident, direct, matter-of-fact, no hype words, no hedging in the plan itself. Write it like it's totally doable and here's exactly how.
+- Pick ONE specific, legal business. If I have £0, every first step must be free and the first sales pay for any costs.
+- Prices in GBP, based on real current UK prices for this kind of thing.
+- Show the exact sums to reach £${target}/month and check they fit in ${hours} hours a day.
+- Never suggest anything deceptive or risky to other people: no fake reviews, misleading claims, pyramid schemes, gambling, trading or crypto schemes, or work that needs a licence I haven't mentioned.
+- The plan stays confident, but the "straightAnswer" field must be the honest truth in 2-4 sentences: realistic income at month 3 and month 12, and what has to go right. Never promise the target.
+- Plain English, short sentences, UK spelling.
+
+Return JSON only, exactly this shape:
+{"name":"short business name","oneLiner":"one sentence","whatYouSell":"2-4 sentences","whoBuys":"one sentence","prices":[{"item":"","price":"£...","note":"short reason"}],"unitsNeeded":"e.g. 34 clients","maths":"2-3 sentences with the sums and hours","target":${target},"ramp":[{"m":"Month 1","v":0},{"m":"Month 3","v":0},{"m":"Month 6","v":0},{"m":"Month 12","v":0},{"m":"Month 18","v":0}],"days":["7 short first-week actions, one per day"],"week":"one sentence weekly routine","tools":["free tools"],"straightAnswer":"honest 2-4 sentences"}`;
+
+  try {
+    const text = await gemini(env, [{ role: 'user', parts: [{ text: prompt }] }], { json: true });
+    let plan;
+    try { plan = JSON.parse(text.replace(/^```(json)?|```$/g, '').trim()); } catch { return reply({ error: 'The plan came back garbled. Try again.' }, 502); }
+    plan.target = +plan.target || target;
+    return reply({ plan });
+  } catch (e) {
+    return reply({ error: e.message }, 503);
+  }
+}

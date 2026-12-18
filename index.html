@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side hustle builder</title>
+<meta name="description" content="Fill in what you've got — money, hours, skills — and get a side business plan with what to sell, the prices and the sums to your target.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#e2eee6,#0e1c16);--ink:light-dark(#0f261b,#e2efe7);--soft:light-dark(#4d6a5b,#9db8a8);--card:light-dark(#f7fbf8,#152a20);--line:light-dark(#9cc2ab,#2f5442);--stamp:light-dark(#c4302b,#ec5a4c);--pen:light-dark(#1d3fa8,#9db4ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;font-stretch:80%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.ease{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),max-height .6s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:16px;gap:12px}
+.brand{font-weight:800;font-stretch:75%;font-size:22px;letter-spacing:-.01em}
+.logbtn{background:none;border:1.5px solid var(--ink);padding:8px 14px;min-height:44px;font-weight:600}
+.logbtn b{display:inline-block;min-width:1.6em;margin-left:4px;background:var(--ink);color:var(--paper);border-radius:99px;font-size:13px;padding:1px 6px}
+.intro{padding:18px 0 22px}
+.intro h1{font-size:clamp(34px,5.6vw,56px);max-width:15ch}
+.intro p{margin:12px 0 0;color:var(--soft);max-width:60ch;font-size:17px}
+</style>
+<header><div class="wrap"><div class="brand">Side hustle builder</div><button class="logbtn" id="openLog" type="button" aria-controls="log">Your log<b id="logCount">0</b></button></div></header>
+<section class="intro"><div class="wrap">
+<h1>Fill in the blanks. Get the business.</h1>
+<p>Write what you've got below, like filling in a cheque. You'll get what to sell, what to charge and the sums to your monthly target.</p>
+</div></section>
+
+<style>
+.cheque{position:relative;background:var(--card);border:2px solid var(--ink);padding:clamp(18px,4vw,40px);overflow:hidden}
+.cheque::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background:repeating-radial-gradient(circle at 85% 120%,transparent 0 10px,var(--line) 10px 11px),repeating-linear-gradient(115deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px)}
+.cheque>*{position:relative}
+.ctop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:18px}
+.sentence{font-size:clamp(22px,3.4vw,36px);font-weight:700;font-stretch:85%;line-height:1.75;margin:0}
+.blank{font-family:Caveat,cursive;font-size:1.25em;font-weight:700;color:var(--pen);background:transparent;border:0;border-bottom:2.5px solid var(--ink);padding:0 4px;text-align:center;line-height:1.1;border-radius:0;transition:border-color .2s}
+.blank:focus{outline:none;border-bottom-color:var(--stamp)}
+.blank::placeholder{color:color-mix(in srgb,var(--soft) 55%,transparent);font-weight:500}
+.w3{width:3.2em}.w4{width:4.6em}.w2{width:2.4em}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 26px;margin-top:22px}
+.more label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.more .blank{font-size:26px;text-align:left;width:100%}
+.sign{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-top:28px}
+.sign small{color:var(--soft);max-width:46ch;font-size:13px}
+.go{background:var(--ink);color:var(--card);border:0;padding:16px 26px;font-weight:800;font-size:18px;min-height:52px;transition:transform .15s,background .2s}
+.go:hover{transform:translateY(-1px)}.go:active{transform:translateY(1px)}
+.go:disabled{opacity:.6;cursor:wait}
+.err{color:var(--stamp);font-weight:600;min-height:1.5em;margin:10px 0 0}
+</style>
+<main class="wrap">
+<form class="cheque" id="f" novalidate>
+<div class="ctop"><span>Pay to: your side business</span><span id="today"></span></div>
+<p class="sentence">I have £<input class="blank w3" id="money" inputmode="numeric" placeholder="0" aria-label="Money you have to start, in pounds" autocomplete="off">, <input class="blank w2" id="hours" inputmode="decimal" placeholder="3" aria-label="Free hours a day" autocomplete="off"> hours a day. Build me a £<input class="blank w4" id="target" inputmode="numeric" placeholder="9000" aria-label="Monthly income target, in pounds" autocomplete="off">/month side business from this.</p>
+<div class="more">
+<label for="skills">I'm good at, or I've worked as<input class="blank" id="skills" placeholder="e.g. driving, customer service" autocomplete="off"></label>
+<label for="place">I live in<input class="blank" id="place" placeholder="e.g. Croydon" autocomplete="off"></label>
+<label for="avoid"><span>I won't do <span style="font-weight:400;color:var(--soft)">(optional)</span></span><input class="blank" id="avoid" placeholder="e.g. selling on camera" autocomplete="off"></label>
+</div>
+<div class="sign">
+<small>Plans are written by AI and can be wrong. Check prices and rules before you spend money. Don't type private details: what you enter is sent to Google's Gemini to write the plan.</small>
+<button class="go" id="go" type="submit">Build my plan</button>
+</div>
+<p class="err" id="err" role="alert"></p>
+</form>
+</main>
+
+<style>
+#load{max-height:0;opacity:0;overflow:hidden}
+#load.on{max-height:200px;opacity:1}
+.loadin{padding:26px 0;display:grid;gap:10px}
+.track{height:6px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:35%;background:var(--ink);animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+#loadMsg{font-weight:600}
+</style>
+<section id="load" class="wrap ease" aria-live="polite"><div class="loadin"><div class="track"><i></i></div><span id="loadMsg">Working it out…</span></div></section>
+
+<style>
+#plan{padding-block:8px 80px}
+.pl{background:var(--card);border:2px solid var(--ink);position:relative}
+.ph{padding:clamp(18px,4vw,36px);border-bottom:2px solid var(--ink)}
+.stamp{position:absolute;top:18px;right:18px;border:3px solid var(--stamp);color:var(--stamp);font-weight:800;font-stretch:75%;font-size:20px;padding:4px 12px;transform:rotate(-8deg) scale(1);opacity:.9;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:rotate(-8deg) scale(2.4);opacity:0}}
+.ph h2{font-size:clamp(32px,5vw,52px);padding-right:110px}
+.ph p{margin:10px 0 0;font-size:18px;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-bottom:2px solid var(--ink)}
+.figs div{padding:16px clamp(18px,4vw,36px);border-right:1px solid var(--line)}
+.figs b{display:block;font-family:Caveat,cursive;font-size:44px;line-height:1;color:var(--pen)}
+.figs span{font-size:14px;color:var(--soft)}
+.sec{padding:20px clamp(18px,4vw,36px);border-bottom:1px solid var(--line);opacity:0;transform:translateY(14px)}
+.sec.in{opacity:1;transform:none}
+.sec:last-child{border-bottom:0}
+.sec h3{font-size:22px;margin-bottom:10px}
+.sec p{margin:0;max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+td.n{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+.ramp{display:grid;gap:8px}
+.ramp div{display:grid;grid-template-columns:84px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:15px}
+.ramp i{display:block;height:16px;background:var(--ink);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.ramp .t i{background:var(--stamp)}
+.ramp em{font-style:normal;font-weight:800;text-align:right}
+ol,ul{margin:0;padding-left:22px}li{margin:5px 0}
+.straight{border-left:6px solid var(--stamp)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts button{background:none;border:1.5px solid var(--ink);padding:9px 14px;min-height:44px;font-weight:600}
+</style>
+<section id="plan" class="wrap" aria-live="polite"></section>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+#log{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--card);border-left:2px solid var(--ink);z-index:21;transform:translateX(102%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#log.on{transform:none}
+.lh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:2px solid var(--ink)}
+.lh h2{font-size:24px}
+.x{background:none;border:0;font-size:28px;line-height:1;min-width:44px;min-height:44px}
+#logList{overflow:auto;flex:1;padding:6px 0}
+.le{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 18px;min-height:44px}
+.le:hover{background:color-mix(in srgb,var(--line) 25%,transparent)}
+.le b{display:block;font-size:17px}.le span{font-size:13px;color:var(--soft)}
+.lf{padding:14px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);display:grid;gap:8px}
+.lf button{justify-self:start;background:none;border:1.5px solid var(--stamp);color:var(--stamp);padding:6px 12px;min-height:40px;font-weight:600}
+.empty{padding:18px;color:var(--soft)}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside id="log" aria-label="Your log" aria-hidden="true">
+<div class="lh"><h2>Your log</h2><button class="x" id="closeLog" type="button" aria-label="Close log">×</button></div>
+<div id="logList"></div>
+<div class="lf">Your log is saved only in this browser, on this device. Each new plan uses it to get more personal: it won't repeat ideas you've had and it builds on what's changed.<button id="clearLog" type="button">Clear my log</button></div>
+</aside>
+
+<style>
+#helpBtn{position:fixed;right:18px;bottom:18px;z-index:15;background:var(--stamp);color:#fff;border:0;border-radius:99px;padding:14px 20px;font-weight:800;min-height:52px;box-shadow:0 6px 18px rgb(0 0 0/.18);transition:transform .2s}
+#helpBtn:hover{transform:translateY(-2px)}
+#help{position:fixed;right:18px;bottom:84px;width:min(380px,calc(100vw - 36px));height:min(520px,70vh);background:var(--card);border:2px solid var(--ink);z-index:16;display:flex;flex-direction:column;transform-origin:bottom right;transform:scale(.6) translateY(30px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.2,.4,1),opacity .25s}
+#help.on{transform:none;opacity:1;pointer-events:auto}
+.hh{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 10px 16px;border-bottom:2px solid var(--ink)}
+.hh h2{font-size:20px}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:9px 12px;white-space:pre-wrap;font-size:15px;animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.m.u{align-self:flex-end;background:var(--ink);color:var(--card)}
+.m.a{align-self:flex-start;background:color-mix(in srgb,var(--line) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:none;border:1.5px solid var(--ink);padding:6px 10px;font-size:14px;min-height:36px}
+#hf{display:flex;border-top:2px solid var(--ink)}
+#hq{flex:1;border:0;padding:12px;font-size:16px;background:transparent}
+#hf button{border:0;background:var(--ink);color:var(--card);padding:0 16px;font-weight:700;min-width:64px}
+</style>
+<button id="helpBtn" type="button" aria-controls="help" aria-expanded="false">Help</button>
+<section id="help" aria-label="Help" aria-hidden="true">
+<div class="hh"><h2>Ask for help</h2><button class="x" id="closeHelp" type="button" aria-label="Close help">×</button></div>
+<div id="msgs"></div>
+<form id="hf"><input id="hq" placeholder="Ask anything about your plan…" autocomplete="off" aria-label="Your question"><button type="submit">Send</button></form>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(/[£,\s]/g,''));return isFinite(n)?n:NaN};
+const gbp=n=>isFinite(+n)?'£'+Math.round(+n).toLocaleString('en-GB'):esc(n);
+const KEY='shb-log-v1';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v.slice(0,30)))}catch{}}};
+let current=null;
+
+$('today').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+/* auto-grow blanks */
+for(const id of['money','hours','target']){const e=$(id);e.addEventListener('input',()=>{e.style.width=Math.max(2.4,e.value.length*.62+1)+'em'})}
+
+/* ---------- log ---------- */
+function drawLog(){
+ const l=store.get();$('logCount').textContent=l.length;
+ $('logList').innerHTML=l.length?l.map((e,i)=>`<button class="le" data-i="${i}" type="button"><b>${esc(e.plan.name)}</b><span>${esc(new Date(e.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))} · £${esc(e.input.money)} · ${esc(e.input.hours)} h/day · target ${gbp(e.input.target)}</span></button>`).join(''):'<p class="empty">Nothing yet. Your plans will be saved here as you make them.</p>';
+}
+const panel=(el,on)=>{el.classList.toggle('on',on);el.setAttribute('aria-hidden',!on)};
+function openLog(on){panel($('log'),on);$('scrim').classList.toggle('on',on);if(on)$('closeLog').focus()}
+$('openLog').onclick=()=>openLog(true);$('closeLog').onclick=()=>openLog(false);$('scrim').onclick=()=>openLog(false);
+$('logList').onclick=e=>{const b=e.target.closest('.le');if(!b)return;const en=store.get()[+b.dataset.i];if(en){openLog(false);fill(en.input);show(en.plan,true)}};
+$('clearLog').onclick=()=>{if($('clearLog').dataset.sure){store.set([]);drawLog();$('clearLog').textContent='Clear my log';delete $('clearLog').dataset.sure}else{$('clearLog').dataset.sure=1;$('clearLog').textContent='Tap again to clear everything'}};
+addEventListener('keydown',e=>{if(e.key==='Escape'){openLog(false);help(false)}});
+drawLog();
+
+function fill(i){for(const k of['money','hours','target','skills','place','avoid']){$(k).value=i[k]??'';$(k).dispatchEvent(new Event('input'))}}
+
+/* ---------- plan ---------- */
+const msgs=['Reading your numbers…','Picking one thing to sell…','Setting the prices…','Doing the sums…','Writing your first week…'];
+let mt;
+function loading(on){
+ $('load').classList.toggle('on',on);$('go').disabled=on;
+ clearInterval(mt);if(on){let i=0;$('loadMsg').textContent=msgs[0];mt=setInterval(()=>{i=(i+1)%msgs.length;$('loadMsg').textContent=msgs[i]},2600)}
+}
+function show(p,fromLog){
+ current=p;
+ const ramp=Array.isArray(p.ramp)?p.ramp:[];const max=Math.max(+p.target||0,...ramp.map(r=>+r.v||0))||1;
+ const hit=ramp.find(r=>+r.v>=+p.target);
+ const html=`<article class="pl">
+ <div class="stamp">${fromLog?'From your log':'Plan ready'}</div>
+ <div class="ph"><h2>${esc(p.name)}</h2><p>${esc(p.oneLiner)}</p></div>
+ <div class="figs"><div><b>${gbp(p.target)}</b><span>a month, the target</span></div><div><b>${esc(p.unitsNeeded||'')}</b><span>sales or clients needed</span></div><div><b>${esc(hit?hit.m:'Month 18+')}</b><span>when you could hit it</span></div></div>
+ <div class="sec"><h3>What you sell</h3><p>${esc(p.whatYouSell)}</p><p style="margin-top:10px"><b>Who buys:</b> ${esc(p.whoBuys)}</p></div>
+ <div class="sec"><h3>The prices</h3><div class="scroll"><table><thead><tr><th>What</th><th>Price</th><th>Why</th></tr></thead><tbody>${(p.prices||[]).map(x=>`<tr><td>${esc(x.item)}</td><td class="n">${esc(x.price)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="sec"><h3>The sums</h3><p>${esc(p.maths)}</p></div>
+ <div class="sec"><h3>Month by month</h3><div class="ramp">${ramp.map(r=>`<div><span>${esc(r.m)}</span><i data-w="${Math.max(2,Math.min(100,(+r.v||0)/max*100))}"></i><em>${gbp(r.v)}</em></div>`).join('')}<div class="t"><span>Target</span><i data-w="${(+p.target||0)/max*100}"></i><em>${gbp(p.target)}</em></div></div></div>
+ <div class="sec"><h3>Your first 7 days</h3><ol>${(p.days||[]).map(d=>`<li>${esc(String(d).replace(/^Day\s*\d+:\s*/i,''))}</li>`).join('')}</ol></div>
+ <div class="sec"><h3>Every week</h3><p>${esc(p.week)}</p></div>
+ <div class="sec"><h3>Free tools</h3><ul>${(p.tools||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+ <div class="sec straight"><h3>The straight answer</h3><p>${esc(p.straightAnswer)}</p></div>
+ <div class="sec"><div class="acts"><button type="button" id="copy">Copy plan</button><button type="button" id="ask">Ask about this plan</button><button type="button" id="again">Make another</button></div></div>
+ </article>`;
+ const reveal=()=>{
+  $('plan').scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('#plan .sec').forEach((s,i)=>setTimeout(()=>s.classList.add('in'),120+i*110));
+  setTimeout(()=>document.querySelectorAll('#plan .ramp i').forEach(b=>b.style.width=b.dataset.w+'%'),500);
+ };
+ const go=()=>{$('plan').innerHTML=html;wire(p);requestAnimationFrame(()=>requestAnimationFrame(reveal))};
+ document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(go):go();
+}
+function wire(p){
+ $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'','What you sell: '+p.whatYouSell,'Who buys: '+p.whoBuys,'','Prices:',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'','The sums: '+p.maths,'','First 7 days:',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'','Every week: '+p.week,'','Straight answer: '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy blocked'}};
+ $('ask').onclick=()=>help(true);
+ $('again').onclick=()=>{$('f').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('money').focus(),400)};
+}
+
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();$('err').textContent='';
+ const input={money:num($('money').value),hours:num($('hours').value),target:num($('target').value),skills:$('skills').value.trim(),place:$('place').value.trim(),avoid:$('avoid').value.trim()};
+ if(!isFinite(input.money)){$('err').textContent='Fill in how much money you have to start. Put 0 if you have nothing.';$('money').focus();return}
+ if(!isFinite(input.hours)||input.hours<=0){$('err').textContent='Fill in how many hours a day you can give it.';$('hours').focus();return}
+ if(!isFinite(input.target)||input.target<=0){$('err').textContent='Fill in your monthly target in pounds.';$('target').focus();return}
+ const history=store.get().slice(0,5).map(x=>({at:x.at,input:x.input,name:x.plan.name,oneLiner:x.plan.oneLiner}));
+ loading(true);
+ try{
+  const r=await fetch('/api/plan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input,history})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.plan)throw new Error(d.error||'The plan could not be built. Try again in a minute.');
+  const l=store.get();l.unshift({at:Date.now(),input,plan:d.plan});store.set(l);drawLog();
+  loading(false);show(d.plan);
+ }catch(err){loading(false);$('err').textContent=err.message}
+});
+
+/* ---------- help box ---------- */
+let chat=[],busy=false,started=false;
+function add(role,text){const m=document.createElement('div');m.className='m '+(role==='user'?'u':'a');m.textContent=text;$('msgs').appendChild(m);$('msgs').scrollTop=1e6;return m}
+function help(on){
+ panel($('help'),on);$('helpBtn').setAttribute('aria-expanded',on);
+ if(on){
+  if(!started){started=true;add('assistant','Hi. Ask me anything: how the builder works, what a word in your plan means, or how to get your first customer.');const c=document.createElement('div');c.className='chips';c.innerHTML=['How do I fill this in?','How do I find my first customer?','Is my target realistic?'].map(q=>`<button type="button">${esc(q)}</button>`).join('');c.onclick=e=>{const b=e.target.closest('button');if(b){c.remove();ask(b.textContent)}};$('msgs').appendChild(c)}
+  setTimeout(()=>$('hq').focus(),200);
+ }
+}
+$('helpBtn').onclick=()=>help(!$('help').classList.contains('on'));$('closeHelp').onclick=()=>help(false);
+async function ask(q){
+ if(busy||!q)return;busy=true;add('user',q);chat.push({role:'user',text:q});
+ const w=add('assistant','…');
+ try{
+  const r=await fetch('/api/help',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:chat.slice(-10),plan:current,log:store.get().slice(0,3).map(x=>({input:x.input,name:x.plan.name}))})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.reply)throw new Error(d.error||'No answer came back. Try again in a minute.');
+  w.textContent=d.reply;chat.push({role:'model',text:d.reply});
+ }catch(err){w.textContent=err.message;chat.pop()}
+ busy=false;$('msgs').scrollTop=1e6;
+}
+$('hf').addEventListener('submit',e=>{e.preventDefault();const q=$('hq').value.trim();$('hq').value='';ask(q)});
+
+/* reopen the latest plan on return */
+const last=store.get()[0];if(last)show(last.plan,true);
+}
+</script>
+</body>
+</html>
