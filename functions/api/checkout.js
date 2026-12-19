@@ -1,7 +1,7 @@
 import { priceInfo, stripe } from './_stripe.js';
 import { reply, clip } from './_ai.js';
+import { validCur } from './_lang.js';
 
-const CUR = ['GBP','USD','EUR','CAD','AUD','NZD','NGN','GHS','KES','ZAR','INR','PKR','AED','JMD','XCD'];
 
 export async function onRequestPost({ request, env }) {
   let b;
@@ -12,7 +12,8 @@ export async function onRequestPost({ request, env }) {
   const i = b.input || {};
   const origin = new URL(request.url).origin;
   const meta = {
-    cur: CUR.includes(i.cur) ? i.cur : 'GBP',
+    cur: validCur(i.cur),
+    lang: /^[a-z]{2}$/.test(String(b.lang || '')) ? b.lang : 'en',
     money: String(Math.max(0, Math.round(+i.money || 0))),
     hours: String(Math.min(24, Math.max(0.5, +i.hours || 3))),
     target: String(Math.max(100, Math.round(+i.target || 9000))),

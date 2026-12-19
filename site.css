@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--paper:light-dark(#e2eee6,#0e1c16);--ink:light-dark(#0f261b,#e2efe7);--soft:light-dark(#4d6a5b,#9db8a8);--card:light-dark(#f7fbf8,#152a20);--line:light-dark(#9cc2ab,#2f5442);--stamp:light-dark(#c4302b,#ec5a4c);--pen:light-dark(#1d3fa8,#9db4ff)}
+:root{--rad:0px;--head:Archivo,system-ui,sans-serif;color-scheme:light dark;--paper:light-dark(#e2eee6,#0e1c16);--ink:light-dark(#0f261b,#e2efe7);--soft:light-dark(#4d6a5b,#9db8a8);--card:light-dark(#f7fbf8,#152a20);--line:light-dark(#9cc2ab,#2f5442);--stamp:light-dark(#c4302b,#ec5a4c);--pen:light-dark(#1d3fa8,#9db4ff)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0 0 12px;font-weight:800;font-stretch:80%}
@@ -26,3 +26,15 @@ footer.bottom{border-top:2px solid var(--ink);padding:22px 0 90px;font-size:14px
 footer.bottom .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;max-width:1180px}
 footer.bottom a{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html[data-look=bold]{color-scheme:dark;--paper:#160733;--ink:#f7f1ff;--soft:#bcaee6;--card:#22104a;--line:#4a2f8a;--stamp:#ff6b5b;--pen:#c6ff3d;--rad:22px;--head:Sora,system-ui,sans-serif}
+html[data-look=premium]{color-scheme:dark;--paper:#0a0f1d;--ink:#eef1f7;--soft:#97a2ba;--card:#111a2e;--line:#27334f;--stamp:#d8b46a;--pen:#ecd29a;--rad:14px;--head:Fraunces,Georgia,serif}
+html[data-look=bold] body{font-family:Sora,system-ui,sans-serif}
+html[data-look=premium] body{font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--head)}
+.card,.btn,.msg,input,textarea,select{border-radius:var(--rad)}
+html[data-look=bold] .card,html[data-look=premium] .card{border:1px solid var(--line);box-shadow:0 20px 50px rgb(0 0 0/.35)}
+html[data-look=bold] .btn:not(.ghost){background:#c6ff3d;color:#160733}
+html[data-look=premium] .btn:not(.ghost){background:#d8b46a;color:#0a0f1d}
+main.page .card{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}

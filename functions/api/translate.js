@@ -9,7 +9,7 @@ export async function onRequestGet({ request, env }) {
   const en = await (await env.ASSETS.fetch(new URL('/i18n/en.json', request.url))).json();
   const prompt = `Translate the values of this JSON object from English into natural, friendly ${LANGS[lang]} for a website that helps people start a side business. Rules: keep every key exactly the same; keep every placeholder in curly braces like {money} or {terms} exactly as written (do not translate inside braces) and keep them in a natural position for the sentence; keep brand names "SHB", "Claude", "Gemini" and "Google" unchanged; keep the ellipsis character where it appears; use the informal "you" where the language has it; keep it short and clear. Return only the JSON object.\n\n${JSON.stringify(en, null, 1)}`;
   try {
-    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 8000 });
+    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 8000, timeoutMs: 90000 });
     const out = parseJSON(text);
     const missing = Object.keys(en).filter(k => typeof out[k] !== 'string');
     const badPh = Object.keys(en).filter(k => typeof out[k] === 'string' && (en[k].match(/\{\w+\}/g) || []).some(p => !out[k].includes(p)));

@@ -1,13 +1,14 @@
 import { ask, parseJSON, reply, clip } from './_ai.js';
 import { libraryPlan } from './_library.js';
+import { validCur, curSym, langRule } from './_lang.js';
 
 export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return reply({ error: 'Something was wrong with the form. Refresh and try again.' }, 400); }
   const i = body?.input || {};
-  const CUR = { GBP:'£', USD:'$', EUR:'€', CAD:'CA$', AUD:'A$', NZD:'NZ$', NGN:'₦', GHS:'GH₵', KES:'KSh ', ZAR:'R', INR:'₹', PKR:'Rs ', AED:'AED ', JMD:'J$', XCD:'EC$' };
-  const cur = CUR[i.cur] ? i.cur : 'GBP';
-  const sym = CUR[cur];
+  const cur = validCur(i.cur);
+  const sym = curSym(cur);
+  const lang = String(i.lang || 'en');
   const money = Math.max(0, Math.round(+i.money || 0));
   const hours = Math.min(24, Math.max(0.5, +i.hours || 3));
   const target = Math.max(100, Math.round(+i.target || 9000));
@@ -35,7 +36,7 @@ How to answer:
 - Show the exact sums to reach ${sym}${target}/month and check they fit in ${hours} hours a day. Use honest, typical time per customer or unit for the work described (not best-case), and count only the days your weekly routine actually works. If honest sums don't fit, pick a business, price or model that does fit, keep the plan confident, and put the doubts only in "straightAnswer".
 - Never suggest anything deceptive or risky to other people: no fake reviews, misleading claims, pyramid schemes, gambling, trading or crypto schemes, or work that needs a licence I haven't mentioned.
 - The plan stays confident, but the "straightAnswer" field must be the honest truth in 2-4 sentences: realistic income at month 3 and month 12, and what has to go right. Never promise the target.
-- Plain English, short sentences.
+- Plain English, short sentences.${langRule(lang)}
 
 Return JSON only, exactly this shape:
 {"name":"short business name","oneLiner":"one sentence","whatYouSell":"2-4 sentences","whoBuys":"one sentence","prices":[{"item":"","price":"${sym.trim()}...","note":"short reason"}],"unitsNeeded":"e.g. 34 clients","maths":"2-3 sentences with the sums and hours","target":${target},"ramp":[{"m":"Month 1","v":0},{"m":"Month 3","v":0},{"m":"Month 6","v":0},{"m":"Month 12","v":0},{"m":"Month 18","v":0}],"days":["7 short first-week actions, one per day"],"week":"one sentence weekly routine","tools":["free tools"],"straightAnswer":"honest 2-4 sentences"}`;

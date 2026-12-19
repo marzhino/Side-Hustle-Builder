@@ -6,10 +6,10 @@
 //   CLAUDE_MODEL  optional, default claude-haiku-5-5
 //   GEMINI_MODEL  optional, default gemini-flash-latest
 
-async function claude(env, { system, messages, maxTokens }) {
+async function claude(env, { system, messages, maxTokens, timeoutMs }) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    signal: AbortSignal.timeout(30000),
+    signal: AbortSignal.timeout(timeoutMs || 30000),
     headers: { 'content-type': 'application/json', 'x-api-key': String(env.ANTHROPIC_API_KEY).trim(), 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({
       model: env.CLAUDE_MODEL || 'claude-haiku-5-5',
@@ -23,7 +23,7 @@ async function claude(env, { system, messages, maxTokens }) {
   return (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
 }
 
-async function gemini(env, { system, messages, json }) {
+async function gemini(env, { system, messages, json, timeoutMs }) {
   const model = env.GEMINI_MODEL || 'gemini-flash-latest';
   const body = {
     contents: messages.map(m => ({ role: m.role === 'model' ? 'model' : 'user', parts: [{ text: m.text }] })),
@@ -32,7 +32,7 @@ async function gemini(env, { system, messages, json }) {
   if (system) body.systemInstruction = { parts: [{ text: system }] };
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(timeoutMs || 25000),
     headers: { 'content-type': 'application/json', 'x-goog-api-key': String(env.GEMINI_API_KEY).trim() },
     body: JSON.stringify(body),
   });
@@ -42,13 +42,13 @@ async function gemini(env, { system, messages, json }) {
 }
 
 // Returns { text, source } or throws if no AI answered.
-export async function ask(env, { system, messages, json = false, maxTokens = 2000 }, tried = []) {
+export async function ask(env, { system, messages, json = false, maxTokens = 2000, timeoutMs }, tried = []) {
   const order = [];
   if (env.ANTHROPIC_API_KEY) order.push(['claude', claude]);
   if (env.GEMINI_API_KEY) order.push(['gemini', gemini]);
   for (const [name, fn] of order) {
     try {
-      const text = await fn(env, { system, messages, json, maxTokens });
+      const text = await fn(env, { system, messages, json, maxTokens, timeoutMs });
       if (text && text.trim()) return { text, source: name, tried };
     } catch (e) { console.log('AI failed', name, e.message); tried.push(name + ': ' + e.message); }
   }

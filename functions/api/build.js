@@ -1,7 +1,7 @@
 import { stripe } from './_stripe.js';
 import { ask, parseJSON, reply, clip } from './_ai.js';
+import { validCur, curSym, langRule } from './_lang.js';
 
-const SYM = { GBP:'£', USD:'$', EUR:'€', CAD:'CA$', AUD:'A$', NZD:'NZ$', NGN:'₦', GHS:'GH₵', KES:'KSh ', ZAR:'R', INR:'₹', PKR:'Rs ', AED:'AED ', JMD:'J$', XCD:'EC$' };
 
 export async function onRequestPost({ request, env }) {
   let b;
@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   if (pi?.metadata?.built) return reply({ already: true, name: pi.metadata.built_name || '' });
 
   const m = s.metadata || {};
-  const cur = SYM[m.cur] ? m.cur : 'GBP', sym = SYM[cur];
+  const cur = validCur(m.cur), sym = curSym(cur);
   const prompt = `I paid for a full side-business starter kit. Build it from my answers.
 I have ${sym}${m.money}, ${m.hours} hours a day. I want ${sym}${m.target}/month. Currency: ${cur}.
 What I'm good at / jobs I've done: ${m.skills || 'not given'}
@@ -25,7 +25,7 @@ Where I live: ${m.place || 'not given'}
 What I won't do: ${m.avoid || 'nothing stated'}
 ${m.plan_name ? `My free plan suggested: "${m.plan_name}" - ${m.plan_line}. Build the kit around that business unless it clearly doesn't fit my answers.` : ''}
 
-Rules: confident, practical, matter-of-fact; plain English; real current prices for where I live in ${cur}; legal and honest only (no fake reviews, no misleading claims, no income guarantees, mention any licence or registration I'd need). Make every message and post ready to copy and use, with [square brackets] only for details only I can fill (like my name or phone). The website copy must not claim reviews, awards or years of experience I haven't got.
+Rules: confident, practical, matter-of-fact; plain English; real current prices for where I live in ${cur}; legal and honest only (no fake reviews, no misleading claims, no income guarantees, mention any licence or registration I'd need).${langRule(m.lang)} Make every message and post ready to copy and use, with [square brackets] only for details only I can fill (like my name or phone). The website copy must not claim reviews, awards or years of experience I haven't got.
 
 Return JSON only:
 {"name":"business name","tagline":"short tagline","summary":"3-4 sentences","weeks":[{"week":"Week 1","goal":"","tasks":["5-7 daily tasks"]},{"week":"Week 2","goal":"","tasks":[]},{"week":"Week 3","goal":"","tasks":[]},{"week":"Week 4","goal":"","tasks":[]}],"outreach":[{"label":"e.g. First message by email","subject":"","message":""},{"label":"Short WhatsApp/DM version","subject":"","message":""},{"label":"Follow-up after 3 days","subject":"","message":""},{"label":"Walk-in / phone script","subject":"","message":""}],"prices":[{"item":"","price":"${sym.trim()}...","detail":""}],"priceNote":"one line","site":{"headline":"","subheadline":"","services":[{"name":"","desc":"","price":""}],"about":"2-3 sentences, true and modest","cta":"button text","contact":"how to get in touch, with [placeholders]"},"posts":[{"platform":"","text":""},{"platform":"","text":""},{"platform":"","text":""}],"firstTen":["10 specific kinds of first customers or places to find them"],"tools":["free tools"],"registration":"what to register or check legally where I live, 1-3 sentences","straightAnswer":"honest 2-4 sentences: realistic month 3 and month 12 income, and what has to go right"}`;
@@ -33,7 +33,7 @@ Return JSON only:
   const tried = [];
   let kit;
   try {
-    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 8000 }, tried);
+    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 8000, timeoutMs: 90000 }, tried);
     kit = parseJSON(text);
     if (!kit?.name || !Array.isArray(kit.weeks)) throw new Error('bad kit');
     kit.source = source;

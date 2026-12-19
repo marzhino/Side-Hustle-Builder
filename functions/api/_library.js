@@ -1,6 +1,7 @@
 // Built-in backup plans, used only when no AI answers.
 // Prices are in US dollars, then scaled by a rough local price level for each currency.
-const LEVEL = { GBP: 0.8, USD: 1, EUR: 0.85, CAD: 1.3, AUD: 1.45, NZD: 1.55, NGN: 250, GHS: 5, KES: 50, ZAR: 8, INR: 25, PKR: 80, AED: 2.6, JMD: 90, XCD: 1.8 };
+const LEVEL = { GBP: 0.8, USD: 1, EUR: 0.85, CAD: 1.3, AUD: 1.45, NZD: 1.55, NGN: 250, GHS: 5, KES: 50, ZAR: 8, INR: 25, PKR: 80, AED: 2.6, JMD: 90, XCD: 1.8,
+  EGP: 15, MAD: 4.5, ETB: 30, TZS: 1000, UGX: 1500, RWF: 500, XOF: 250, XAF: 250, ZMW: 8, BWP: 6, MUR: 18, BDT: 35, LKR: 100, CNY: 4, HKD: 6, JPY: 100, KRW: 900, SGD: 0.9, MYR: 1.6, PHP: 20, IDR: 5000, SAR: 2.2, QAR: 2.4, KWD: 0.2, TRY: 15, RUB: 30, UAH: 15, PLN: 2, CZK: 13, HUF: 200, RON: 2.2, SEK: 9, NOK: 9, DKK: 6.5, CHF: 0.8, BRL: 2.5, MXN: 10, COP: 1500, ARS: 500, CLP: 450, PEN: 2, TTD: 4, BBD: 1.4, BSD: 0.9, HTG: 60 };
 
 // price: per unit in USD; unit: what one sale is; hrs: hours per unit per month (or per job); cost: start-up cost in USD
 const IDEAS = [
