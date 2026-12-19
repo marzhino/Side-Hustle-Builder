@@ -44,12 +44,11 @@ Return JSON only, exactly this shape:
   const usedNames = (Array.isArray(body?.history) ? body.history : []).map(h => clip(h.name, 60));
   const tried = [];
   try {
-    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 4000 }, tried);
+    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 12000, timeoutMs: 45000 }, tried);
     let plan;
     try { plan = parseJSON(text); } catch {
-      let why='';try{JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1))}catch(e){why=String(e.message).slice(0,120)}
-      tried.push(source + ': unreadable plan (' + text.length + ' chars) ' + why + ' | start: ' + text.slice(0,60).replace(/\s+/g,' ') + ' | end: ' + text.slice(-80).replace(/\s+/g,' '));
-      const again = await ask(env, { messages: [{ role: 'user', text: prompt }, { role: 'model', text }, { role: 'user', text: 'That was not valid JSON (it may be cut off or have unescaped quotes or line breaks inside strings). Send the complete plan again as one valid JSON object only, same shape, with any double quotes inside text escaped.' }], json: true, maxTokens: 4000 }, tried);
+      tried.push(source + ': unreadable plan (' + text.length + ' chars), retrying');
+      const again = await ask(env, { messages: [{ role: 'user', text: prompt }, { role: 'model', text }, { role: 'user', text: 'That was not valid JSON (it may be cut off or have unescaped quotes or line breaks inside strings). Send the complete plan again as one valid JSON object only, same shape, with any double quotes inside text escaped.' }], json: true, maxTokens: 12000, timeoutMs: 45000 }, tried);
       try { plan = parseJSON(again.text); } catch { tried.push(again.source + ': unreadable again'); throw new Error('bad'); }
     }
     if (!plan || !plan.name) { tried.push(source + ': plan missing fields'); throw new Error('bad'); }

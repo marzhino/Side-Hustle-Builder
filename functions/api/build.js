@@ -33,7 +33,7 @@ Return JSON only:
   const tried = [];
   let kit;
   try {
-    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 8000, timeoutMs: 90000 }, tried);
+    const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 20000, timeoutMs: 120000 }, tried);
     kit = parseJSON(text);
     if (!kit?.name || !Array.isArray(kit.weeks)) throw new Error('bad kit');
     kit.source = source;

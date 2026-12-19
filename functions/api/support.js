@@ -25,7 +25,7 @@ Facts you can rely on:
 Always reply in the language the customer writes in. How to behave: friendly, calm, brief (2-5 short sentences), plain English, no markdown. Help with using the site, understanding the plan or kit, and getting started. Never promise refunds, discounts or exceptions, never say you have checked an order, and never ask for card numbers, passwords or other sensitive details. For refunds, payment disputes, complaints, anything about an order, or anything you can't solve, say a person will look at it and give them the email ${SUPPORT_EMAIL} (and suggest the Contact page). Be honest about how long businesses take to grow.`;
 
   try {
-    const { text } = await ask(env, { system, messages: msgs, maxTokens: 700 });
+    const { text } = await ask(env, { system, messages: msgs, maxTokens: 3000 });
     return reply({ reply: text.trim() });
   } catch (e) {
     return reply({ reply: `Our support chat is busy right now. Please try again in a minute, or email ${SUPPORT_EMAIL} and a person will get back to you.` });

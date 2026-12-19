@@ -20,6 +20,7 @@ async function claude(env, { system, messages, maxTokens, timeoutMs }) {
   });
   if (!r.ok) { let t=''; try { t=(await r.json())?.error?.type||''; } catch {} throw new Error('claude ' + r.status + ' ' + t); }
   const d = await r.json();
+  if (d.stop_reason === 'max_tokens') console.log('claude hit max_tokens');
   return (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
 }
 

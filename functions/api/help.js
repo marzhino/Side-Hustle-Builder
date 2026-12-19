@@ -18,7 +18,7 @@ Their current plan: ${plan}
 Their recent log: ${log}`;
 
   try {
-    const { text } = await ask(env, { system, messages: msgs, maxTokens: 600 });
+    const { text } = await ask(env, { system, messages: msgs, maxTokens: 3000 });
     return reply({ reply: text.trim() });
   } catch (e) {
     return reply({ reply: 'The help chat is busy right now. Quick tips: fill in every blank on the cheque, be specific about your past jobs, then press Build my plan. Your plans are saved under Your log at the top. Try asking me again in a minute.' });
