@@ -38,7 +38,7 @@ Optional settings: `CLAUDE_MODEL` (default `claude-haiku-5-5`) and `GEMINI_MODEL
 
 ## Paid "Build it for me" kit (Stripe)
 
-- Price: £19.99 by default. Set `PRICE_PENCE` in Cloudflare to change it.
+- Price: £25 by default. Set `PRICE_PENCE` in Cloudflare to change it.
 - Sales: set `SALE_PERCENT` (for example `50`) and `SALE_LABEL` (for example `Christmas sale`). Delete them to end the sale. You can also create promotion codes in the Stripe dashboard.
 - Switch it on: add the `STRIPE_SECRET_KEY` secret in Cloudflare. Use `sk_test_...` for testing and `sk_live_...` to sell for real. Until a key is added, the site shows "coming soon".
 - Each paid order can make its kit once. The kit is saved in the buyer's browser log.
