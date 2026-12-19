@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your starter kit · SHB Side hustle builder</title>
+<meta name="description" content="Your SHB starter kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="links"><a href="/">Build a plan</a><a href="/support.html">Support</a><a href="/contact.html">Contact</a></nav></div></header>
+<main class="page"><div class="wrap">
+<style>
+.kit h2{margin-top:0}
+.ks{padding:20px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.ks.in{opacity:1;transform:none}
+.wk{margin:10px 0 16px}.wk b{display:block}
+.msg{background:var(--paper);border:1.5px solid var(--line);padding:12px 14px;margin:10px 0;white-space:pre-wrap}
+.msg .t{font-weight:700;margin-bottom:6px;white-space:normal}
+.cp{background:none;border:1.5px solid var(--ink);padding:5px 10px;font-size:14px;min-height:36px;cursor:pointer;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{border-bottom:2px solid var(--ink)}td.n{font-weight:800;white-space:nowrap}
+.straight{border-left:6px solid var(--stamp);padding-left:14px}
+.track{height:6px;background:var(--line);overflow:hidden;margin:16px 0}.track i{display:block;height:100%;width:35%;background:var(--ink);animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media print{header.top,footer.bottom,.acts,.cp{display:none!important}body{background:#fff;color:#000}.card{border:0}.ks{opacity:1;transform:none}}
+</style>
+<div id="out" class="card" aria-live="polite"><h1 style="font-size:32px">Making your starter kit…</h1><div class="track"><i></i></div><p id="st" class="soft">Checking your payment.</p></div>
+</div></main>
+<footer class="bottom"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a> · <a href="/support.html">Support</a></span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='shb-kits-v1',E='jamahri21@fo.wajo.ai';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},put(id,k){try{const s=store.get();s[id]={at:Date.now(),kit:k};localStorage.setItem(KEY,JSON.stringify(s))}catch{}}};
+const id=new URLSearchParams(location.search).get('session_id')||'';
+const msgs=['Checking your payment.','Writing your 30-day plan…','Writing your outreach messages…','Designing your one-page website…','Almost there…'];let mi=0,mt=setInterval(()=>{mi=Math.min(mi+1,msgs.length-1);$('st')&&($('st').textContent=msgs[mi])},5000);
+function fail(t){clearInterval(mt);$('out').innerHTML=`<h1 style="font-size:32px">We couldn't show your kit yet</h1><p>${esc(t)}</p><div class="acts"><button class="btn" onclick="location.reload()">Try again</button><a class="btn ghost" href="/support.html">Get help</a></div><p class="soft">Still stuck? Email <strong>${E}</strong> with the email address you paid with.</p>`}
+function siteHTML(k){const s=k.site||{};const sv=(s.services||[]).map(x=>`<div class="s"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><b>${esc(x.price)}</b></div>`).join('');
+return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(k.name)}</title><style>body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#14231b;background:#fff}header{background:#14231b;color:#fff;padding:64px 22px}header h1{font-size:clamp(34px,6vw,56px);margin:0 0 10px;line-height:1.05}header p{font-size:20px;max-width:40ch;margin:0 0 24px;opacity:.9}a.b{display:inline-block;background:#e6533c;color:#fff;padding:14px 24px;font-weight:700;text-decoration:none}main{max-width:960px;margin:0 auto;padding:40px 22px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.s{border:2px solid #14231b;padding:18px}.s h3{margin:0 0 6px}footer{padding:30px 22px;background:#f1f4f2;text-align:center}</style></head><body><header><h1>${esc(s.headline||k.name)}</h1><p>${esc(s.subheadline||k.tagline)}</p><a class="b" href="#contact">${esc(s.cta||'Get in touch')}</a></header><main><h2>What I offer</h2><div class="g">${sv}</div><h2>About</h2><p>${esc(s.about)}</p><h2 id="contact">Get in touch</h2><p>${esc(s.contact)}</p></main><footer>${esc(k.name)}</footer></body></html>`}
+function render(k,again){clearInterval(mt);
+const sec=(t,b)=>`<section class="ks"><h2>${t}</h2>${b}</section>`;
+const cpy=(t)=>`<button class="cp" type="button" data-t="${esc(t)}">Copy</button>`;
+$('out').className='card kit';
+$('out').innerHTML=`<p class="soft">${again?'Your saved starter kit':'Your starter kit is ready'}</p><h1>${esc(k.name)}</h1><p class="lead">${esc(k.tagline)}</p><p>${esc(k.summary)}</p>
+<div class="acts"><button class="btn" id="dl" type="button">Download your website</button><button class="btn ghost" id="pr" type="button">Print or save as PDF</button><a class="btn ghost" href="/">Back to SHB</a></div>`+
+sec('Your 30-day plan',(k.weeks||[]).map(w=>`<div class="wk"><b>${esc(w.week)}: ${esc(w.goal)}</b><ul>${(w.tasks||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join(''))+
+sec('Ready-to-send messages',(k.outreach||[]).map(o=>`<div class="msg"><div class="t">${esc(o.label)}${o.subject?' · Subject: '+esc(o.subject):''}</div>${esc(o.message)}<br>${cpy((o.subject?'Subject: '+o.subject+'\n\n':'')+o.message)}</div>`).join(''))+
+sec('Your price sheet',`<div style="overflow-x:auto"><table><thead><tr><th>What</th><th>Price</th><th>Details</th></tr></thead><tbody>${(k.prices||[]).map(p=>`<tr><td>${esc(p.item)}</td><td class="n">${esc(p.price)}</td><td>${esc(p.detail)}</td></tr>`).join('')}</tbody></table></div><p class="soft">${esc(k.priceNote)}</p>`)+
+sec('Your one-page website',`<p>We've written a simple website for your business. Download it, open it in any browser, fill in the [bracketed] details, and put it online for free with Cloudflare Pages, Netlify or Google Sites.</p><div class="msg"><div class="t">${esc(k.site?.headline)}</div>${esc(k.site?.subheadline)}</div>`)+
+sec('Launch posts',(k.posts||[]).map(p=>`<div class="msg"><div class="t">${esc(p.platform)}</div>${esc(p.text)}<br>${cpy(p.text)}</div>`).join(''))+
+sec('Where to find your first 10 customers',`<ol>${(k.firstTen||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`)+
+sec('Free tools',`<ul>${(k.tools||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)+
+sec('Rules to check',`<p>${esc(k.registration)}</p>`)+
+sec('The straight answer',`<p class="straight">${esc(k.straightAnswer)}</p><p class="soft">SHB doesn't guarantee any income. This kit is AI-written ideas, not financial, legal or tax advice.</p>`);
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([siteHTML(k)],{type:'text/html'}));a.download=(k.name||'my-business').replace(/[^\w -]/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'-website.html';document.body.appendChild(a);a.click();a.remove()};
+$('pr').onclick=()=>window.print();
+$('out').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}};
+document.querySelectorAll('.ks').forEach((s,i)=>setTimeout(()=>s.classList.add('in'),100+i*120));
+}
+async function go(){
+ if(!id){fail('This page needs the link from your payment confirmation.');return}
+ const saved=store.get()[id];if(saved){render(saved.kit,true);return}
+ try{const r=await fetch('/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:id})});const d=await r.json().catch(()=>({}));
+ if(d.kit){store.put(id,d.kit);render(d.kit);return}
+ if(d.already){fail(`Your kit${d.name?' "'+d.name+'"':''} was already made, but it was saved in a different browser or device. Open this link on the device you first used, or email us and we'll help.`);return}
+ fail(d.error||'Something went wrong. Please try again.')}catch(e){fail('We lost connection. Please try again; you will not be charged again.')}
+}
+go();
+}
+</script>
+</body>
+</html>

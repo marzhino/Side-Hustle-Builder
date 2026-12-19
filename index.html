@@ -27,11 +27,12 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 .brand{font-weight:800;font-stretch:75%;font-size:22px;letter-spacing:-.01em}
 .logbtn{background:none;border:1.5px solid var(--ink);padding:8px 14px;min-height:44px;font-weight:600}
 .logbtn b{display:inline-block;min-width:1.6em;margin-left:4px;background:var(--ink);color:var(--paper);border-radius:99px;font-size:13px;padding:1px 6px}
+.hnav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.hnav a{color:var(--ink);font-weight:600;font-size:15px}
 .intro{padding:18px 0 22px}
 .intro h1{font-size:clamp(34px,5.6vw,56px);max-width:15ch}
 .intro p{margin:12px 0 0;color:var(--soft);max-width:60ch;font-size:17px}
 </style>
-<header><div class="wrap"><div class="brand">Side hustle builder</div><button class="logbtn" id="openLog" type="button" aria-controls="log">Your log<b id="logCount">0</b></button></div></header>
+<header><div class="wrap"><div class="brand">Side hustle builder</div><nav class="hnav"><a href="/support.html">Support</a><a href="/contact.html">Contact</a><button class="logbtn" id="openLog" type="button" aria-controls="log">Your log<b id="logCount">0</b></button></nav></div></header>
 <section class="intro"><div class="wrap">
 <h1>Fill in the blanks. Get the business.</h1>
 <p>Write what you've got below, like filling in a cheque. You'll get what to sell, what to charge and the sums to your monthly target.</p>
@@ -162,6 +163,24 @@ ol,ul{margin:0;padding-left:22px}li{margin:5px 0}
 #hq{flex:1;border:0;padding:12px;font-size:16px;background:transparent}
 #hf button{border:0;background:var(--ink);color:var(--card);padding:0 16px;font-weight:700;min-width:64px}
 </style>
+<style>
+.buy{background:var(--ink);color:var(--card)!important}
+.buy h3{color:var(--card)}
+.buy ul{margin:8px 0 14px}
+.pr{font-family:Caveat,cursive;font-size:48px;line-height:1;color:var(--card)}
+.pr s{font-size:30px;opacity:.6;margin-right:10px}
+.salet{display:inline-block;background:var(--stamp);color:#fff;font-weight:800;padding:3px 10px;margin-left:8px;font-size:15px;vertical-align:middle}
+.buy label.ck{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px;max-width:70ch}
+.buy label.ck input{width:20px;height:20px;margin-top:2px;flex:none}
+.buy a{color:var(--card)}
+.buybtn{background:var(--stamp);color:#fff;border:0;padding:15px 26px;font-weight:800;font-size:18px;min-height:52px;cursor:pointer;margin-top:6px}
+.buybtn:disabled{opacity:.55;cursor:not-allowed}
+.buyerr{color:#ffd1cc;font-weight:600;min-height:1.4em;margin-top:8px}
+footer.ft{border-top:2px solid var(--ink);padding:22px 0 100px;font-size:14px;color:var(--soft)}
+footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer.ft a{color:var(--soft)}
+</style>
+<footer class="ft"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a> · <a href="/support.html">Support</a></span></div></footer>
 <button id="helpBtn" type="button" aria-controls="help" aria-expanded="false">Help</button>
 <section id="help" aria-label="Help" aria-hidden="true">
 <div class="hh"><h2>Ask for help</h2><button class="x" id="closeHelp" type="button" aria-label="Close help">×</button></div>
@@ -197,7 +216,10 @@ for(const id of['money','hours','target']){const e=$(id);e.addEventListener('inp
 /* ---------- log ---------- */
 function drawLog(){
  const l=store.get();$('logCount').textContent=l.length;
- $('logList').innerHTML=l.length?l.map((e,i)=>`<button class="le" data-i="${i}" type="button"><b>${esc(e.plan.name)}</b><span>${esc(new Date(e.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))} · ${fmt(e.input.money,e.input.cur||'GBP')} · ${esc(e.input.hours)} h/day · target ${fmt(e.input.target,e.input.cur||'GBP')}</span></button>`).join(''):'<p class="empty">Nothing yet. Your plans will be saved here as you make them.</p>';
+ const kits=Object.entries(kitStore()).sort((a,b)=>b[1].at-a[1].at);
+ $('logCount').textContent=l.length+kits.length;
+ const kh=kits.map(([id,k])=>`<a class="le" href="/build.html?session_id=${encodeURIComponent(id)}"><b>Starter kit: ${esc(k.kit?.name)}</b><span>${esc(new Date(k.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))} · paid kit</span></a>`).join('');
+ $('logList').innerHTML=kh+(l.length||!kits.length?'':'')+(l.length?l.map((e,i)=>`<button class="le" data-i="${i}" type="button"><b>${esc(e.plan.name)}</b><span>${esc(new Date(e.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))} · ${fmt(e.input.money,e.input.cur||'GBP')} · ${esc(e.input.hours)} h/day · target ${fmt(e.input.target,e.input.cur||'GBP')}</span></button>`).join(''):(kits.length?'':'<p class="empty">Nothing yet. Your plans will be saved here as you make them.</p>'));
 }
 const panel=(el,on)=>{el.classList.toggle('on',on);el.setAttribute('aria-hidden',!on)};
 function openLog(on){panel($('log'),on);$('scrim').classList.toggle('on',on);if(on)$('closeLog').focus()}
@@ -233,6 +255,7 @@ function show(p,fromLog){
  <div class="sec"><h3>Every week</h3><p>${esc(p.week)}</p></div>
  <div class="sec"><h3>Free tools</h3><ul>${(p.tools||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
  <div class="sec straight"><h3>The straight answer</h3><p>${esc(p.straightAnswer)}</p></div>
+ ${buyHTML()}
  <div class="sec"><div class="acts"><button type="button" id="copy">Copy plan</button><button type="button" id="ask">Ask about this plan</button><button type="button" id="again">Make another</button></div></div>
  </article>`;
  const reveal=()=>{
@@ -246,6 +269,7 @@ function show(p,fromLog){
 function wire(p){
  $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'','What you sell: '+p.whatYouSell,'Who buys: '+p.whoBuys,'','Prices:',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'','The sums: '+p.maths,'','First 7 days:',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'','Every week: '+p.week,'','Straight answer: '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy blocked'}};
  $('ask').onclick=()=>help(true);
+ wireBuy(p);
  $('again').onclick=()=>{$('f').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('money').focus(),400)};
 }
 
@@ -274,7 +298,7 @@ function add(role,text){const m=document.createElement('div');m.className='m '+(
 function help(on){
  panel($('help'),on);$('helpBtn').setAttribute('aria-expanded',on);
  if(on){
-  if(!started){started=true;add('assistant','Hi. Ask me anything: how the builder works, what a word in your plan means, or how to get your first customer.');const c=document.createElement('div');c.className='chips';c.innerHTML=['How do I fill this in?','How do I find my first customer?','Is my target realistic?'].map(q=>`<button type="button">${esc(q)}</button>`).join('');c.onclick=e=>{const b=e.target.closest('button');if(b){c.remove();ask(b.textContent)}};$('msgs').appendChild(c)}
+  if(!started){started=true;add('assistant','Hi. Ask me anything: how the builder works, what a word in your plan means, or how to get your first customer. For orders and payments, visit SHB Support (link at the top).');const c=document.createElement('div');c.className='chips';c.innerHTML=['How do I fill this in?','How do I find my first customer?','Is my target realistic?'].map(q=>`<button type="button">${esc(q)}</button>`).join('');c.onclick=e=>{const b=e.target.closest('button');if(b){c.remove();ask(b.textContent)}};$('msgs').appendChild(c)}
   setTimeout(()=>$('hq').focus(),200);
  }
 }
@@ -292,6 +316,35 @@ async function ask(q){
 }
 $('hf').addEventListener('submit',e=>{e.preventDefault();const q=$('hq').value.trim();$('hq').value='';ask(q)});
 
+
+/* ---------- paid kit ---------- */
+let price=null;
+function kitStore(){try{return JSON.parse(localStorage.getItem('shb-kits-v1'))||{}}catch{return{}}}
+fetch('/api/price').then(r=>r.json()).then(d=>{price=d;const b=document.getElementById('buyBox');if(b&&current)b.outerHTML=buyHTML(),wireBuy(current)}).catch(()=>{});
+const gbpP=p=>'£'+(p/100).toFixed(2);
+function buyHTML(){
+ if(!price||!price.enabled)return `<div class="sec buy" id="buyBox"><h3>Build it for me: coming soon</h3><p>Soon you'll be able to get a full starter kit for this plan: a 30-day plan, ready-to-send messages, a price sheet, your own one-page website and launch posts.</p></div>`;
+ return `<div class="sec buy" id="buyBox"><h3>Build it for me</h3>
+ <p>Turn this plan into a full starter kit, made for you in about a minute:</p>
+ <ul><li>A 30-day plan, week by week</li><li>Ready-to-send messages to find your first customers</li><li>A price sheet you can share</li><li>Your own one-page website, ready to download</li><li>Launch posts for social media</li></ul>
+ <div class="pr">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}${price.salePercent?`<span class="salet">${esc(price.saleLabel)} ${price.salePercent}% off</span>`:''}</div>
+ <p style="font-size:14px;opacity:.85">One-off payment, no subscription. Promo codes can be added at checkout.${price.test?' (Test mode: no real money is taken.)':''}</p>
+ <label class="ck"><input type="checkbox" id="agree"><span>I agree to the <a href="/terms.html" target="_blank">terms</a>, I want my kit supplied straight away, and I understand I lose my 14-day right to cancel once it's supplied.</span></label>
+ <label class="ck"><input type="checkbox" id="promo"><span>Optional: email me about SHB sales and offers. You can unsubscribe at any time.</span></label>
+ <button class="buybtn" id="buyGo" type="button" disabled>Build my kit for ${gbpP(price.now)}</button>
+ <p class="buyerr" id="buyErr" role="alert"></p></div>`;
+}
+function wireBuy(p){
+ const a=document.getElementById('agree'),g=document.getElementById('buyGo');if(!a||!g)return;
+ a.onchange=()=>{g.disabled=!a.checked};
+ g.onclick=async()=>{
+  if(!a.checked)return;g.disabled=true;g.textContent='Opening secure checkout…';
+  const last=store.get()[0];
+  try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({consent:true,marketing:document.getElementById('promo').checked,input:last?last.input:{},planName:p.name,planLine:p.oneLiner})});
+   const d=await r.json().catch(()=>({}));if(!r.ok||!d.url)throw new Error(d.error||'The payment page could not open. Please try again.');location.href=d.url}
+  catch(e){document.getElementById('buyErr').textContent=e.message;g.disabled=false;g.textContent='Build my kit for '+gbpP(price.now)}
+ };
+}
 /* reopen the latest plan on return */
 const last=store.get()[0];if(last)show(last.plan,true);
 }

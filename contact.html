@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · SHB Side hustle builder</title>
+<meta name="description" content="Contact SHB, the Side hustle builder, or send feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="links"><a href="/">Build a plan</a><a href="/support.html">Support</a><a href="/contact.html">Contact</a></nav></div></header>
+<main class="page"><div class="wrap">
+<h1>Contact and feedback</h1>
+<p class="lead">Questions, feedback, ideas or problems with an order? We read everything. For quick answers, try <a href="/support.html">SHB Support</a> first, our AI help desk that's open 24/7.</p>
+<div class="card">
+<h2 style="margin-top:0">Email us</h2>
+<p style="font-size:20px;font-weight:700;word-break:break-all" id="addr">jamahri21@fo.wajo.ai</p>
+<p><button class="btn ghost" id="copyAddr" type="button">Copy email address</button></p>
+<p class="soft">A person replies, usually within 2 working days. If it's about an order, include the email address you paid with.</p>
+<h2>Send feedback or a message</h2>
+<form id="cf" novalidate>
+<label for="topic">What's it about?<select id="topic"><option>Feedback or an idea</option><option>A question about my plan</option><option>My paid starter kit or an order</option><option>A refund or complaint</option><option>Stop promotional emails</option><option>Something else</option></select></label>
+<label for="msg">Your message<textarea id="msg" placeholder="Tell us what's on your mind"></textarea></label>
+<label for="rate">How useful was SHB? <span class="soft" style="font-weight:400">(optional)</span><select id="rate"><option value="">Choose</option><option>5 - Really useful</option><option>4 - Useful</option><option>3 - OK</option><option>2 - Not very useful</option><option>1 - Not useful</option></select></label>
+<p style="margin-top:18px"><button class="btn" type="submit">Open in my email app</button> <button class="btn ghost" type="button" id="copyMsg">Copy message</button></p>
+<p class="soft" id="cfNote">This opens your own email app with your message ready to send to jamahri21@fo.wajo.ai. Nothing is sent until you press send there. If your email app doesn't open, use Copy message and paste it into an email to the address above.</p>
+</form>
+</div>
+</div></main>
+<footer class="bottom"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a> · <a href="/support.html">Support</a></span></div></footer>
+<script>
+{
+const E='jamahri21@fo.wajo.ai',$=i=>document.getElementById(i);
+const text=()=>`Topic: ${$('topic').value}\n${$('rate').value?'Rating: '+$('rate').value+'\n':''}\n${$('msg').value.trim()}`;
+async function copy(t,b,ok){try{await navigator.clipboard.writeText(t);b.textContent=ok}catch{b.textContent='Copy blocked: select the text instead'}}
+$('copyAddr').onclick=()=>copy(E,$('copyAddr'),'Copied');
+$('copyMsg').onclick=()=>copy(text(),$('copyMsg'),'Message copied');
+$('cf').onsubmit=e=>{e.preventDefault();if(!$('msg').value.trim()){$('cfNote').textContent='Write your message first.';$('msg').focus();return}location.href='mailto:'+E+'?subject='+encodeURIComponent('SHB: '+$('topic').value)+'&body='+encodeURIComponent(text())};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · SHB Side hustle builder</title>
+<meta name="description" content="Ask SHB Support, the AI help desk for the Side hustle builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="links"><a href="/">Build a plan</a><a href="/support.html">Support</a><a href="/contact.html">Contact</a></nav></div></header>
+<main class="page"><div class="wrap">
+<h1>SHB Support</h1>
+<p class="lead">Ask our AI support agent about using the site, your plan, your starter kit or payments. For refunds, complaints or anything about a specific order, a person will help at <strong>jamahri21@fo.wajo.ai</strong>.</p>
+<style>
+#chat{display:flex;flex-direction:column;height:min(560px,70vh);padding:0}
+#msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 13px;white-space:pre-wrap;animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.m.u{align-self:flex-end;background:var(--ink);color:var(--card)}
+.m.a{align-self:flex-start;background:color-mix(in srgb,var(--line) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:none;border:1.5px solid var(--ink);padding:7px 11px;font-size:14px;min-height:38px;cursor:pointer}
+#sf{display:flex;border-top:2px solid var(--ink)}
+#sq{flex:1;border:0;padding:14px;font-size:16px;background:transparent}
+#sf button{border:0;background:var(--ink);color:var(--card);padding:0 20px;font-weight:700;min-width:80px;cursor:pointer}
+</style>
+<div class="card" id="chat">
+<div id="msgs" aria-live="polite"></div>
+<form id="sf"><input id="sq" placeholder="Type your question…" autocomplete="off" aria-label="Your question"><button type="submit">Send</button></form>
+</div>
+<p class="soft" style="margin-top:12px">SHB Support is an AI and can make mistakes. It can't see your orders or payments. Don't share card numbers or passwords here. What you type is sent to our AI providers to write a reply.</p>
+</div></main>
+<footer class="bottom"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a> · <a href="/support.html">Support</a></span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);let chat=[],busy=false;
+function add(r,t){const m=document.createElement('div');m.className='m '+(r==='user'?'u':'a');m.textContent=t;$('msgs').appendChild(m);$('msgs').scrollTop=1e6;return m}
+add('assistant','Hi, I\'m SHB Support. How can I help?');
+const c=document.createElement('div');c.className='chips';
+['How does the free plan work?','What\'s in the paid starter kit?','I paid but my kit didn\'t appear','Can I get a refund?','Where is my log?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{c.remove();ask(q)};c.appendChild(b)});
+$('msgs').appendChild(c);
+async function ask(q){if(busy||!q)return;busy=true;add('user',q);chat.push({role:'user',text:q});const w=add('assistant','…');
+try{const r=await fetch('/api/support',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:chat.slice(-12)})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.reply)throw new Error(d.error||'No answer came back. Please try again.');w.textContent=d.reply;chat.push({role:'model',text:d.reply})}
+catch(e){w.textContent=e.message;chat.pop()}busy=false;$('msgs').scrollTop=1e6}
+$('sf').onsubmit=e=>{e.preventDefault();const q=$('sq').value.trim();$('sq').value='';ask(q)};
+}
+</script>
+</body>
+</html>
