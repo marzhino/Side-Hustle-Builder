@@ -46,7 +46,11 @@ Return JSON only, exactly this shape:
   try {
     const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 4000 }, tried);
     let plan;
-    try { plan = parseJSON(text); } catch { tried.push(source + ': unreadable plan (' + text.length + ' chars)'); throw new Error('bad'); }
+    try { plan = parseJSON(text); } catch {
+      tried.push(source + ': unreadable plan (' + text.length + ' chars), retrying');
+      const again = await ask(env, { messages: [{ role: 'user', text: prompt }, { role: 'model', text }, { role: 'user', text: 'That was not valid JSON (it may be cut off or have unescaped quotes or line breaks inside strings). Send the complete plan again as one valid JSON object only, same shape, with any double quotes inside text escaped.' }], json: true, maxTokens: 4000 }, tried);
+      try { plan = parseJSON(again.text); } catch { tried.push(again.source + ': unreadable again'); throw new Error('bad'); }
+    }
     if (!plan || !plan.name) { tried.push(source + ': plan missing fields'); throw new Error('bad'); }
     plan.target = +plan.target || target;
     return reply({ plan, source, tried });
