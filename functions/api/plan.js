@@ -32,7 +32,7 @@ How to answer:
 - Keep a straight face: confident, direct, matter-of-fact, no hype words, no hedging in the plan itself. Write it like it's totally doable and here's exactly how.
 - Pick ONE specific, legal business. If I have no money, every first step must be free and the first sales pay for any costs.
 - My currency is ${cur}. Give every price and figure in ${cur} (symbol ${sym.trim()}), based on real current prices for this kind of thing where I live. Fit the business to my country's market, rules and payment methods.
-- Show the exact sums to reach ${sym}${target}/month and check they fit in ${hours} hours a day. Use honest, typical time per customer or unit for the work described (not best-case), and count only the days your weekly routine actually works.
+- Show the exact sums to reach ${sym}${target}/month and check they fit in ${hours} hours a day. Use honest, typical time per customer or unit for the work described (not best-case), and count only the days your weekly routine actually works. If honest sums don't fit, pick a business, price or model that does fit, keep the plan confident, and put the doubts only in "straightAnswer".
 - Never suggest anything deceptive or risky to other people: no fake reviews, misleading claims, pyramid schemes, gambling, trading or crypto schemes, or work that needs a licence I haven't mentioned.
 - The plan stays confident, but the "straightAnswer" field must be the honest truth in 2-4 sentences: realistic income at month 3 and month 12, and what has to go right. Never promise the target.
 - Plain English, short sentences.
