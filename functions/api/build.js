@@ -13,6 +13,8 @@ export async function onRequestPost({ request, env }) {
   try { t = await paddle(env, 'GET', 'transactions/' + id); }
   catch (e) { return reply({ error: 'We could not check your payment just now. Refresh in a minute; you will not be charged again.' }, 502); }
   if (!['paid', 'completed'].includes(t.status)) return reply({ error: 'This order has not been paid yet, so the kit cannot be made. If you just paid, wait a few seconds and refresh.' }, 402);
+  const tot = Number(t?.details?.totals?.total), adj = Number(t?.details?.adjusted_totals?.total);
+  if (Number.isFinite(tot) && Number.isFinite(adj) && adj < tot) return reply({ refunded: true, error: 'This order was refunded, so the kit can no longer be opened. If you think this is a mistake, email us with your order number.' }, 410);
   const m = t.custom_data || {};
   // Already made once: get it back on any device with the email used to pay.
   // An exact copy comes from storage if the KITS store is connected; otherwise the kit is re-made from the saved answers (up to 3 times).
