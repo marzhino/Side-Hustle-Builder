@@ -679,7 +679,7 @@ $('wheelSpin').onclick=()=>{if(spinning||!IDEA_LIST.length)return;spinning=true;
 function nice(n){const p=Math.pow(10,Math.floor(Math.log10(Math.max(1,n))));return Math.max(1,Math.round(n/p*2)/2*p)}
 function road(p){const box=$('road');if(!box)return;const pr=(p.prices||[])[0];const num=pr?parseFloat(String(pr.price).replace(/[^\d.]/g,'')):NaN;
  if(!pr||!isFinite(num)||num<=0){box.remove();return}
- const c=p.cur||cur,goal=nice((+p.target||0)/90)||num,n=Math.max(1,Math.ceil(goal/num)),amt=fmt(goal,c);
+ const c=p.cur||cur,big=['GBP','USD','EUR','CAD','AUD','NZD','CHF','SGD','IEP'].includes(c),goal=Math.max(num,big?100:nice((+p.target||0)/30)),n=Math.max(1,Math.ceil(goal/num)),amt=fmt(goal,c);
  const steps=[T('m1',{item:pr.item}),T('m2'),T('m3'),...(n>2?[T('m4',{n:Math.ceil(n/2)})]:[]),T('m5',{amt})];
  const id='road|'+(p.name||'')+'|'+(p.target||''),all=qget(),done=new Set(all[id]||[]);
  box.innerHTML=`<h3>${esc(T('m_h',{amt}))}</h3><p class="est">${esc(T('m_est',{n,price:pr.price}))}</p><ol>${steps.map((t,i)=>`<li class="${done.has(i)?'on':''}" data-r="${i}" role="checkbox" aria-checked="${done.has(i)}" tabindex="0"><b class="dot">${i===steps.length-1?'🏁':done.has(i)?'✓':i+1}</b><span>${esc(t)}</span></li>`).join('')}</ol>`;
