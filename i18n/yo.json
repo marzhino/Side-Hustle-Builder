@@ -88,7 +88,7 @@
 "off": "kúrò",
 "oneoff": "Owó kan ṣoṣo, kò sí ṣíṣe àlábàápín. A lè fi koodu ẹ̀dínwó kún ní ìgbà ìsanwó.",
 "test_mode": "(Ipò ìdánwò: kò sí owó gidi tí a gbà.)",
-"agree": "Mo gbà pẹ̀lú {terms}, mo fẹ́ kí a fún mi ní ohun èlò mi lẹsẹkẹsẹ, mo sì mọ̀ pé mo pàdánù ẹ̀tọ́ mi ọjọ́ 14 láti fagilé nígbà tí a bá ti fún un.",
+"agree": "Mo gbà sí {terms} àti {refunds}.",
 "terms_word": "àwọn ìlànà",
 "promo": "Yàn: fi ímeèlì ránṣẹ́ sí mi nípa títà àti ẹ̀dínwó SHB. O lè yọ ara rẹ kúrò nígbàkúgbà.",
 "buy_btn": "Ṣe ohun èlò mi fún {price}",
@@ -99,5 +99,6 @@
 "english_only": "Àwọn ojú-ìwé ìlànà, àṣírí àti ìrànlọ́wọ́ wà ní Gẹ̀ẹ́sì.",
 "greet": "Ẹ n lẹ o! Sọ ohun tí o ní fún mi, màá kọ́ iṣẹ́ ẹ̀gbẹ́ kan fún ọ.",
 "voice_on": "Ìkíni ohùn ti tàn",
-"voice_off": "Ìkíni ohùn ti pa"
+"voice_off": "Ìkíni ohùn ti pa",
+"refunds_word": "ìlànà ìdápadà owó"
 }

@@ -88,7 +88,7 @@
 "off": "a kashe",
 "oneoff": "Biya sau ɗaya, babu biyan wata-wata. Ana iya ƙara lambobin talla a wurin biya.",
 "test_mode": "(Yanayin gwaji: ba a karɓar kuɗi na gaske.)",
-"agree": "Na amince da {terms}, ina so a ba ni kayana nan take, kuma na fahimci cewa na rasa haƙƙina na soke cikin kwanaki 14 da zarar an ba ni shi.",
+"agree": "Na amince da {terms} da {refunds}.",
 "terms_word": "sharuɗɗa",
 "promo": "Zaɓi: aika mini imel game da tallace-tallace da tayin SHB. Za ka iya cire sunanka a kowane lokaci.",
 "buy_btn": "Gina min kayana kan {price}",
@@ -99,5 +99,6 @@
 "english_only": "Shafukan sharuɗɗa, sirri da taimako suna cikin Turanci.",
 "greet": "Sannu! Faɗa min abin da kake da shi, zan gina maka ƙaramin kasuwanci.",
 "voice_on": "An kunna gaisuwar murya",
-"voice_off": "An kashe gaisuwar murya"
+"voice_off": "An kashe gaisuwar murya",
+"refunds_word": "manufar mayar da kuɗi"
 }

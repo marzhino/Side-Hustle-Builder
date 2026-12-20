@@ -88,7 +88,7 @@
 "off": "okuncishisiwe",
 "oneoff": "Inkokhelo eyodwa, akukho sabhalisela. Amakhodi okunciphisa angangezwa ekukhokheleni.",
 "test_mode": "(Imodi yokuhlola: akukho mali yangempela ethathwayo.)",
-"agree": "Ngiyavuma ku-{terms}, ngifuna ikhithi yami inikezwe masinyane, futhi ngiyaqonda ukuthi ngilahlekelwa yilungelo lami lokuhoxisa elingezinsuku ezingu-14 uma inikeziwe.",
+"agree": "Ngiyavumelana {terms} kanye {refunds}.",
 "terms_word": "imigomo",
 "promo": "Uyazikhethela: ngithumelele ngezindaba nezinhlelo zokunciphisa ze-SHB. Ungazikhipha noma nini.",
 "buy_btn": "Yakha ikhithi yami ngo-{price}",
@@ -99,5 +99,6 @@
 "english_only": "Amakhasi emigomo, ubumfihlo nosizo atholakala ngesiNgisi kuphela.",
 "greet": "Sawubona! Ngitshele ukuthi unani, ngizokwakhela ibhizinisi eliseceleni.",
 "voice_on": "Ukubingelela ngezwi kuvuliwe",
-"voice_off": "Ukubingelela ngezwi kuvaliwe"
+"voice_off": "Ukubingelela ngezwi kuvaliwe",
+"refunds_word": "nenqubomgomo yokubuyiselwa kwemali"
 }

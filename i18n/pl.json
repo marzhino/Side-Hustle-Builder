@@ -88,7 +88,7 @@
 "off": "zniżki",
 "oneoff": "Jednorazowa płatność, bez subskrypcji. Kody promocyjne można dodać przy kasie.",
 "test_mode": "(Tryb testowy: nie pobierane są żadne prawdziwe pieniądze.)",
-"agree": "Zgadzam się z {terms}, chcę, by zestaw został dostarczony od razu, i rozumiem, że po jego dostarczeniu tracę prawo do anulowania w ciągu 14 dni.",
+"agree": "Akceptuję {terms} oraz {refunds}.",
 "terms_word": "regulaminem",
 "promo": "Opcjonalnie: wyślij mi e-maile o promocjach i ofertach SHB. Możesz się wypisać w każdej chwili.",
 "buy_btn": "Zbuduj mój zestaw za {price}",
@@ -99,5 +99,6 @@
 "english_only": "Regulamin, prywatność i strony pomocy są po angielsku.",
 "greet": "Cześć! Powiedz mi, co masz, a zbuduję ci biznes na boku.",
 "voice_on": "Powitanie głosowe włączone",
-"voice_off": "Powitanie głosowe wyłączone"
+"voice_off": "Powitanie głosowe wyłączone",
+"refunds_word": "zasady zwrotów"
 }

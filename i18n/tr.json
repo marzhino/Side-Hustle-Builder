@@ -88,7 +88,7 @@
 "off": "indirim",
 "oneoff": "Tek seferlik ödeme, abonelik yok. Ödeme sırasında promosyon kodu eklenebilir.",
 "test_mode": "(Test modu: gerçek para alınmaz.)",
-"agree": "{terms} koşullarını kabul ediyorum, setimin hemen teslim edilmesini istiyorum ve teslim edildikten sonra 14 günlük cayma hakkımı kaybettiğimi anlıyorum.",
+"agree": "{terms} ve {refunds} kabul ediyorum.",
 "terms_word": "koşullar",
 "promo": "İsteğe bağlı: SHB satışları ve teklifleri hakkında bana e-posta gönder. İstediğin zaman abonelikten çıkabilirsin.",
 "buy_btn": "Setimi {price} karşılığında al",
@@ -99,5 +99,6 @@
 "english_only": "Koşullar, gizlilik ve destek sayfaları İngilizce.",
 "greet": "Merhaba! Elinde ne olduğunu söyle, sana bir yan iş kurayım.",
 "voice_on": "Sesli karşılama açık",
-"voice_off": "Sesli karşılama kapalı"
+"voice_off": "Sesli karşılama kapalı",
+"refunds_word": "iade politikasını"
 }

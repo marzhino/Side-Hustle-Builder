@@ -88,7 +88,7 @@
 "off": "punguzo",
 "oneoff": "Malipo ya mara moja, hakuna usajili. Misimbo ya punguzo inaweza kuongezwa wakati wa kulipa.",
 "test_mode": "(Hali ya majaribio: hakuna pesa halisi inayokatwa.)",
-"agree": "Nakubali {terms}, nataka kifurushi changu kitolewe mara moja, na naelewa kwamba nitapoteza haki yangu ya siku 14 ya kughairi mara kitakapotolewa.",
+"agree": "Ninakubali {terms} na {refunds}.",
 "terms_word": "masharti",
 "promo": "Hiari: nitumie barua pepe kuhusu mauzo na ofa za SHB. Unaweza kujiondoa wakati wowote.",
 "buy_btn": "Nijengee kifurushi changu kwa {price}",
@@ -99,5 +99,6 @@
 "english_only": "Kurasa za masharti, faragha na msaada ziko kwa Kiingereza.",
 "greet": "Habari! Niambie ulicho nacho, nami nitakujengea biashara ya ziada.",
 "voice_on": "Salamu ya sauti imewashwa",
-"voice_off": "Salamu ya sauti imezimwa"
+"voice_off": "Salamu ya sauti imezimwa",
+"refunds_word": "sera ya kurejesha pesa"
 }

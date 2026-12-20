@@ -88,7 +88,7 @@
 "off": "rabè",
 "oneoff": "Yon sèl peman, pa gen abònman. Kòd promo ka ajoute nan kès la.",
 "test_mode": "(Mòd tès: pa gen lajan reyèl ki pran.)",
-"agree": "Mwen dakò ak {terms}, mwen vle kit mwen an livre kounye a, e mwen konprann mwen pèdi dwa mwen pou anile nan 14 jou yon fwa li livre.",
+"agree": "Mwen dakò ak {terms} yo ak {refunds} a.",
 "terms_word": "kondisyon",
 "promo": "Opsyonèl: voye m imèl sou vant ak òf SHB yo. Ou ka dezabònen nenpòt lè.",
 "buy_btn": "Bati kit mwen an pou {price}",
@@ -99,5 +99,6 @@
 "english_only": "Paj kondisyon, konfidansyalite ak sipò yo nan lang angle.",
 "greet": "Bonjou! Di m sa ou genyen, m ap bati yon ti biznis sou kote pou ou.",
 "voice_on": "Bonjou vwa limen",
-"voice_off": "Bonjou vwa etenn"
+"voice_off": "Bonjou vwa etenn",
+"refunds_word": "politik ranbousman"
 }

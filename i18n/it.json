@@ -88,7 +88,7 @@
 "off": "di sconto",
 "oneoff": "Pagamento unico, nessun abbonamento. I codici promozionali si possono inserire alla cassa.",
 "test_mode": "(Modalità test: non viene addebitato denaro reale.)",
-"agree": "Accetto le {terms}, voglio che il mio kit mi venga fornito subito e capisco che perdo il diritto di recesso di 14 giorni una volta fornito.",
+"agree": "Accetto i {terms} e la {refunds}.",
 "terms_word": "condizioni",
 "promo": "Facoltativo: inviami email su vendite e offerte SHB. Puoi annullare l'iscrizione in qualsiasi momento.",
 "buy_btn": "Crea il mio kit a {price}",
@@ -99,5 +99,6 @@
 "english_only": "Le pagine di condizioni, privacy e assistenza sono in inglese.",
 "greet": "Ciao! Dimmi cosa hai e ti costruisco un'attività extra.",
 "voice_on": "Saluto vocale attivo",
-"voice_off": "Saluto vocale spento"
+"voice_off": "Saluto vocale spento",
+"refunds_word": "politica di rimborso"
 }

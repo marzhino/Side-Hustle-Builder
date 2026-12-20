@@ -5,7 +5,7 @@ import { validCur } from './_lang.js';
 export async function onRequestPost({ request, env }) {
   let b;
   try { b = await request.json(); } catch { return reply({ error: 'Something went wrong. Refresh and try again.' }, 400); }
-  if (b?.consent !== true) return reply({ error: 'Please tick the box to agree to the terms and to get your build straight away.' }, 400);
+  if (b?.consent !== true) return reply({ error: 'Please tick the box to agree to the terms and refund policy.' }, 400);
   const p = priceInfo(env);
   if (!p.enabled) return reply({ error: 'Paid builds are not switched on yet. Please check back soon.' }, 503);
   const i = b.input || {};
@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
     avoid: clip(i.avoid, 200),
     plan_name: clip(b.planName, 100),
     plan_line: clip(b.planLine, 300),
-    consent: 'immediate-supply-and-terms ' + now,
+    consent: 'terms-and-refund-policy ' + now,
     marketing_opt_in: b.marketing === true ? 'yes ' + now : 'no',
   };
   try {

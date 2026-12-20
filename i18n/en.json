@@ -88,7 +88,7 @@
 "off": "off",
 "oneoff": "One-off payment, no subscription. Promo codes can be added at checkout.",
 "test_mode": "(Test mode: no real money is taken.)",
-"agree": "I agree to the {terms}, I want my kit supplied straight away, and I understand I lose my 14-day right to cancel once it's supplied.",
+"agree": "I agree to the {terms} and the {refunds}.",
 "terms_word": "terms",
 "promo": "Optional: email me about SHB sales and offers. You can unsubscribe at any time.",
 "buy_btn": "Build my kit for {price}",
@@ -99,5 +99,6 @@
 "english_only": "Terms, privacy and support pages are in English.",
 "greet": "Hi there! Tell me what you've got, and I'll build you a side business.",
 "voice_on": "Voice greeting on",
-"voice_off": "Voice greeting off"
+"voice_off": "Voice greeting off",
+"refunds_word": "refund policy"
 }

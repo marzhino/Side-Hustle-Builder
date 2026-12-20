@@ -279,7 +279,7 @@ html[data-look=bold] footer.ft,html[data-look=premium] footer.ft{border-top:1px 
 footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer.ft a{color:var(--soft)}
 </style>
-<footer class="ft"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html" data-i="terms">Terms</a> · <a href="/privacy.html" data-i="privacy">Privacy</a> · <a href="/contact.html" data-i="nav_contact">Contact</a> · <a href="/support.html" data-i="nav_support">Support</a></span><span id="engOnly" data-i="english_only" hidden></span></div></footer>
+<footer class="ft"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html" data-i="terms">Terms</a> · <a href="/privacy.html" data-i="privacy">Privacy</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html" data-i="nav_contact">Contact</a> · <a href="/support.html" data-i="nav_support">Support</a></span><span id="engOnly" data-i="english_only" hidden></span></div></footer>
 <button id="helpBtn" type="button" aria-controls="help" aria-expanded="false" data-i="help">Help</button>
 <section id="help" aria-label="Help" aria-hidden="true">
 <div class="hh"><h2 data-i="help_title">Ask for help</h2><button class="x" id="closeHelp" type="button" aria-label="Close">×</button></div>
@@ -487,7 +487,7 @@ function buyHTML(){
  <ul>${[1,2,3,4,5].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul>
  <div class="pr">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}${price.salePercent?`<span class="salet">${esc(price.saleLabel)} ${price.salePercent}% ${esc(T('off'))}</span>`:''}</div>
  <p style="font-size:14px;opacity:.85">${esc(T('oneoff'))}${price.test?' '+esc(T('test_mode')):''}</p>
- <label class="ck"><input type="checkbox" id="agree"><span>${esc(T('agree',{terms:'\u0001'})).replace('\u0001',terms)}</span></label>
+ <label class="ck"><input type="checkbox" id="agree"><span>${esc(T('agree',{terms:'\u0001',refunds:'\u0002'})).replace('\u0001',terms).replace('\u0002',`<a href="/refunds.html" target="_blank">${esc(T('refunds_word'))}</a>`)}</span></label>
  <label class="ck"><input type="checkbox" id="promo"><span>${esc(T('promo'))}</span></label>
  <button class="buybtn" id="buyGo" type="button" disabled>${esc(T('buy_btn',{price:gbpP(price.now)}))}</button>
  <p class="buyerr" id="buyErr" role="alert"></p></div>`;

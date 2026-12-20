@@ -88,7 +88,7 @@
 "off": "Rabatt",
 "oneoff": "Einmalzahlung, kein Abo. Rabattcodes können an der Kasse eingegeben werden.",
 "test_mode": "(Testmodus: Es wird kein echtes Geld abgebucht.)",
-"agree": "Ich stimme den {terms} zu, möchte, dass mein Kit sofort bereitgestellt wird, und verstehe, dass ich mein 14-tägiges Widerrufsrecht verliere, sobald es bereitgestellt wurde.",
+"agree": "Ich stimme den {terms} und der {refunds} zu.",
 "terms_word": "AGB",
 "promo": "Optional: Schick mir E-Mails zu SHB-Angeboten und Aktionen. Du kannst dich jederzeit abmelden.",
 "buy_btn": "Mein Kit für {price} erstellen",
@@ -99,5 +99,6 @@
 "english_only": "Die Seiten zu AGB, Datenschutz und Support sind auf Englisch.",
 "greet": "Hallo! Sag mir, was du hast, und ich baue dir ein Nebengeschäft.",
 "voice_on": "Sprachbegrüßung an",
-"voice_off": "Sprachbegrüßung aus"
+"voice_off": "Sprachbegrüßung aus",
+"refunds_word": "Rückerstattungsrichtlinie"
 }
