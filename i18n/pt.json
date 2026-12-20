@@ -96,5 +96,8 @@
 "checkout_err": "A página de pagamento não pôde abrir. Tente novamente.",
 "terms": "Termos",
 "privacy": "Privacidade",
-"english_only": "As páginas de termos, privacidade e suporte estão em inglês."
+"english_only": "As páginas de termos, privacidade e suporte estão em inglês.",
+"greet": "Olá! Diz-me o que tens e eu crio-te um negócio extra.",
+"voice_on": "Saudação por voz ligada",
+"voice_off": "Saudação por voz desligada"
 }

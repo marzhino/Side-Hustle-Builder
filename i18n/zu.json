@@ -96,5 +96,8 @@
 "checkout_err": "Ikhasi lokukhokha alikwazanga ukuvula. Sicela uzame futhi.",
 "terms": "Imigomo",
 "privacy": "Ubumfihlo",
-"english_only": "Amakhasi emigomo, ubumfihlo nosizo atholakala ngesiNgisi kuphela."
+"english_only": "Amakhasi emigomo, ubumfihlo nosizo atholakala ngesiNgisi kuphela.",
+"greet": "Sawubona! Ngitshele ukuthi unani, ngizokwakhela ibhizinisi eliseceleni.",
+"voice_on": "Ukubingelela ngezwi kuvuliwe",
+"voice_off": "Ukubingelela ngezwi kuvaliwe"
 }

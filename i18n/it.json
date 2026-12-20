@@ -96,5 +96,8 @@
 "checkout_err": "Impossibile aprire la pagina di pagamento. Riprova.",
 "terms": "Condizioni",
 "privacy": "Privacy",
-"english_only": "Le pagine di condizioni, privacy e assistenza sono in inglese."
+"english_only": "Le pagine di condizioni, privacy e assistenza sono in inglese.",
+"greet": "Ciao! Dimmi cosa hai e ti costruisco un'attività extra.",
+"voice_on": "Saluto vocale attivo",
+"voice_off": "Saluto vocale spento"
 }

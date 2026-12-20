@@ -21,6 +21,25 @@ button{cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .ease{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),max-height .6s ease}
 [dir=rtl] .ramp em{text-align:left}
+
+.voicebtn{border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:17px;display:grid;place-items:center;transition:transform .2s}
+.voicebtn:hover{transform:scale(1.1) rotate(-8deg)}.voicebtn.talk{animation:talk .35s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scale(1.18)}}
+.intro h1 .w{display:inline-block;white-space:nowrap}.intro h1 .c{display:inline-block;animation:letter .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes letter{from{opacity:0;transform:translateY(.6em) rotate(8deg)}}
+.intro h1:hover .c{animation:bob .5s ease-in-out both;animation-delay:calc(var(--i)*18ms)}
+@keyframes bob{50%{transform:translateY(-.12em)}}
+.floaty{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaty span{position:absolute;bottom:-40px;font-size:22px;opacity:.0;animation:floatup linear infinite}
+@keyframes floatup{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}90%{opacity:.35}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+header,main,section,footer{position:relative;z-index:1}
+.go{position:relative;overflow:hidden}.go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.2s ease-in-out 1.5s infinite}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.hi-bubble{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink,#14231b);color:var(--paper,#fff);padding:12px 18px;border-radius:18px;font-weight:600;max-width:min(92vw,520px);text-align:center;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:bubble .5s cubic-bezier(.2,1.4,.4,1) both}
+.hi-bubble.out{animation:bubbleOut .4s ease-in forwards}
+@keyframes bubble{from{opacity:0;transform:translate(-50%,30px) scale(.8)}}@keyframes bubbleOut{to{opacity:0;transform:translate(-50%,20px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -58,7 +77,7 @@ html[data-look=premium] .intro h1{font-weight:500;letter-spacing:-.01em}
 .intro h1,.intro p{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.intro p{animation-delay:.12s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 </style>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="floaty" id="floaty" aria-hidden="true"></div>
 <header><div class="wrap"><div class="brand">Side hustle builder</div><nav class="hnav">
 <div class="looks" role="group" aria-label="Look" id="looks">
 <button type="button" data-look="cheque"><i style="background:#e2eee6"></i><span data-i="look_cheque">Cheque</span></button>
@@ -67,7 +86,7 @@ html[data-look=premium] .intro h1{font-weight:500;letter-spacing:-.01em}
 </div>
 <select id="lang" aria-label="Language"></select>
 <a href="/build.html">Find my kit</a><a href="/support.html" data-i="nav_support">Support</a><a href="/contact.html" data-i="nav_contact">Contact</a>
-<button class="logbtn" id="openLog" type="button" aria-controls="log"><span data-i="log">Your log</span><b id="logCount">0</b></button></nav></div></header>
+<button class="voicebtn" id="voice" type="button" aria-pressed="true"><span aria-hidden="true" id="voiceIco">🔊</span></button><button class="logbtn" id="openLog" type="button" aria-controls="log"><span data-i="log">Your log</span><b id="logCount">0</b></button></nav></div></header>
 <section class="intro"><div class="wrap">
 <h1 data-i="h1">Fill in the blanks. Get the business.</h1>
 <p data-i="intro">Write what you've got below, like filling in a cheque. You'll get what to sell, what to charge and the sums to your monthly target.</p>
@@ -288,7 +307,7 @@ async function loadLang(l){
  try{localStorage.setItem('shb-lang',l)}catch{}
  applyText();
 }
-function applyText(){
+function applyText(){setTimeout(()=>{splitH1();try{voiceUI()}catch{}},0);
  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i)});
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=T(e.dataset.ph)});
  $('engOnly').hidden=lang==='en';
@@ -490,7 +509,25 @@ function wireBuy(p){
 let startLang='en';try{startLang=localStorage.getItem('shb-lang')||''}catch{};
 if(!startLang){const n=(navigator.language||'en').slice(0,2).toLowerCase();startLang=LANGS.some(x=>x[0]===n)?n:'en'}
 fetch('/api/price').then(r=>r.json()).then(d=>{price=d;teaser();const b=$('buyBox');if(b&&current){b.outerHTML=buyHTML();wireBuy(current);b.classList&&0}const nb=$('buyBox');if(nb)nb.classList.add('in')}).catch(()=>{});
-loadLang(startLang).then(()=>{const last=store.get()[0];if(last)show(last.plan,true,true)});
+
+// ---- alive: letters, floating icons, ripples, voice hello ----
+function splitH1(){const h=document.querySelector('.intro h1');if(!h||reduce)return;const t=h.textContent;let i=0;
+ h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<span class="c" style="--i:'+(i++)+';animation-delay:'+(i*28)+'ms">'+esc(c)+'</span>').join('')+'</span>').join(' ')}
+(function floaty(){if(reduce)return;const f=$('floaty');const ic=['💷','💵','💶','🪙','🚀','💡','📈','⭐','🛠️','✨'];
+ for(let n=0;n<14;n++){const e=document.createElement('span');e.textContent=ic[n%ic.length];e.style.left=(Math.random()*100)+'vw';e.style.fontSize=(16+Math.random()*18)+'px';e.style.animationDuration=(14+Math.random()*16)+'s';e.style.animationDelay=(-Math.random()*25)+'s';f.appendChild(e)}})();
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.go,.btn,.looks button');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='ripple';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(s);setTimeout(()=>s.remove(),650)});
+const VKEY='shb-voice';let voiceOn=true;try{voiceOn=localStorage.getItem(VKEY)!=='off'}catch{}
+let greeted=false;try{greeted=sessionStorage.getItem('shb-greeted')==='1'}catch{}
+function voiceUI(){$('voiceIco').textContent=voiceOn?'🔊':'🔇';$('voice').setAttribute('aria-pressed',voiceOn);const l=T(voiceOn?'voice_on':'voice_off');$('voice').title=l;$('voice').setAttribute('aria-label',l)}
+function bubble(t){const b=document.createElement('div');b.className='hi-bubble';b.setAttribute('role','status');b.textContent='👋 '+t;document.body.appendChild(b);setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),450)},5200)}
+function sayHi(force){if(greeted&&!force)return;greeted=true;try{sessionStorage.setItem('shb-greeted','1')}catch{}
+ const text=T('greet');bubble(text);if(!voiceOn||!('speechSynthesis' in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const lang=document.documentElement.lang||'en';u.lang=lang;u.rate=1;u.pitch=1.05;
+ const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)));if(vs.length)u.voice=vs.find(v=>/natural|neural|google|premium|enhanced/i.test(v.name))||vs[0];
+ u.onstart=()=>$('voice').classList.add('talk');u.onend=u.onerror=()=>$('voice').classList.remove('talk');speechSynthesis.speak(u)}catch{}}
+$('voice').onclick=e=>{e.stopPropagation();voiceOn=!voiceOn;try{localStorage.setItem(VKEY,voiceOn?'on':'off')}catch{};voiceUI();if(voiceOn)sayHi(true);else{try{speechSynthesis.cancel()}catch{};$('voice').classList.remove('talk')}};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#voice'))return;sayHi(false)},{once:true,capture:true}));
+loadLang(startLang).then(()=>{splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
 }
 </script>
 </body>

@@ -96,5 +96,8 @@
 "checkout_err": "Nie udało się otworzyć strony płatności. Spróbuj ponownie.",
 "terms": "Regulamin",
 "privacy": "Prywatność",
-"english_only": "Regulamin, prywatność i strony pomocy są po angielsku."
+"english_only": "Regulamin, prywatność i strony pomocy są po angielsku.",
+"greet": "Cześć! Powiedz mi, co masz, a zbuduję ci biznes na boku.",
+"voice_on": "Powitanie głosowe włączone",
+"voice_off": "Powitanie głosowe wyłączone"
 }

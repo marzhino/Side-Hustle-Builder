@@ -96,5 +96,8 @@
 "checkout_err": "Ukurasa wa malipo haukuweza kufunguka. Tafadhali jaribu tena.",
 "terms": "Masharti",
 "privacy": "Faragha",
-"english_only": "Kurasa za masharti, faragha na msaada ziko kwa Kiingereza."
+"english_only": "Kurasa za masharti, faragha na msaada ziko kwa Kiingereza.",
+"greet": "Habari! Niambie ulicho nacho, nami nitakujengea biashara ya ziada.",
+"voice_on": "Salamu ya sauti imewashwa",
+"voice_off": "Salamu ya sauti imezimwa"
 }

@@ -96,5 +96,8 @@
 "checkout_err": "Ibe ịkwụ ụgwọ enweghị ike imeghe. Biko nwalee ọzọ.",
 "terms": "Usoro",
 "privacy": "Nzuzo",
-"english_only": "Ibe usoro, nzuzo na nkwado dị n'asụsụ Bekee."
+"english_only": "Ibe usoro, nzuzo na nkwado dị n'asụsụ Bekee.",
+"greet": "Ndewo! Gwa m ihe ị nwere, m ga-ewuru gị azụmahịa n'akụkụ.",
+"voice_on": "Ekele olu gbanyere",
+"voice_off": "Ekele olu gbanyụrụ"
 }

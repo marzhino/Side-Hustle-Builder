@@ -96,5 +96,8 @@
 "checkout_err": "Paj peman an pa t kapab louvri. Tanpri eseye ankò.",
 "terms": "Kondisyon",
 "privacy": "Konfidansyalite",
-"english_only": "Paj kondisyon, konfidansyalite ak sipò yo nan lang angle."
+"english_only": "Paj kondisyon, konfidansyalite ak sipò yo nan lang angle.",
+"greet": "Bonjou! Di m sa ou genyen, m ap bati yon ti biznis sou kote pou ou.",
+"voice_on": "Bonjou vwa limen",
+"voice_off": "Bonjou vwa etenn"
 }

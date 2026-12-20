@@ -96,5 +96,8 @@
 "checkout_err": "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuch es noch einmal.",
 "terms": "AGB",
 "privacy": "Datenschutz",
-"english_only": "Die Seiten zu AGB, Datenschutz und Support sind auf Englisch."
+"english_only": "Die Seiten zu AGB, Datenschutz und Support sind auf Englisch.",
+"greet": "Hallo! Sag mir, was du hast, und ich baue dir ein Nebengeschäft.",
+"voice_on": "Sprachbegrüßung an",
+"voice_off": "Sprachbegrüßung aus"
 }
