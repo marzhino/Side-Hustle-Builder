@@ -32,6 +32,7 @@ export async function onRequestPost({ request, env }) {
           description: 'SHB starter kit, one-off',
           name: 'SHB "Build it for me" starter kit',
           tax_mode: 'internal',
+          quantity: { minimum: 1, maximum: 1 },
           unit_price: { amount: String(p.now), currency_code: 'GBP' },
           product: { name: 'SHB "Build it for me" starter kit', tax_category: 'standard', description: 'A full side-business starter kit made by AI from your answers: 30-day plan, outreach messages, price sheet, one-page website and launch posts. Delivered instantly on screen.' },
         },
