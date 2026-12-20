@@ -111,5 +111,12 @@
 "share": "Utwórz kartę do udostępnienia",
 "share_tag": "Zaplanowałem biznes na boku w SHB",
 "share_note": "Plan napisany przez AI, bez gwarancji zarobków",
-"spin_list": "prowadzenie auta|gotowanie|sprzątanie|obsługa klienta|media społecznościowe|naprawy|korepetycje|fotografia|pisanie|sprzedaż online|fitness|opieka nad ludźmi|fryzjerstwo i uroda|projektowanie"
+"spin_list": "prowadzenie auta|gotowanie|sprzątanie|obsługa klienta|media społecznościowe|naprawy|korepetycje|fotografia|pisanie|sprzedaż online|fitness|opieka nad ludźmi|fryzjerstwo i uroda|projektowanie",
+"daily_h": "💡 Pomysł na biznes dnia",
+"use_idea": "Użyj tego pomysłu",
+"wheel_btn": "🎡 Zakręć kołem pomysłów",
+"wheel_go": "Kręć!",
+"wheel_land": "Wypadło na:",
+"idea_prefix": "Interesuje mnie: {name}",
+"close": "Zamknij"
 }

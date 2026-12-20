@@ -111,5 +111,12 @@
 "share": "Criar cartão para partilhar",
 "share_tag": "Planeei o meu negócio extra no SHB",
 "share_note": "Plano escrito por IA, sem garantia de rendimento",
-"spin_list": "condução|cozinha|limpeza|atendimento ao cliente|redes sociais|reparações|explicações|fotografia|escrita|vendas online|fitness|cuidar de pessoas|cabeleireiro e beleza|design"
+"spin_list": "condução|cozinha|limpeza|atendimento ao cliente|redes sociais|reparações|explicações|fotografia|escrita|vendas online|fitness|cuidar de pessoas|cabeleireiro e beleza|design",
+"daily_h": "💡 Ideia de negócio do dia",
+"use_idea": "Usar esta ideia",
+"wheel_btn": "🎡 Gira a roda de negócios",
+"wheel_go": "Girar!",
+"wheel_land": "Calhou-te:",
+"idea_prefix": "Interessado em: {name}",
+"close": "Fechar"
 }

@@ -111,5 +111,12 @@
 "share": "Crea una card da condividere",
 "share_tag": "Ho pianificato la mia attività extra su SHB",
 "share_note": "Piano scritto dall'IA, nessuna garanzia di guadagno",
-"spin_list": "guida|cucina|pulizie|servizio clienti|social media|riparazioni|ripetizioni|fotografia|scrittura|vendita online|fitness|assistenza alle persone|capelli e bellezza|design"
+"spin_list": "guida|cucina|pulizie|servizio clienti|social media|riparazioni|ripetizioni|fotografia|scrittura|vendita online|fitness|assistenza alle persone|capelli e bellezza|design",
+"daily_h": "💡 L'idea del giorno",
+"use_idea": "Usa questa idea",
+"wheel_btn": "🎡 Gira la ruota delle idee",
+"wheel_go": "Gira!",
+"wheel_land": "Sei finito su:",
+"idea_prefix": "Mi interessa: {name}",
+"close": "Chiudi"
 }

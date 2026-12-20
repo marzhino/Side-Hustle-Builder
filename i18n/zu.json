@@ -111,5 +111,12 @@
 "share": "Yenza ikhadi lokwabelana",
 "share_tag": "Ngihlele ibhizinisi lami eliseceleni ku-SHB",
 "share_note": "Uhlelo olubhalwe yi-AI, akusona isiqinisekiso semali",
-"spin_list": "ukushayela|ukupheka|ukuhlanza|ukusiza amakhasimende|izinkundla zokuxhumana|ukulungisa|ukufundisa|ukuthwebula|ukubhala|ukuthengisa ku-inthanethi|ukuzivocavoca|ukunakekela abantu|izinwele nobuhle|ukuklama"
+"spin_list": "ukushayela|ukupheka|ukuhlanza|ukusiza amakhasimende|izinkundla zokuxhumana|ukulungisa|ukufundisa|ukuthwebula|ukubhala|ukuthengisa ku-inthanethi|ukuzivocavoca|ukunakekela abantu|izinwele nobuhle|ukuklama",
+"daily_h": "💡 Umbono webhizinisi wanamuhla",
+"use_idea": "Sebenzisa lo mbono",
+"wheel_btn": "🎡 Phendula isondo lemibono",
+"wheel_go": "Phendula!",
+"wheel_land": "Uwele ku:",
+"idea_prefix": "Nginesithakazelo ku: {name}",
+"close": "Vala"
 }

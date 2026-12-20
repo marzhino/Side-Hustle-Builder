@@ -111,5 +111,12 @@
 "share": "Crear tarjeta para compartir",
 "share_tag": "Planeé mi negocio extra en SHB",
 "share_note": "Plan escrito por IA, sin garantía de ingresos",
-"spin_list": "conducir|cocinar|limpieza|atención al cliente|redes sociales|reparaciones|clases particulares|fotografía|redacción|vender en línea|fitness|cuidado de personas|peluquería y belleza|diseño"
+"spin_list": "conducir|cocinar|limpieza|atención al cliente|redes sociales|reparaciones|clases particulares|fotografía|redacción|vender en línea|fitness|cuidado de personas|peluquería y belleza|diseño",
+"daily_h": "💡 Idea de negocio del día",
+"use_idea": "Usar esta idea",
+"wheel_btn": "🎡 Gira la rueda de negocios",
+"wheel_go": "¡Girar!",
+"wheel_land": "Te tocó:",
+"idea_prefix": "Me interesa: {name}",
+"close": "Cerrar"
 }

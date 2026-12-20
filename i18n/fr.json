@@ -111,5 +111,12 @@
 "share": "Créer une carte à partager",
 "share_tag": "J'ai planifié mon activité en plus sur SHB",
 "share_note": "Plan écrit par une IA, sans garantie de revenus",
-"spin_list": "conduite|cuisine|ménage|service client|réseaux sociaux|bricolage|cours particuliers|photographie|rédaction|vente en ligne|sport|aide à la personne|coiffure et beauté|design"
+"spin_list": "conduite|cuisine|ménage|service client|réseaux sociaux|bricolage|cours particuliers|photographie|rédaction|vente en ligne|sport|aide à la personne|coiffure et beauté|design",
+"daily_h": "💡 L'idée business du jour",
+"use_idea": "Utiliser cette idée",
+"wheel_btn": "🎡 Tourne la roue des idées",
+"wheel_go": "Tourne !",
+"wheel_land": "Tu es tombé sur :",
+"idea_prefix": "Intéressé par : {name}",
+"close": "Fermer"
 }

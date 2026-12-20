@@ -111,5 +111,12 @@
 "share": "Ƙirƙiri katin rabawa",
 "share_tag": "Na shirya ƙaramin kasuwancina a SHB",
 "share_note": "Shirin da AI ta rubuta, ba tabbacin samun kuɗi ba",
-"spin_list": "tuƙi|girki|tsaftacewa|hidimar abokan ciniki|kafofin sada zumunta|gyare-gyare|koyarwa|ɗaukar hoto|rubutu|sayarwa ta intanet|motsa jiki|kula da mutane|gashi da kwalliya|zane"
+"spin_list": "tuƙi|girki|tsaftacewa|hidimar abokan ciniki|kafofin sada zumunta|gyare-gyare|koyarwa|ɗaukar hoto|rubutu|sayarwa ta intanet|motsa jiki|kula da mutane|gashi da kwalliya|zane",
+"daily_h": "💡 Ra'ayin kasuwanci na yau",
+"use_idea": "Yi amfani da wannan ra'ayi",
+"wheel_btn": "🎡 Juya dabaran ra'ayoyi",
+"wheel_go": "Juya!",
+"wheel_land": "Ka sauka a kan:",
+"idea_prefix": "Ina sha'awar: {name}",
+"close": "Rufe"
 }

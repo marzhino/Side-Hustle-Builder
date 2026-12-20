@@ -59,6 +59,20 @@ header,main,section,footer{position:relative;z-index:1}
 .quest li.pop label{animation:qpop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes qpop{40%{transform:scale(1.04)}}
 .badge{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:99px;background:var(--pen,#14231b);color:var(--paper,#fff);font-weight:700;animation:bubble .5s cubic-bezier(.2,1.4,.4,1) both}
 .tw::after{content:"▍";animation:blink .8s infinite;margin-inline-start:2px}
+
+.ideabar{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin-top:18px}
+.daily{flex:1 1 320px;border:2px solid var(--line);border-radius:var(--rad,14px);padding:14px 18px;background:color-mix(in srgb,var(--card,#fff) 70%,transparent);animation:rise .7s .3s both}
+.daily .dh{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:4px}.daily b{font-size:19px;display:block}.daily p{margin:4px 0 10px;font-size:15px;color:var(--soft)}
+.useit,.wheelbtn{border:2px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s}
+.useit:hover,.wheelbtn:hover{transform:translateY(-2px)}
+.wheelbtn{align-self:center;font-size:17px;padding:12px 20px;animation:rise .7s .45s both}
+.wdlg{border:0;border-radius:22px;padding:0;background:var(--card,var(--paper,#fff));color:var(--ink,inherit);max-width:min(94vw,440px);width:100%}
+.wdlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+.wbox{padding:22px;text-align:center;position:relative}.wx{position:absolute;top:10px;inset-inline-end:12px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.wwrap{position:relative;width:min(80vw,340px);margin:10px auto 14px}.wpin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:28px;z-index:2;color:var(--stamp,#e6533c);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+#wheel{width:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
+#wheel text{font:700 7.2px system-ui,sans-serif;fill:#fff}
+.wspin{margin:4px auto 0}#wRes{margin-top:14px;min-height:20px}#wRes b{display:block;font-size:20px;margin:4px 0}#wRes p{margin:0 0 10px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -109,6 +123,8 @@ html[data-look=premium] .intro h1{font-weight:500;letter-spacing:-.01em}
 <section class="intro"><div class="wrap">
 <h1 data-i="h1">Fill in the blanks. Get the business.</h1>
 <p data-i="intro">Write what you've got below, like filling in a cheque. You'll get what to sell, what to charge and the sums to your monthly target.</p>
+<div class="ideabar"><div class="daily" id="daily" hidden><div class="dh" data-i="daily_h">💡 Today's hustle idea</div><b id="dName"></b><p id="dLine"></p><button type="button" class="useit" id="dUse" data-i="use_idea">Use this idea</button></div><button type="button" class="wheelbtn" id="wheelOpen" data-i="wheel_btn">🎡 Spin the hustle wheel</button></div>
+<dialog id="wheelDlg" class="wdlg"><div class="wbox"><button type="button" class="wx" id="wheelClose" aria-label="Close">✕</button><div class="wwrap"><div class="wpin" aria-hidden="true">▼</div><svg id="wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div><button type="button" class="go wspin" id="wheelSpin" data-i="wheel_go">Spin!</button><div id="wRes" aria-live="polite"></div></div></dialog>
 </div></section>
 
 <style>
@@ -326,7 +342,7 @@ async function loadLang(l){
  try{localStorage.setItem('shb-lang',l)}catch{}
  applyText();
 }
-function applyText(){setTimeout(()=>{splitH1();try{voiceUI();progress()}catch{}},0);
+function applyText(){setTimeout(()=>{splitH1();try{voiceUI();progress();if(IDEA_LIST.length&&loadIdeas._l!==lang){loadIdeas._l=lang;loadIdeas()}}catch{}},0);
  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i)});
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=T(e.dataset.ph)});
  $('engOnly').hidden=lang==='en';
@@ -584,7 +600,30 @@ async function shareCard(p){const W=1080,H=1350,cv=document.createElement('canva
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return;const file=new File([blob],'my-side-hustle-plan.png',{type:'image/png'});
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:p.name,text:T('share_tag')+' · side-hustle-builder.pages.dev'});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-side-hustle-plan.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-loadLang(startLang).then(()=>{progress();splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
+
+// ---- daily idea + hustle wheel ----
+let IDEA_LIST=[];
+async function loadIdeas(){loadIdeas._l=lang;try{const d=await (await fetch('/api/ideas?lang='+encodeURIComponent(lang))).json();IDEA_LIST=Array.isArray(d.ideas)?d.ideas:[]}catch{IDEA_LIST=[]}
+ const t=IDEA_LIST[0];if(t){$('dName').textContent=t.name;$('dLine').textContent=t.line;$('daily').hidden=false}drawWheel()}
+function useIdea(it){if(!it)return;$('skills').value=T('idea_prefix',{name:it.name});$('skills').dispatchEvent(new Event('input',{bubbles:true}));try{$('wheelDlg').close()}catch{};$('f').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>$('money').focus(),reduce?0:500)}
+$('dUse').onclick=()=>useIdea(IDEA_LIST[0]);
+const WCOL=['#e6533c','#14231b','#7b2ff7','#d8a43a','#1f7a5a','#c2185b','#2f6fd8','#ff8a3d'];
+function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
+function drawWheel(){const w=$('wheel');if(!w)return;const list=IDEA_LIST.length?IDEA_LIST:[];const n=list.length||8;let h='';
+ for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,r=100;const x0=Math.cos(a0)*r,y0=Math.sin(a0)*r,x1=Math.cos(a1)*r,y1=Math.sin(a1)*r;
+  h+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="1.5"/>`;
+  const mid=(a0+a1)/2,deg=mid*180/Math.PI,flip=Math.cos(mid)<0;h+=flip?`<text transform="rotate(${(deg+180).toFixed(1)}) translate(-18 2.5)" text-anchor="end">${esc(short(list[i]?.name||'',18))}</text>`:`<text transform="rotate(${deg.toFixed(1)}) translate(18 2.5)">${esc(short(list[i]?.name||'',18))}</text>`}
+ h+='<circle r="12" fill="#fff" stroke="#14231b" stroke-width="2"/>';w.innerHTML=h}
+let wRot=0,spinning=false;
+$('wheelOpen').onclick=()=>{$('wRes').innerHTML='';const d=$('wheelDlg');if(d.showModal)d.showModal();else d.setAttribute('open','')};
+$('wheelClose').onclick=()=>{try{$('wheelDlg').close()}catch{$('wheelDlg').removeAttribute('open')}};
+$('wheelDlg').addEventListener('click',e=>{if(e.target===$('wheelDlg'))$('wheelClose').click()});
+$('wheelSpin').onclick=()=>{if(spinning||!IDEA_LIST.length)return;spinning=true;$('wRes').innerHTML='';const n=IDEA_LIST.length,k=Math.floor(Math.random()*n);
+ // segment k centre sits at angle (k+.5)/n*360 from the top; rotate so it ends under the pin
+ const target=360-((k+.5)/n*360);wRot=wRot-(wRot%360)+360*(reduce?1:6)+target;const w=$('wheel');w.style.transform=`rotate(${wRot}deg)`;
+ let ticks=0;const tk=setInterval(()=>{if(++ticks>14)clearInterval(tk);else if(voiceOn)try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=900;g.gain.setValueAtTime(.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.05);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.06)}catch{}},140+ticks*20);
+ setTimeout(()=>{spinning=false;const it=IDEA_LIST[k];chaching();confetti();$('wRes').innerHTML=`<div class="soft">${esc(T('wheel_land'))}</div><b>${esc(it.name)}</b><p>${esc(it.line)}</p><button type="button" class="useit" id="wUse">${esc(T('use_idea'))}</button>`;$('wUse').onclick=()=>useIdea(it)},reduce?50:4300)};
+loadLang(startLang).then(()=>{loadIdeas();progress();splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
 }
 </script>
 </body>

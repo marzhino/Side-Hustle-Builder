@@ -111,5 +111,12 @@
 "share": "Paylaşım kartı oluştur",
 "share_tag": "Yan işimi SHB'de planladım",
 "share_note": "Yapay zekâ yazdı, gelir garantisi değil",
-"spin_list": "şoförlük|yemek|temizlik|müşteri hizmetleri|sosyal medya|tamir|özel ders|fotoğrafçılık|yazarlık|online satış|fitness|bakım|kuaförlük ve güzellik|tasarım"
+"spin_list": "şoförlük|yemek|temizlik|müşteri hizmetleri|sosyal medya|tamir|özel ders|fotoğrafçılık|yazarlık|online satış|fitness|bakım|kuaförlük ve güzellik|tasarım",
+"daily_h": "💡 Günün iş fikri",
+"use_idea": "Bu fikri kullan",
+"wheel_btn": "🎡 Fikir çarkını çevir",
+"wheel_go": "Çevir!",
+"wheel_land": "Denk geldin:",
+"idea_prefix": "İlgilendiğim: {name}",
+"close": "Kapat"
 }

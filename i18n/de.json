@@ -111,5 +111,12 @@
 "share": "Teilbare Karte erstellen",
 "share_tag": "Ich habe mein Nebengeschäft mit SHB geplant",
 "share_note": "Von KI geschriebener Plan, keine Einkommensgarantie",
-"spin_list": "Fahren|Kochen|Putzen|Kundenservice|Social Media|Reparaturen|Nachhilfe|Fotografie|Schreiben|Online-Verkauf|Fitness|Pflege|Friseur und Kosmetik|Design"
+"spin_list": "Fahren|Kochen|Putzen|Kundenservice|Social Media|Reparaturen|Nachhilfe|Fotografie|Schreiben|Online-Verkauf|Fitness|Pflege|Friseur und Kosmetik|Design",
+"daily_h": "💡 Die Geschäftsidee des Tages",
+"use_idea": "Diese Idee nutzen",
+"wheel_btn": "🎡 Dreh das Ideenrad",
+"wheel_go": "Drehen!",
+"wheel_land": "Gelandet auf:",
+"idea_prefix": "Interessiert an: {name}",
+"close": "Schließen"
 }

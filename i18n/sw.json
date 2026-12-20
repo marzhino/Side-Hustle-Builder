@@ -111,5 +111,12 @@
 "share": "Tengeneza kadi ya kushiriki",
 "share_tag": "Nilipanga biashara yangu ya ziada kwenye SHB",
 "share_note": "Mpango ulioandikwa na AI, si dhamana ya mapato",
-"spin_list": "udereva|upishi|usafi|huduma kwa wateja|mitandao ya kijamii|ufundi|ufundishaji|upigaji picha|uandishi|kuuza mtandaoni|mazoezi|kuhudumia watu|nywele na urembo|ubunifu"
+"spin_list": "udereva|upishi|usafi|huduma kwa wateja|mitandao ya kijamii|ufundi|ufundishaji|upigaji picha|uandishi|kuuza mtandaoni|mazoezi|kuhudumia watu|nywele na urembo|ubunifu",
+"daily_h": "💡 Wazo la biashara la leo",
+"use_idea": "Tumia wazo hili",
+"wheel_btn": "🎡 Zungusha gurudumu la mawazo",
+"wheel_go": "Zungusha!",
+"wheel_land": "Umeangukia:",
+"idea_prefix": "Ninavutiwa na: {name}",
+"close": "Funga"
 }

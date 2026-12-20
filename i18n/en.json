@@ -111,5 +111,12 @@
 "share": "Make a share card",
 "share_tag": "I planned my side hustle on SHB",
 "share_note": "AI-written plan, not an income guarantee",
-"spin_list": "driving|cooking|cleaning|customer service|social media|fixing things|tutoring|photography|writing|selling online|fitness|caring for people|hair and beauty|design"
+"spin_list": "driving|cooking|cleaning|customer service|social media|fixing things|tutoring|photography|writing|selling online|fitness|caring for people|hair and beauty|design",
+"daily_h": "💡 Today's hustle idea",
+"use_idea": "Use this idea",
+"wheel_btn": "🎡 Spin the hustle wheel",
+"wheel_go": "Spin!",
+"wheel_land": "You landed on:",
+"idea_prefix": "Interested in: {name}",
+"close": "Close"
 }
