@@ -137,5 +137,7 @@
 "c_warn": "Lezi zibalo zidinga amahora amaningi kunawo onawo. Funda impendulo eqondile ngaphambi kokuqala.",
 "c_note": "I-SHB ikubala ngentengo yohlelo, isikhathi ngokuthengisa ngakunye namahora akho (izinsuku zokusebenza ezingu-22 ngenyanga). Izilinganiso, hhayi izithembiso.",
 "en_fallback": "Kuboniswa ngesiNgisi okwamanje. Zama kamuva ngolimi lwakho.",
-"err_rate": "Ucele izinhlelo eziningi ngesikhathi esifushane. Linda imizuzu embalwa uzame futhi."
+"err_rate": "Ucele izinhlelo eziningi ngesikhathi esifushane. Linda imizuzu embalwa uzame futhi.",
+"bov_h": "Sakha uhlelo lwakho",
+"bov_note": "Ngokuvamile kuthatha imizuzwana engu-20 kuya ku-40."
 }

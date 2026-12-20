@@ -137,5 +137,7 @@
 "c_warn": "These sums need more hours than you have. Read the straight answer before you start.",
 "c_note": "SHB works these out from the plan's own price, time per sale and your hours (22 working days a month). Estimates, not promises.",
 "en_fallback": "Shown in English for now. Try again later for your language.",
-"err_rate": "You've asked for a lot of plans in a short time. Please wait a few minutes and try again."
+"err_rate": "You've asked for a lot of plans in a short time. Please wait a few minutes and try again.",
+"bov_h": "Building your plan",
+"bov_note": "This usually takes 20 to 40 seconds."
 }

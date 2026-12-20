@@ -137,5 +137,7 @@
 "c_warn": "Te wyliczenia wymagają więcej godzin, niż masz. Przeczytaj szczerą odpowiedź przed startem.",
 "c_note": "SHB liczy to z ceny w planie, czasu na sprzedaż i twoich godzin (22 dni robocze w miesiącu). Szacunki, nie obietnice.",
 "en_fallback": "Na razie po angielsku. Spróbuj później w swoim języku.",
-"err_rate": "W krótkim czasie poprosiłeś o wiele planów. Odczekaj kilka minut i spróbuj ponownie."
+"err_rate": "W krótkim czasie poprosiłeś o wiele planów. Odczekaj kilka minut i spróbuj ponownie.",
+"bov_h": "Tworzymy twój plan",
+"bov_note": "Zwykle trwa to od 20 do 40 sekund."
 }

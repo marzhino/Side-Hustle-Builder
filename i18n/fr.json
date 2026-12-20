@@ -137,5 +137,7 @@
 "c_warn": "Ces calculs demandent plus d'heures que tu n'en as. Lis la réponse franche avant de commencer.",
 "c_note": "SHB les calcule à partir du prix du plan, du temps par vente et de tes heures (22 jours ouvrés par mois). Des estimations, pas des promesses.",
 "en_fallback": "Affiché en anglais pour l'instant. Réessaie plus tard pour ta langue.",
-"err_rate": "Tu as demandé beaucoup de plans en peu de temps. Attends quelques minutes et réessaie."
+"err_rate": "Tu as demandé beaucoup de plans en peu de temps. Attends quelques minutes et réessaie.",
+"bov_h": "Création de ton plan",
+"bov_note": "Cela prend en général 20 à 40 secondes."
 }

@@ -137,5 +137,7 @@
 "c_warn": "Questi conti richiedono più ore di quelle che hai. Leggi la risposta sincera prima di iniziare.",
 "c_note": "SHB li calcola dal prezzo del piano, dal tempo per vendita e dalle tue ore (22 giorni lavorativi al mese). Stime, non promesse.",
 "en_fallback": "Mostrato in inglese per ora. Riprova più tardi per la tua lingua.",
-"err_rate": "Hai chiesto molti piani in poco tempo. Aspetta qualche minuto e riprova."
+"err_rate": "Hai chiesto molti piani in poco tempo. Aspetta qualche minuto e riprova.",
+"bov_h": "Sto creando il tuo piano",
+"bov_note": "Di solito servono da 20 a 40 secondi."
 }

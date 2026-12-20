@@ -137,5 +137,7 @@
 "c_warn": "Ìṣirò yìí nílò wákàtí ju èyí tí o ní lọ. Ka ìdáhùn òtítọ́ kí o tó bẹ̀rẹ̀.",
 "c_note": "SHB ń ṣírò èyí láti inú iye owó ètò, àkókò fún títà kọ̀ọ̀kan àti wákàtí rẹ (ọjọ́ iṣẹ́ 22 lóṣù). Ìṣirò ni, kì í ṣe ìlérí.",
 "en_fallback": "A fi Gẹ̀ẹ́sì hàn fún báyìí. Tún gbìyànjú lẹ́yìn náà fún èdè rẹ.",
-"err_rate": "O ti béèrè ọ̀pọ̀ ètò ní àkókò kúkúrú. Dúró ìṣẹ́jú díẹ̀ kí o tún gbìyànjú."
+"err_rate": "O ti béèrè ọ̀pọ̀ ètò ní àkókò kúkúrú. Dúró ìṣẹ́jú díẹ̀ kí o tún gbìyànjú.",
+"bov_h": "A ń kọ́ ètò rẹ",
+"bov_note": "Ó máa ń gba ìṣẹ́jú-àáyá 20 sí 40."
 }

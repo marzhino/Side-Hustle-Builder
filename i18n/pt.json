@@ -137,5 +137,7 @@
 "c_warn": "Estas contas precisam de mais horas do que tens. Lê a resposta franca antes de começar.",
 "c_note": "O SHB calcula isto com o preço do plano, o tempo por venda e as tuas horas (22 dias úteis por mês). Estimativas, não promessas.",
 "en_fallback": "Mostrado em inglês por agora. Tenta mais tarde para a tua língua.",
-"err_rate": "Pediste muitos planos em pouco tempo. Espera uns minutos e tenta outra vez."
+"err_rate": "Pediste muitos planos em pouco tempo. Espera uns minutos e tenta outra vez.",
+"bov_h": "A criar o teu plano",
+"bov_note": "Costuma demorar 20 a 40 segundos."
 }

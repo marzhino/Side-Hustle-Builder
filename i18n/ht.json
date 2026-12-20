@@ -137,5 +137,7 @@
 "c_warn": "Kalkil sa yo bezwen plis èdtan pase sa ou genyen. Li repons franch lan anvan ou kòmanse.",
 "c_note": "SHB kalkile sa ak pri plan an, tan pou chak vant ak èdtan ou (22 jou travay pa mwa). Se estimasyon, se pa pwomès.",
 "en_fallback": "Montre an anglè pou kounye a. Eseye pita pou lang ou.",
-"err_rate": "Ou mande anpil plan nan yon ti tan. Tann kèk minit epi eseye ankò."
+"err_rate": "Ou mande anpil plan nan yon ti tan. Tann kèk minit epi eseye ankò.",
+"bov_h": "N ap bati plan ou",
+"bov_note": "Sa konn pran 20 a 40 segonn."
 }

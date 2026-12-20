@@ -137,5 +137,7 @@
 "c_warn": "Wannan lissafi na buƙatar awanni fiye da yadda kake da su. Karanta amsar gaskiya kafin ka fara.",
 "c_note": "SHB yana lissafa wannan daga farashin shirin, lokacin kowace sayarwa da awanninka (kwanakin aiki 22 a wata). Kiyasi ne, ba alkawari ba.",
 "en_fallback": "An nuna da Turanci a yanzu. Sake gwadawa daga baya don harshenka.",
-"err_rate": "Ka nemi shirye-shirye da yawa cikin ɗan lokaci. Jira 'yan mintuna ka sake gwadawa."
+"err_rate": "Ka nemi shirye-shirye da yawa cikin ɗan lokaci. Jira 'yan mintuna ka sake gwadawa.",
+"bov_h": "Ana gina shirinka",
+"bov_note": "Yawanci yana ɗaukar daƙiƙa 20 zuwa 40."
 }

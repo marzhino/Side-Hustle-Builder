@@ -137,5 +137,7 @@
 "c_warn": "Hesabu hizi zinahitaji saa zaidi ya ulizonazo. Soma jibu la ukweli kabla ya kuanza.",
 "c_note": "SHB inahesabu kutoka bei ya mpango, muda kwa kila mauzo na saa zako (siku 22 za kazi kwa mwezi). Makadirio, si ahadi.",
 "en_fallback": "Inaonyeshwa kwa Kiingereza kwa sasa. Jaribu baadaye kwa lugha yako.",
-"err_rate": "Umeomba mipango mingi kwa muda mfupi. Subiri dakika chache ujaribu tena."
+"err_rate": "Umeomba mipango mingi kwa muda mfupi. Subiri dakika chache ujaribu tena.",
+"bov_h": "Tunajenga mpango wako",
+"bov_note": "Kwa kawaida huchukua sekunde 20 hadi 40."
 }

@@ -15,7 +15,7 @@ h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 14px}
 .g{width:64px;height:64px;margin:0 auto 22px;border:6px solid rgb(255 255 255/.2);border-top-color:#c6ff3d;border-radius:50%;animation:s 1.1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
 p{opacity:.85;margin:8px 0}a{color:#c6ff3d}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></head>
+@media (prefers-reduced-motion:reduce){.b{animation:none!important}.g{animation-duration:1.6s}}</style></head>
 <body><i class="b b1"></i><i class="b b2"></i><div class="c"><div class="g" aria-hidden="true"></div>
 <h1>Update underway</h1>
 <p>{{NOTE}}</p>

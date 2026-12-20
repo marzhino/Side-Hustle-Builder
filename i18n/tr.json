@@ -137,5 +137,7 @@
 "c_warn": "Bu hesaplar sahip olduğundan fazla saat gerektiriyor. Başlamadan önce dürüst cevabı oku.",
 "c_note": "SHB bunları plandaki fiyat, satış başına süre ve saatlerinden (ayda 22 iş günü) hesaplar. Tahmindir, söz değil.",
 "en_fallback": "Şimdilik İngilizce gösteriliyor. Kendi dilin için sonra tekrar dene.",
-"err_rate": "Kısa sürede çok plan istedin. Birkaç dakika bekleyip tekrar dene."
+"err_rate": "Kısa sürede çok plan istedin. Birkaç dakika bekleyip tekrar dene.",
+"bov_h": "Planın hazırlanıyor",
+"bov_note": "Genellikle 20 ila 40 saniye sürer."
 }

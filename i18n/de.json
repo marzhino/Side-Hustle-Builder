@@ -137,5 +137,7 @@
 "c_warn": "Diese Rechnung braucht mehr Stunden, als du hast. Lies die ehrliche Antwort, bevor du startest.",
 "c_note": "SHB berechnet das aus dem Preis im Plan, der Zeit pro Verkauf und deinen Stunden (22 Arbeitstage im Monat). Schätzungen, keine Versprechen.",
 "en_fallback": "Vorerst auf Englisch. Versuch es später für deine Sprache.",
-"err_rate": "Du hast in kurzer Zeit viele Pläne angefragt. Bitte warte ein paar Minuten."
+"err_rate": "Du hast in kurzer Zeit viele Pläne angefragt. Bitte warte ein paar Minuten.",
+"bov_h": "Dein Plan wird erstellt",
+"bov_note": "Das dauert meist 20 bis 40 Sekunden."
 }
