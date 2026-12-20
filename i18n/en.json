@@ -139,5 +139,6 @@
 "en_fallback": "Shown in English for now. Try again later for your language.",
 "err_rate": "You've asked for a lot of plans in a short time. Please wait a few minutes and try again.",
 "bov_h": "Building your plan",
-"bov_note": "This usually takes 20 to 40 seconds."
+"bov_note": "This usually takes 20 to 40 seconds.",
+"legal_note": "SHB doesn't guarantee any income. This plan is not financial, legal or tax advice."
 }

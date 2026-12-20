@@ -496,7 +496,7 @@ function show(p,fromLog,quiet){
  <div class="sec quest" id="quest"></div><div class="sec road" id="road"></div>
  <div class="sec"><h3>${esc(T('h_week'))}</h3><p>${esc(p.week)}</p></div>
  <div class="sec"><h3>${esc(T('h_tools'))}</h3><ul>${(p.tools||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
- <div class="sec straight"><h3>${esc(T('h_straight'))}</h3><p>${esc(p.straightAnswer)}</p></div>
+ <div class="sec straight"><h3>${esc(T('h_straight'))}</h3><p>${esc(p.straightAnswer)}</p><p class="enote">${esc(T('legal_note'))}</p></div>
  ${buyHTML()}
  <div class="sec"><div class="acts"><button type="button" id="share">📸 ${esc(T('share'))}</button><button type="button" id="copy">${esc(T('copy'))}</button><button type="button" id="ask">${esc(T('ask_plan'))}</button><button type="button" id="again">${esc(T('again'))}</button></div></div>
  </article>`;

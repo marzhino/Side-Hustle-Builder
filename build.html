@@ -59,7 +59,7 @@ sec('Launch posts',(k.posts||[]).map(p=>`<div class="msg"><div class="t">${esc(p
 sec('Where to find your first 10 customers',`<ol>${(k.firstTen||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`)+
 sec('Free tools',`<ul>${(k.tools||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)+
 sec('Rules to check',`<p>${esc(k.registration)}</p>`)+
-sec('The straight answer',`<p class="straight">${esc(k.straightAnswer)}</p><p class="soft">SHB doesn't guarantee any income. This kit is AI-written ideas, not financial, legal or tax advice.</p>`);
+sec('The straight answer',`<p class="straight">${esc(k.straightAnswer)}</p><p class="soft">SHB doesn't guarantee any income. This kit is not financial, legal or tax advice.</p>`);
 $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([siteHTML(k)],{type:'text/html'}));a.download=(k.name||'my-business').replace(/[^\w -]/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'-website.html';document.body.appendChild(a);a.click();a.remove()};
 $('pr').onclick=()=>window.print();
 $('out').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}};

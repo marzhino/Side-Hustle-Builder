@@ -139,5 +139,6 @@
 "en_fallback": "Şimdilik İngilizce gösteriliyor. Kendi dilin için sonra tekrar dene.",
 "err_rate": "Kısa sürede çok plan istedin. Birkaç dakika bekleyip tekrar dene.",
 "bov_h": "Planın hazırlanıyor",
-"bov_note": "Genellikle 20 ila 40 saniye sürer."
+"bov_note": "Genellikle 20 ila 40 saniye sürer.",
+"legal_note": "SHB herhangi bir gelir garanti etmez. Bu plan finansal, hukuki veya vergi tavsiyesi değildir."
 }
