@@ -118,5 +118,12 @@
 "wheel_go": "Vire!",
 "wheel_land": "Ou tonbe sou:",
 "idea_prefix": "Mwen enterese nan: {name}",
-"close": "Fèmen"
+"close": "Fèmen",
+"m_h": "🗺️ Wout pou premye {amt} ou",
+"m_est": "Estimasyon: anviwon {n} vant a {price} chak. Se yon gid, se pa yon pwomès.",
+"m1": "Chwazi premye òf ou: {item}",
+"m2": "Pale ak 20 moun ki ka achte",
+"m3": "Fè premye vant ou",
+"m4": "{n} vant: mwatye chemen",
+"m5": "Ou fè {amt}: premye etap!"
 }

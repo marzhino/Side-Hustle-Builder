@@ -118,5 +118,12 @@
 "wheel_go": "Çevir!",
 "wheel_land": "Denk geldin:",
 "idea_prefix": "İlgilendiğim: {name}",
-"close": "Kapat"
+"close": "Kapat",
+"m_h": "🗺️ İlk {amt} yolculuğun",
+"m_est": "Tahmin: tanesi {price} olan yaklaşık {n} satış. Bir rehber, söz değil.",
+"m1": "İlk teklifini seç: {item}",
+"m2": "Alabilecek 20 kişiye anlat",
+"m3": "İlk satışını yap",
+"m4": "{n} satış: yolun yarısı",
+"m5": "{amt} kazanıldı: ilk kilometre taşı!"
 }

@@ -118,5 +118,12 @@
 "wheel_go": "Kręć!",
 "wheel_land": "Wypadło na:",
 "idea_prefix": "Interesuje mnie: {name}",
-"close": "Zamknij"
+"close": "Zamknij",
+"m_h": "🗺️ Droga do pierwszych {amt}",
+"m_est": "Szacunek: około {n} sprzedaży po {price}. Wskazówka, nie obietnica.",
+"m1": "Wybierz pierwszą ofertę: {item}",
+"m2": "Powiedz o tym 20 potencjalnym klientom",
+"m3": "Zrób pierwszą sprzedaż",
+"m4": "{n} sprzedaży: połowa drogi",
+"m5": "Zarobione {amt}: pierwszy kamień milowy!"
 }

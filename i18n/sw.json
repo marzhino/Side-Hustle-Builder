@@ -118,5 +118,12 @@
 "wheel_go": "Zungusha!",
 "wheel_land": "Umeangukia:",
 "idea_prefix": "Ninavutiwa na: {name}",
-"close": "Funga"
+"close": "Funga",
+"m_h": "🗺️ Njia ya {amt} zako za kwanza",
+"m_est": "Makadirio: takriban mauzo {n} kwa {price} kila moja. Mwongozo, si ahadi.",
+"m1": "Chagua ofa yako ya kwanza: {item}",
+"m2": "Waambie watu 20 wanaoweza kununua",
+"m3": "Fanya mauzo yako ya kwanza",
+"m4": "Mauzo {n}: nusu ya njia",
+"m5": "Umepata {amt}: hatua ya kwanza!"
 }

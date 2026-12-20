@@ -118,5 +118,12 @@
 "wheel_go": "Phendula!",
 "wheel_land": "Uwele ku:",
 "idea_prefix": "Nginesithakazelo ku: {name}",
-"close": "Vala"
+"close": "Vala",
+"m_h": "🗺️ Indlela eya ku-{amt} wakho wokuqala",
+"m_est": "Isilinganiso: cishe ukuthengisa okungu-{n} ngo-{price} ngakunye. Umhlahlandlela, akusona isithembiso.",
+"m1": "Khetha okunikezwayo kwakho kokuqala: {item}",
+"m2": "Tshela abantu abangu-20 abangathenga",
+"m3": "Yenza ukuthengisa kwakho kokuqala",
+"m4": "Ukuthengisa okungu-{n}: uphakathi nendlela",
+"m5": "Uzuze {amt}: igxathu lokuqala!"
 }

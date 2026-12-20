@@ -118,5 +118,12 @@
 "wheel_go": "Juya!",
 "wheel_land": "Ka sauka a kan:",
 "idea_prefix": "Ina sha'awar: {name}",
-"close": "Rufe"
+"close": "Rufe",
+"m_h": "🗺️ Hanyar zuwa {amt} na farko",
+"m_est": "Kiyasi: kusan sayarwa {n} a {price} kowanne. Jagora ne, ba alkawari ba.",
+"m1": "Zaɓi tayinka na farko: {item}",
+"m2": "Faɗa wa mutane 20 da za su iya saya",
+"m3": "Yi sayarwarka ta farko",
+"m4": "Sayarwa {n}: rabin hanya",
+"m5": "Ka sami {amt}: matakin farko!"
 }

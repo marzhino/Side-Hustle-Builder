@@ -118,5 +118,12 @@
 "wheel_go": "Drehen!",
 "wheel_land": "Gelandet auf:",
 "idea_prefix": "Interessiert an: {name}",
-"close": "Schließen"
+"close": "Schließen",
+"m_h": "🗺️ Weg zu deinen ersten {amt}",
+"m_est": "Schätzung: etwa {n} Verkäufe zu je {price}. Ein Richtwert, kein Versprechen.",
+"m1": "Wähle dein erstes Angebot: {item}",
+"m2": "Erzähl 20 möglichen Kunden davon",
+"m3": "Mach deinen ersten Verkauf",
+"m4": "{n} Verkäufe: Halbzeit",
+"m5": "{amt} verdient: erster Meilenstein!"
 }

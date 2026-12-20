@@ -73,6 +73,14 @@ header,main,section,footer{position:relative;z-index:1}
 #wheel{width:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
 #wheel text{font:700 7.2px system-ui,sans-serif;fill:#fff}
 .wspin{margin:4px auto 0}#wRes{margin-top:14px;min-height:20px}#wRes b{display:block;font-size:20px;margin:4px 0}#wRes p{margin:0 0 10px;color:var(--soft)}
+
+.road ol{list-style:none;padding:0;margin:14px 0 4px;position:relative}
+.road ol::before{content:"";position:absolute;inset-inline-start:15px;top:10px;bottom:10px;width:3px;background:color-mix(in srgb,var(--line) 80%,transparent)}
+.road li{position:relative;padding:6px 0 14px 46px;cursor:pointer}
+.road li .dot{position:absolute;inset-inline-start:4px;top:4px;width:25px;height:25px;border-radius:50%;border:3px solid var(--line);background:var(--card,var(--paper,#fff));display:grid;place-items:center;font-size:13px;transition:transform .3s,background .3s}
+.road li.on .dot{background:var(--stamp,#e6533c);border-color:var(--stamp,#e6533c);color:#fff;transform:scale(1.12)}
+.road li.on span{font-weight:700}.road li:last-child .dot{width:31px;height:31px;inset-inline-start:1px}
+.road .est{font-size:13px;color:var(--soft);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -444,7 +452,7 @@ function show(p,fromLog,quiet){
  <div class="sec"><h3>${esc(T('h_prices'))}</h3><div class="scroll"><table><thead><tr><th>${esc(T('th_what'))}</th><th>${esc(T('th_price'))}</th><th>${esc(T('th_why'))}</th></tr></thead><tbody>${(p.prices||[]).map(x=>`<tr><td>${esc(x.item)}</td><td class="n">${esc(x.price)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="sec"><h3>${esc(T('h_sums'))}</h3><p>${esc(p.maths)}</p></div>
  <div class="sec"><h3>${esc(T('h_month'))}</h3><div class="ramp">${ramp.map(r=>`<div><span>${esc(r.m)}</span><i data-w="${Math.max(2,Math.min(100,(+r.v||0)/max*100))}"></i><em>${fmtP(r.v)}</em></div>`).join('')}<div class="t"><span>${esc(T('target'))}</span><i data-w="${(+p.target||0)/max*100}"></i><em>${fmtP(p.target)}</em></div></div></div>
- <div class="sec quest" id="quest"></div>
+ <div class="sec quest" id="quest"></div><div class="sec road" id="road"></div>
  <div class="sec"><h3>${esc(T('h_week'))}</h3><p>${esc(p.week)}</p></div>
  <div class="sec"><h3>${esc(T('h_tools'))}</h3><ul>${(p.tools||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
  <div class="sec straight"><h3>${esc(T('h_straight'))}</h3><p>${esc(p.straightAnswer)}</p></div>
@@ -463,7 +471,7 @@ function show(p,fromLog,quiet){
 function wire(p){
  $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'',T('h_sell')+': '+p.whatYouSell,T('who_buys')+' '+p.whoBuys,'',T('h_prices')+':',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'',T('h_sums')+': '+p.maths,'',T('h_days')+':',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'',T('h_week')+': '+p.week,'',T('h_straight')+': '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent=T('copied')}catch{$('copy').textContent=T('copy_blocked')}};
  $('ask').onclick=()=>help(true);
- quest(p);$('share').onclick=()=>shareCard(p);
+ quest(p);road(p);$('share').onclick=()=>shareCard(p);
  wireBuy(p);
  $('again').onclick=()=>{$('f').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('money').focus(),400)};
 }
@@ -623,6 +631,16 @@ $('wheelSpin').onclick=()=>{if(spinning||!IDEA_LIST.length)return;spinning=true;
  const target=360-((k+.5)/n*360);wRot=wRot-(wRot%360)+360*(reduce?1:6)+target;const w=$('wheel');w.style.transform=`rotate(${wRot}deg)`;
  let ticks=0;const tk=setInterval(()=>{if(++ticks>14)clearInterval(tk);else if(voiceOn)try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=900;g.gain.setValueAtTime(.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.05);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.06)}catch{}},140+ticks*20);
  setTimeout(()=>{spinning=false;const it=IDEA_LIST[k];chaching();confetti();$('wRes').innerHTML=`<div class="soft">${esc(T('wheel_land'))}</div><b>${esc(it.name)}</b><p>${esc(it.line)}</p><button type="button" class="useit" id="wUse">${esc(T('use_idea'))}</button>`;$('wUse').onclick=()=>useIdea(it)},reduce?50:4300)};
+
+// ---- road to first milestone (estimates only) ----
+function nice(n){const p=Math.pow(10,Math.floor(Math.log10(Math.max(1,n))));return Math.max(1,Math.round(n/p*2)/2*p)}
+function road(p){const box=$('road');if(!box)return;const pr=(p.prices||[])[0];const num=pr?parseFloat(String(pr.price).replace(/[^\d.]/g,'')):NaN;
+ if(!pr||!isFinite(num)||num<=0){box.remove();return}
+ const c=p.cur||cur,goal=nice((+p.target||0)/90)||num,n=Math.max(1,Math.ceil(goal/num)),amt=fmt(goal,c);
+ const steps=[T('m1',{item:pr.item}),T('m2'),T('m3'),...(n>2?[T('m4',{n:Math.ceil(n/2)})]:[]),T('m5',{amt})];
+ const id='road|'+(p.name||'')+'|'+(p.target||''),all=qget(),done=new Set(all[id]||[]);
+ box.innerHTML=`<h3>${esc(T('m_h',{amt}))}</h3><p class="est">${esc(T('m_est',{n,price:pr.price}))}</p><ol>${steps.map((t,i)=>`<li class="${done.has(i)?'on':''}" data-r="${i}" role="checkbox" aria-checked="${done.has(i)}" tabindex="0"><b class="dot">${i===steps.length-1?'🏁':done.has(i)?'✓':i+1}</b><span>${esc(t)}</span></li>`).join('')}</ol>`;
+ box.querySelectorAll('li').forEach(li=>{const tog=()=>{const i=+li.dataset.r;const on=!done.has(i);on?done.add(i):done.delete(i);li.classList.toggle('on',on);li.setAttribute('aria-checked',on);li.querySelector('.dot').textContent=i===steps.length-1?'🏁':on?'✓':i+1;const a=qget();a[id]=[...done];qput(a);if(on){chaching();if(i===steps.length-1)confetti()}};li.onclick=tog;li.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}}})}
 loadLang(startLang).then(()=>{loadIdeas();progress();splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
 }
 </script>

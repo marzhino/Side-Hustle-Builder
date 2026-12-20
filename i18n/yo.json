@@ -118,5 +118,12 @@
 "wheel_go": "Yí i!",
 "wheel_land": "O balẹ̀ sí:",
 "idea_prefix": "Mo nífẹ̀ẹ́ sí: {name}",
-"close": "Pa á dé"
+"close": "Pa á dé",
+"m_h": "🗺️ Ọ̀nà sí {amt} àkọ́kọ́ rẹ",
+"m_est": "Ìṣirò: nǹkan bí títà {n} ní {price} ọ̀kọ̀ọ̀kan. Ìtọ́sọ́nà ni, kì í ṣe ìlérí.",
+"m1": "Yan ọjà àkọ́kọ́ rẹ: {item}",
+"m2": "Sọ fún ènìyàn 20 tí ó lè rà",
+"m3": "Ṣe títà àkọ́kọ́ rẹ",
+"m4": "Títà {n}: o ti dé ààbọ̀",
+"m5": "O ti jèrè {amt}: àmì àkọ́kọ́!"
 }

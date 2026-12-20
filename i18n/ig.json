@@ -118,5 +118,12 @@
 "wheel_go": "Tụgharịa!",
 "wheel_land": "Ị dakwasịrị na:",
 "idea_prefix": "Enwere m mmasị na: {name}",
-"close": "Mechie"
+"close": "Mechie",
+"m_h": "🗺️ Ụzọ gaa {amt} mbụ gị",
+"m_est": "Atụmatụ: ihe dị ka ire {n} na {price} nke ọ bụla. Nduzi, ọ bụghị nkwa.",
+"m1": "Họrọ onyinye mbụ gị: {item}",
+"m2": "Gwa mmadụ 20 nwere ike ịzụ",
+"m3": "Mee ire mbụ gị",
+"m4": "Ire {n}: ọkara ụzọ",
+"m5": "Ị nwetala {amt}: ihe ịga nke ọma mbụ!"
 }

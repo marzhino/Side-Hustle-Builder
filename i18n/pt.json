@@ -118,5 +118,12 @@
 "wheel_go": "Girar!",
 "wheel_land": "Calhou-te:",
 "idea_prefix": "Interessado em: {name}",
-"close": "Fechar"
+"close": "Fechar",
+"m_h": "🗺️ Rumo aos primeiros {amt}",
+"m_est": "Estimativa: cerca de {n} vendas a {price} cada. Um guia, não uma promessa.",
+"m1": "Escolhe a tua primeira oferta: {item}",
+"m2": "Fala com 20 possíveis clientes",
+"m3": "Faz a tua primeira venda",
+"m4": "{n} vendas: a meio caminho",
+"m5": "{amt} ganhos: primeiro marco!"
 }

@@ -118,5 +118,12 @@
 "wheel_go": "Spin!",
 "wheel_land": "You landed on:",
 "idea_prefix": "Interested in: {name}",
-"close": "Close"
+"close": "Close",
+"m_h": "🗺️ Road to your first {amt}",
+"m_est": "Estimate: about {n} sales at {price} each. A guide, not a promise.",
+"m1": "Choose your first offer: {item}",
+"m2": "Tell 20 people who might buy",
+"m3": "Make your first sale",
+"m4": "{n} sales: halfway there",
+"m5": "{amt} earned: first milestone!"
 }
