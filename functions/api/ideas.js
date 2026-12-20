@@ -17,6 +17,7 @@ export async function onRequestGet({ request, env }) {
   }
   let ideas = picks.map(x => ({ name: x.name, line: x.sell, who: x.who }));
   let translated = lang === 'en';
+  const tried = [];
   if (lang !== 'en') {
     const key = `ideas:${day}:${lang}`;
     let cached = null;
@@ -28,15 +29,15 @@ export async function onRequestGet({ request, env }) {
           system: `Translate side-business ideas into ${langName(lang)}. Keep each meaning exact, natural and short. Keep brand names (Google, Canva, WhatsApp) as they are. Return JSON only: {"ideas":[{"name":"","line":"","who":""}]} in the same order.`,
           messages: [{ role: 'user', content: JSON.stringify({ ideas }) }],
           json: true, maxTokens: 6000, timeoutMs: 40000,
-        });
+        }, tried);
         const t = parseJSON(text);
         if (Array.isArray(t?.ideas) && t.ideas.length === ideas.length && t.ideas.every(x => x && x.name && x.line)) {
           ideas = t.ideas.map(x => ({ name: String(x.name).slice(0, 80), line: String(x.line).slice(0, 300), who: String(x.who || '').slice(0, 200) }));
           translated = true;
           if (env.KITS) { try { await env.KITS.put(key, JSON.stringify(ideas), { expirationTtl: 60 * 60 * 48 }); } catch {} }
         }
-      } catch (e) { console.log('ideas translate failed', e.message); }
+      } catch (e) { console.log('ideas translate failed', e.message); tried.push(e.message); }
     }
   }
-  return reply({ day, ideas, translated });
+  return reply({ day, ideas, translated, ...(translated ? {} : { tried: tried.map(t => String(t).slice(0, 80)) }) });
 }
