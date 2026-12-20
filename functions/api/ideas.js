@@ -2,11 +2,12 @@
 // One AI translation per language per day, saved in the KITS store when it is connected.
 import { IDEAS } from './_library.js';
 import { ask, parseJSON, reply } from './_ai.js';
-import { langName } from './_lang.js';
+import { langName, LANG_NAMES } from './_lang.js';
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
-  const lang = /^[a-z]{2}$/.test(url.searchParams.get('lang') || '') ? url.searchParams.get('lang') : 'en';
+  const q = url.searchParams.get('lang') || 'en';
+  const lang = Object.prototype.hasOwnProperty.call(LANG_NAMES, q) ? q : 'en';
   const day = new Date().toISOString().slice(0, 10);
   const n = Math.floor(Date.parse(day) / 86400000);
   const picks = [];

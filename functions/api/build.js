@@ -1,9 +1,11 @@
 import { paddle } from './_pay.js';
 import { ask, parseJSON, reply, clip } from './_ai.js';
 import { validCur, curSym, langRule } from './_lang.js';
+import { checkKit, limited } from './_check.js';
 
 
 export async function onRequestPost({ request, env }) {
+  if (limited(request, 'build', 20, 600)) return reply({ error: 'Too many tries in a short time. Please wait a few minutes and refresh.' }, 429);
   let b;
   try { b = await request.json(); } catch { return reply({ error: 'Something went wrong. Refresh the page.' }, 400); }
   const id = String(b?.txn || '');
@@ -28,6 +30,20 @@ export async function onRequestPost({ request, env }) {
     if (env.KITS) { try { const k = await env.KITS.get('kit:' + id, 'json'); if (k) return reply({ kit: k, again: true }); } catch {} }
     if (remakes >= 3) return reply({ error: 'This kit has already been re-made 3 times. Email us with your order number and we will send you a copy.' }, 429);
   }
+  if (!m.built && env.KITS) {
+    try {
+      const k = await env.KITS.get('kit:' + id, 'json');
+      if (k) { await markBuilt(env, id, m, k, 0); return reply({ kit: k }); }
+    } catch {}
+  }
+  // Lock so two refreshes at once don't build two different kits.
+  if (env.KITS) {
+    try {
+      const lk = await env.KITS.get('lock:' + id);
+      if (lk && Date.now() - +lk < 170000) return reply({ building: true, error: 'Your kit is still being made. Keep this page open; it will appear by itself.' }, 202);
+      await env.KITS.put('lock:' + id, String(Date.now()), { expirationTtl: 180 });
+    } catch {}
+  }
   const cur = validCur(m.cur), sym = curSym(cur);
   const prompt = `I paid for a full side-business starter kit. Build it from my answers.
 I have ${sym}${m.money}, ${m.hours} hours a day. I want ${sym}${m.target}/month. Currency: ${cur}.
@@ -45,16 +61,35 @@ Return JSON only:
   let kit;
   try {
     const { text, source } = await ask(env, { messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 20000, timeoutMs: 120000 }, tried);
-    kit = parseJSON(text);
-    if (!kit?.name || !Array.isArray(kit.weeks)) throw new Error('bad kit');
-    kit.source = source;
+    let chk = checkKit(parseJSON(text));
+    if (!chk.ok) {
+      tried.push('kit missing ' + chk.missing.join(','));
+      const again = await ask(env, { messages: [{ role: 'user', text: prompt }, { role: 'model', text }, { role: 'user', text: 'Your kit is missing or has empty: ' + chk.missing.join(', ') + '. Send the complete kit again as one valid JSON object, same shape, every part filled in.' }], json: true, maxTokens: 20000, timeoutMs: 120000 }, tried);
+      chk = checkKit(parseJSON(again.text));
+      if (!chk.ok) throw new Error('bad kit');
+    }
+    kit = chk.kit; kit.source = source;
   } catch (e) {
+    await unlock(env, id);
     return reply({ error: 'Our AI is busy right now, so your kit could not be made yet. Your payment is safe: refresh this page in a minute and it will try again.', tried }, 503);
   }
   kit.cur = cur;
-  try {
-    await paddle(env, 'PATCH', 'transactions/' + id, { custom_data: { ...m, built: m.built || new Date().toISOString(), built_name: clip(kit.name, 100), remakes: String(m.built ? remakes + 1 : 0) } });
-  } catch (e) { console.log('could not mark built', e.message); }
-  if (env.KITS) { try { await env.KITS.put('kit:' + id, JSON.stringify(kit), { expirationTtl: 60 * 60 * 24 * 400 }); } catch (e) { console.log('kit not stored', e.message); } }
-  return reply({ kit, again: !!m.built });
+  // Save the kit first and confirm it, then mark the order as built.
+  let saved = false;
+  if (env.KITS) {
+    try {
+      await env.KITS.put('kit:' + id, JSON.stringify(kit), { expirationTtl: 60 * 60 * 24 * 400 });
+      saved = true;
+    } catch (e) { console.log('kit not stored', e.message); }
+  }
+  await markBuilt(env, id, m, kit, m.built ? remakes + 1 : 0);
+  await unlock(env, id);
+  return reply({ kit, again: !!m.built, saved });
 }
+
+async function markBuilt(env, id, m, kit, remakes) {
+  try {
+    await paddle(env, 'PATCH', 'transactions/' + id, { custom_data: { ...m, built: m.built || new Date().toISOString(), built_name: clip(kit.name, 100), remakes: String(remakes) } });
+  } catch (e) { console.log('could not mark built', e.message); }
+}
+async function unlock(env, id) { if (env.KITS) { try { await env.KITS.delete('lock:' + id); } catch {} } }

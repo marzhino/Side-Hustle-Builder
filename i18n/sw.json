@@ -125,5 +125,17 @@
 "m2": "Waambie watu 20 wanaoweza kununua",
 "m3": "Fanya mauzo yako ya kwanza",
 "m4": "Mauzo {n}: nusu ya njia",
-"m5": "Umepata {amt}: hatua ya kwanza!"
+"m5": "Umepata {amt}: hatua ya kwanza!",
+"ai_est": "Makadirio ya AI",
+"retry": "Jaribu tena upate mpango binafsi",
+"c_h": "Kagua hesabu",
+"c_tag": "Imehesabiwa na SHB",
+"c_sales": "Mauzo kwa mwezi kwa {price}",
+"c_hours": "Saa zako za kazi kwa mwezi",
+"c_hourly": "Utahitaji kupata kwa saa",
+"c_need": "Saa za mauzo hayo ({h} saa kila moja)",
+"c_warn": "Hesabu hizi zinahitaji saa zaidi ya ulizonazo. Soma jibu la ukweli kabla ya kuanza.",
+"c_note": "SHB inahesabu kutoka bei ya mpango, muda kwa kila mauzo na saa zako (siku 22 za kazi kwa mwezi). Makadirio, si ahadi.",
+"en_fallback": "Inaonyeshwa kwa Kiingereza kwa sasa. Jaribu baadaye kwa lugha yako.",
+"err_rate": "Umeomba mipango mingi kwa muda mfupi. Subiri dakika chache ujaribu tena."
 }

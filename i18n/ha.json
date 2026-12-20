@@ -125,5 +125,17 @@
 "m2": "Faɗa wa mutane 20 da za su iya saya",
 "m3": "Yi sayarwarka ta farko",
 "m4": "Sayarwa {n}: rabin hanya",
-"m5": "Ka sami {amt}: matakin farko!"
+"m5": "Ka sami {amt}: matakin farko!",
+"ai_est": "Kiyasin AI",
+"retry": "Sake gwadawa don shiri na kanka",
+"c_h": "Duba lissafi",
+"c_tag": "SHB ya lissafa",
+"c_sales": "Sayarwa a wata a {price}",
+"c_hours": "Awannin aikinka a wata",
+"c_hourly": "Za ka buƙaci samu a kowace awa",
+"c_need": "Awannin da sayarwar ke ɗauka ({h} awa kowanne)",
+"c_warn": "Wannan lissafi na buƙatar awanni fiye da yadda kake da su. Karanta amsar gaskiya kafin ka fara.",
+"c_note": "SHB yana lissafa wannan daga farashin shirin, lokacin kowace sayarwa da awanninka (kwanakin aiki 22 a wata). Kiyasi ne, ba alkawari ba.",
+"en_fallback": "An nuna da Turanci a yanzu. Sake gwadawa daga baya don harshenka.",
+"err_rate": "Ka nemi shirye-shirye da yawa cikin ɗan lokaci. Jira 'yan mintuna ka sake gwadawa."
 }

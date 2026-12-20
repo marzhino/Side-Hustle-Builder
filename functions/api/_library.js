@@ -194,6 +194,8 @@ export function libraryPlan({ cur, sym, money, hours, target, skills, avoid, use
     unitsNeeded: `${units} ${i.unit}${units === 1 ? '' : 's'}${i.monthly ? '' : ' a month'}`,
     maths: `${units} × ${f(price)}${per} = ${f(units * price)} a month. That takes about ${Math.round(need)} hours a month, and you have about ${Math.round(cap)} at ${hours} hours a day${need > cap ? ', so you will need to raise prices or get help to reach the full target' : ''}.`,
     target,
+    mainPrice: price,
+    hoursPerUnit: i.hrs,
     ramp,
     days: ['Write your offer and prices on one page.', 'List 40 people or businesses who fit "who buys".', 'Message or visit 20 of them with a free first chat or sample.', 'Contact the other 20.', 'Do your first job really well and ask for a review.', 'Follow up everyone who did not reply.', 'Ask your first customer who else could use you.'],
     week: `About half your ${hours} hours a day finding customers, half doing the work.`,

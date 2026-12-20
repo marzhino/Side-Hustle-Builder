@@ -1,9 +1,11 @@
 import { ask, reply, clip } from './_ai.js';
+import { limited } from './_check.js';
 import { priceInfo } from './_pay.js';
 
 export const SUPPORT_EMAIL = 'jamahri21@fo.wajo.ai';
 
 export async function onRequestPost({ request, env }) {
+  if (limited(request, 'support', 30, 600)) return reply({ error: 'Too many messages in a short time. Please wait a few minutes and try again.' }, 429);
   let body;
   try { body = await request.json(); } catch { return reply({ error: 'Something went wrong. Try again.' }, 400); }
   const msgs = (Array.isArray(body?.messages) ? body.messages : []).slice(-12)

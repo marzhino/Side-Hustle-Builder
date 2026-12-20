@@ -1,8 +1,10 @@
 import { priceInfo, paddle } from './_pay.js';
+import { limited } from './_check.js';
 import { reply, clip } from './_ai.js';
 import { validCur } from './_lang.js';
 
 export async function onRequestPost({ request, env }) {
+  if (limited(request, 'checkout', 10, 600)) return reply({ error: 'Too many messages in a short time. Please wait a few minutes and try again.' }, 429);
   let b;
   try { b = await request.json(); } catch { return reply({ error: 'Something went wrong. Refresh and try again.' }, 400); }
   if (b?.consent !== true) return reply({ error: 'Please tick the box to agree to the terms and refund policy.' }, 400);

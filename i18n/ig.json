@@ -125,5 +125,17 @@
 "m2": "Gwa mmadụ 20 nwere ike ịzụ",
 "m3": "Mee ire mbụ gị",
 "m4": "Ire {n}: ọkara ụzọ",
-"m5": "Ị nwetala {amt}: ihe ịga nke ọma mbụ!"
+"m5": "Ị nwetala {amt}: ihe ịga nke ọma mbụ!",
+"ai_est": "Atụmatụ AI",
+"retry": "Nwaa ọzọ maka atụmatụ nke gị",
+"c_h": "Lelee mgbakọ",
+"c_tag": "SHB gbakọrọ ya",
+"c_sales": "Ire kwa ọnwa na {price}",
+"c_hours": "Awa ọrụ gị kwa ọnwa",
+"c_hourly": "Ị ga-achọ ịkpata kwa awa",
+"c_need": "Awa ire ndị ahụ ga-ewe ({h} awa nke ọ bụla)",
+"c_warn": "Mgbakọ ndị a chọrọ awa karịa nke ị nwere. Gụọ azịza eziokwu tupu ịmalite.",
+"c_note": "SHB na-agbakọ ya site na ọnụahịa atụmatụ, oge maka ire ọ bụla na awa gị (ụbọchị ọrụ 22 kwa ọnwa). Atụmatụ, ọ bụghị nkwa.",
+"en_fallback": "Egosiri ya n'asụsụ Bekee ugbu a. Nwaa ọzọ emechaa maka asụsụ gị.",
+"err_rate": "Ị rịọla ọtụtụ atụmatụ n'obere oge. Chere nkeji ole na ole wee nwaa ọzọ."
 }

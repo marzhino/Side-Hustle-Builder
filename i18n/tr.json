@@ -125,5 +125,17 @@
 "m2": "Alabilecek 20 kişiye anlat",
 "m3": "İlk satışını yap",
 "m4": "{n} satış: yolun yarısı",
-"m5": "{amt} kazanıldı: ilk kilometre taşı!"
+"m5": "{amt} kazanıldı: ilk kilometre taşı!",
+"ai_est": "Yapay zekâ tahmini",
+"retry": "Kişisel plan için tekrar dene",
+"c_h": "Hesabı kontrol et",
+"c_tag": "SHB tarafından hesaplandı",
+"c_sales": "{price} fiyatla aylık satış",
+"c_hours": "Aylık çalışma saatlerin",
+"c_hourly": "Saatte kazanman gereken",
+"c_need": "Bu satışların aldığı saat (tanesi {h} sa)",
+"c_warn": "Bu hesaplar sahip olduğundan fazla saat gerektiriyor. Başlamadan önce dürüst cevabı oku.",
+"c_note": "SHB bunları plandaki fiyat, satış başına süre ve saatlerinden (ayda 22 iş günü) hesaplar. Tahmindir, söz değil.",
+"en_fallback": "Şimdilik İngilizce gösteriliyor. Kendi dilin için sonra tekrar dene.",
+"err_rate": "Kısa sürede çok plan istedin. Birkaç dakika bekleyip tekrar dene."
 }

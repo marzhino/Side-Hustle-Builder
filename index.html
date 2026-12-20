@@ -71,7 +71,7 @@ header,main,section,footer{position:relative;z-index:1}
 .wbox{padding:22px;text-align:center;position:relative}.wx{position:absolute;top:10px;inset-inline-end:12px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}
 .wwrap{position:relative;width:min(80vw,340px);margin:10px auto 14px}.wpin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:28px;z-index:2;color:var(--stamp,#e6533c);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 #wheel{width:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
-#wheel text{font:700 7.2px system-ui,sans-serif;fill:#fff}
+#wheel text{font:700 6.3px system-ui,sans-serif;fill:#fff}
 .wspin{margin:4px auto 0}#wRes{margin-top:14px;min-height:20px}#wRes b{display:block;font-size:20px;margin:4px 0}#wRes p{margin:0 0 10px;color:var(--soft)}
 
 .road ol{list-style:none;padding:0;margin:14px 0 4px;position:relative}
@@ -81,6 +81,12 @@ header,main,section,footer{position:relative;z-index:1}
 .road li.on .dot{background:var(--stamp,#e6533c);border-color:var(--stamp,#e6533c);color:#fff;transform:scale(1.12)}
 .road li.on span{font-weight:700}.road li:last-child .dot{width:31px;height:31px;inset-inline-start:1px}
 .road .est{font-size:13px;color:var(--soft);margin:0}
+.teaser[hidden],.daily[hidden]{display:none!important}
+#plan .figs b.long{font-size:clamp(18px,4.5vw,24px);line-height:1.2}
+#plan .figs b{overflow-wrap:anywhere}
+textarea.grow{resize:none;overflow:hidden;font:inherit;line-height:1.35;display:block;width:100%;min-height:1.6em}
+.calc{border-inline-start:6px solid var(--pen,#14231b)}.calc dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:10px 0 0}.calc dt{color:var(--soft)}.calc dd{margin:0;font-weight:800;text-align:end}.calc .warn{color:var(--stamp);font-weight:700;margin-top:10px}.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;border:1.5px solid currentColor;margin-inline-start:8px;vertical-align:middle;opacity:.8}
+.retry{margin-top:10px}.enote{font-size:13px;color:var(--soft);margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -108,7 +114,8 @@ html[data-look=bold] .brand{background:linear-gradient(90deg,#c6ff3d,#ff6b5b);-w
 .looks button{border:0;background:none;border-radius:99px;padding:6px 10px;font-size:13px;font-weight:600;min-height:36px;display:flex;align-items:center;gap:6px}
 .looks button i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgb(0 0 0/.2)}
 .looks button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-@media(max-width:640px){.looks button span{display:none}.looks button{padding:6px 8px}header .wrap{gap:8px}.hnav{gap:8px}.brand{font-size:20px}}
+@media(max-width:640px){.looks button span{display:none}.looks button{padding:6px 8px}header .wrap{gap:8px;flex-direction:column;align-items:stretch}.hnav{gap:8px 12px;justify-content:space-between}.hnav select{flex:1 1 120px;min-width:0}.brand{font-size:20px}#helpBtn{padding:10px 14px;min-height:44px;font-size:15px;bottom:max(12px,env(safe-area-inset-bottom));inset-inline-end:12px}body{padding-bottom:84px}}
+body.typing #helpBtn{opacity:0;pointer-events:none;transform:translateY(20px)}
 #lang{font-size:15px;padding:7px 8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--rad);min-height:40px;max-width:150px}
 .intro{padding:22px 0 24px}
 .intro h1{font-size:clamp(34px,5.6vw,60px);max-width:16ch}
@@ -184,7 +191,7 @@ html[data-look=premium] .go{background:var(--stamp);color:var(--onstamp)}
 <p class="sentence" id="sentence"></p>
 <p class="hourly" id="hourly" aria-live="polite"></p><div class="prog" id="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div>
 <div class="more">
-<label for="skills"><span><span data-i="skills">I'm good at, or I've worked as</span><button type="button" class="spin" id="spin"><span class="dice" aria-hidden="true">🎲</span> <span data-i="spin">Spin for an idea</span></button></span><input class="blank" id="skills" data-ph="ph_skills" autocomplete="off"></label>
+<label for="skills"><span><span data-i="skills">I'm good at, or I've worked as</span><button type="button" class="spin" id="spin"><span class="dice" aria-hidden="true">🎲</span> <span data-i="spin">Spin for an idea</span></button></span><textarea class="blank grow" id="skills" data-ph="ph_skills" autocomplete="off" rows="1"></textarea></label>
 <label for="place"><span data-i="place">I live in</span><input class="blank" id="place" data-ph="ph_place" autocomplete="off"></label>
 <label for="avoid"><span><span data-i="avoid">I won't do</span> <span style="font-weight:400;color:var(--soft)" data-i="optional">(optional)</span></span><input class="blank" id="avoid" data-ph="ph_avoid" autocomplete="off"></label>
 </div>
@@ -439,6 +446,12 @@ function loading(on){
  $('load').classList.toggle('on',on);$('go').disabled=on;
  clearInterval(mt);if(on){let i=1;$('loadMsg').textContent=T('load1');mt=setInterval(()=>{i=i%5+1;$('loadMsg').textContent=T('load'+i)},2600)}
 }
+
+function calcHTML(p){const k=p.calc||{};const c=p.cur||cur,f=n=>fmt(n,c);if(!k.hoursAvailable)return'';
+ const rows=[[T('c_hours'),k.hoursAvailable+' h'],[T('c_hourly'),f(k.hourlyNeeded)]];
+ if(k.salesNeeded)rows.unshift([T('c_sales',{price:f(k.price)}),String(k.salesNeeded)]);
+ if(k.hoursNeeded!=null)rows.push([T('c_need',{h:k.hoursPerSale}),k.hoursNeeded+' h']);
+ return `<div class="sec calc"><h3>${esc(T('c_h'))}<span class="tag">${esc(T('c_tag'))}</span></h3><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${k.fits===false?`<p class="warn">${esc(T('c_warn'))}</p>`:''}<p class="enote">${esc(T('c_note'))}</p></div>`}
 function show(p,fromLog,quiet){
  current=p;const c=p.cur||cur,fmtP=n=>fmt(n,c);
  const ramp=Array.isArray(p.ramp)?p.ramp:[];const max=Math.max(+p.target||0,...ramp.map(r=>+r.v||0))||1;
@@ -446,11 +459,11 @@ function show(p,fromLog,quiet){
  const html=`<article class="pl">
  <div class="stamp" ${fromLog?'data-log="1"':''}>${esc(T(fromLog?'from_log':'plan_ready'))}</div>
  <div class="ph"><h2 id="pname">${esc(p.name)}</h2><p>${esc(p.oneLiner)}</p></div>
- ${p.source==='library'?`<div class="sec in" style="background:color-mix(in srgb,var(--line) 30%,transparent)"><p>${esc(T('library_note'))}</p></div>`:''}
- <div class="figs"><div><b id="figT">${fmtP(p.target)}</b><span>${esc(T('fig_target'))}</span></div><div><b>${esc(p.unitsNeeded||'')}</b><span>${esc(T('fig_units'))}</span></div><div><b>${esc(hit?hit.m:T('month18'))}</b><span>${esc(T('fig_when'))}</span></div></div>
+ ${p.source==='library'?`<div class="sec in" style="background:color-mix(in srgb,var(--line) 30%,transparent)"><p>${esc(T('library_note'))}</p>${fromLog?'':`<button type="button" class="useit retry" id="retryPlan">${esc(T('retry'))}</button>`}</div>`:''}
+ <div class="figs"><div><b id="figT">${fmtP(p.target)}</b><span>${esc(T('fig_target'))}</span></div><div><b${String(p.calc?.salesNeeded||p.unitsNeeded||'').length>14?' class="long"':''}>${esc(p.calc?.salesNeeded?String(p.calc.salesNeeded):(p.unitsNeeded||''))}</b><span>${esc(T('fig_units'))}</span></div><div><b>${esc(hit?hit.m:T('month18'))}</b><span>${esc(T('fig_when'))}</span></div></div>
  <div class="sec"><h3>${esc(T('h_sell'))}</h3><p>${esc(p.whatYouSell)}</p><p style="margin-top:10px"><b>${esc(T('who_buys'))}</b> ${esc(p.whoBuys)}</p></div>
  <div class="sec"><h3>${esc(T('h_prices'))}</h3><div class="scroll"><table><thead><tr><th>${esc(T('th_what'))}</th><th>${esc(T('th_price'))}</th><th>${esc(T('th_why'))}</th></tr></thead><tbody>${(p.prices||[]).map(x=>`<tr><td>${esc(x.item)}</td><td class="n">${esc(x.price)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="sec"><h3>${esc(T('h_sums'))}</h3><p>${esc(p.maths)}</p></div>
+ <div class="sec"><h3>${esc(T('h_sums'))}<span class="tag">${esc(T('ai_est'))}</span></h3><p>${esc(p.maths)}</p></div>${calcHTML(p)}
  <div class="sec"><h3>${esc(T('h_month'))}</h3><div class="ramp">${ramp.map(r=>`<div><span>${esc(r.m)}</span><i data-w="${Math.max(2,Math.min(100,(+r.v||0)/max*100))}"></i><em>${fmtP(r.v)}</em></div>`).join('')}<div class="t"><span>${esc(T('target'))}</span><i data-w="${(+p.target||0)/max*100}"></i><em>${fmtP(p.target)}</em></div></div></div>
  <div class="sec quest" id="quest"></div><div class="sec road" id="road"></div>
  <div class="sec"><h3>${esc(T('h_week'))}</h3><p>${esc(p.week)}</p></div>
@@ -465,12 +478,13 @@ function show(p,fromLog,quiet){
   setTimeout(()=>document.querySelectorAll('#plan .ramp i').forEach(b=>b.style.width=b.dataset.w+'%'),quiet?0:500);
   if(!quiet){countUp($('figT'),+p.target,c);if(!fromLog)setTimeout(confetti,250);typeName(p.name)}
  };
- const go=()=>{$('plan').innerHTML=html;wire(p);requestAnimationFrame(()=>requestAnimationFrame(reveal))};
+ const go=()=>{$('plan').innerHTML=html;const tz=$('teaser');if(tz)tz.hidden=true;wire(p);requestAnimationFrame(()=>requestAnimationFrame(reveal))};
  document.startViewTransition&&!reduce&&!quiet?document.startViewTransition(go):go();
 }
 function wire(p){
  $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'',T('h_sell')+': '+p.whatYouSell,T('who_buys')+' '+p.whoBuys,'',T('h_prices')+':',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'',T('h_sums')+': '+p.maths,'',T('h_days')+':',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'',T('h_week')+': '+p.week,'',T('h_straight')+': '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent=T('copied')}catch{$('copy').textContent=T('copy_blocked')}};
  $('ask').onclick=()=>help(true);
+ const rb=$('retryPlan');if(rb)rb.onclick=()=>{$('f').requestSubmit?$('f').requestSubmit():$('go').click()};
  quest(p);road(p);$('share').onclick=()=>shareCard(p);
  wireBuy(p);
  $('again').onclick=()=>{$('f').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('money').focus(),400)};
@@ -487,7 +501,7 @@ $('f').addEventListener('submit',async e=>{
  try{
   const r=await fetch('/api/plan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input,history})});
   const d=await r.json().catch(()=>({}));
-  if(!r.ok||!d.plan)throw new Error(d.error||T('err_plan'));
+  if(!r.ok||!d.plan)throw new Error(r.status===429?T('err_rate'):(d.error||T('err_plan')));
   d.plan.cur=input.cur;d.plan.source=d.source;
   const l=store.get();l.unshift({at:Date.now(),input,plan:d.plan});store.set(l);drawLog();
   loading(false);show(d.plan);
@@ -521,7 +535,7 @@ $('hf').addEventListener('submit',e=>{e.preventDefault();const q=$('hq').value.t
 /* ---------- paid kit ---------- */
 let price=null;
 const gbpP=p=>{try{return new Intl.NumberFormat(lang,{style:'currency',currency:'GBP'}).format(p/100)}catch{return '£'+(p/100).toFixed(2)}};
-function teaser(){const t=$('teaser');if(!t)return;if(!price){t.hidden=true;return}t.hidden=false;
+function teaser(){const t=$('teaser');if(!t)return;if(!price||current){t.hidden=true;return}t.hidden=false;
  t.innerHTML=`<div><h3>${esc(T(price.enabled?'buy_h':'buy_soon_h'))}</h3><ul>${[1,2,3,4,5].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul></div><div class="tp">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}</div>`}
 function buyHTML(){
  if(!price||!price.enabled)return `<div class="sec buy" id="buyBox"><h3>${esc(T('buy_soon_h'))}</h3><p>${esc(T('buy_soon_p'))}</p></div>`;
@@ -611,8 +625,9 @@ async function shareCard(p){const W=1080,H=1350,cv=document.createElement('canva
 
 // ---- daily idea + hustle wheel ----
 let IDEA_LIST=[];
-async function loadIdeas(){loadIdeas._l=lang;try{const d=await (await fetch('/api/ideas?lang='+encodeURIComponent(lang))).json();IDEA_LIST=Array.isArray(d.ideas)?d.ideas:[]}catch{IDEA_LIST=[]}
- const t=IDEA_LIST[0];if(t){$('dName').textContent=t.name;$('dLine').textContent=t.line;$('daily').hidden=false}drawWheel()}
+async function loadIdeas(){loadIdeas._l=lang;try{const d=await (await fetch('/api/ideas?lang='+encodeURIComponent(lang))).json();IDEA_LIST=Array.isArray(d.ideas)?d.ideas:[];loadIdeas._tr=d.translated!==false}catch{IDEA_LIST=[]}
+ const t=IDEA_LIST[0];if(t){$('dName').textContent=t.name;$('dLine').textContent=t.line;$('daily').hidden=false}
+ let n=$('dNote');if(!n){n=document.createElement('p');n.id='dNote';n.className='enote';$('dLine').after(n)}n.textContent=(lang!=='en'&&loadIdeas._tr===false)?T('en_fallback'):'';drawWheel()}
 function useIdea(it){if(!it)return;$('skills').value=T('idea_prefix',{name:it.name});$('skills').dispatchEvent(new Event('input',{bubbles:true}));try{$('wheelDlg').close()}catch{};$('f').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>$('money').focus(),reduce?0:500)}
 $('dUse').onclick=()=>useIdea(IDEA_LIST[0]);
 const WCOL=['#e6533c','#14231b','#7b2ff7','#d8a43a','#1f7a5a','#c2185b','#2f6fd8','#ff8a3d'];
@@ -620,7 +635,7 @@ function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
 function drawWheel(){const w=$('wheel');if(!w)return;const list=IDEA_LIST.length?IDEA_LIST:[];const n=list.length||8;let h='';
  for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,r=100;const x0=Math.cos(a0)*r,y0=Math.sin(a0)*r,x1=Math.cos(a1)*r,y1=Math.sin(a1)*r;
   h+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="1.5"/>`;
-  const mid=(a0+a1)/2,deg=mid*180/Math.PI,flip=Math.cos(mid)<0;h+=flip?`<text transform="rotate(${(deg+180).toFixed(1)}) translate(-18 2.5)" text-anchor="end">${esc(short(list[i]?.name||'',18))}</text>`:`<text transform="rotate(${deg.toFixed(1)}) translate(18 2.5)">${esc(short(list[i]?.name||'',18))}</text>`}
+  const mid=(a0+a1)/2,deg=mid*180/Math.PI,flip=Math.cos(mid)<0;h+=flip?`<text transform="rotate(${(deg+180).toFixed(1)}) translate(-18 2.5)" text-anchor="end">${esc(short(list[i]?.name||'',24))}</text>`:`<text transform="rotate(${deg.toFixed(1)}) translate(18 2.5)">${esc(short(list[i]?.name||'',24))}</text>`}
  h+='<circle r="12" fill="#fff" stroke="#14231b" stroke-width="2"/>';w.innerHTML=h}
 let wRot=0,spinning=false;
 $('wheelOpen').onclick=()=>{$('wRes').innerHTML='';const d=$('wheelDlg');if(d.showModal)d.showModal();else d.setAttribute('open','')};
@@ -641,6 +656,13 @@ function road(p){const box=$('road');if(!box)return;const pr=(p.prices||[])[0];c
  const id='road|'+(p.name||'')+'|'+(p.target||''),all=qget(),done=new Set(all[id]||[]);
  box.innerHTML=`<h3>${esc(T('m_h',{amt}))}</h3><p class="est">${esc(T('m_est',{n,price:pr.price}))}</p><ol>${steps.map((t,i)=>`<li class="${done.has(i)?'on':''}" data-r="${i}" role="checkbox" aria-checked="${done.has(i)}" tabindex="0"><b class="dot">${i===steps.length-1?'🏁':done.has(i)?'✓':i+1}</b><span>${esc(t)}</span></li>`).join('')}</ol>`;
  box.querySelectorAll('li').forEach(li=>{const tog=()=>{const i=+li.dataset.r;const on=!done.has(i);on?done.add(i):done.delete(i);li.classList.toggle('on',on);li.setAttribute('aria-checked',on);li.querySelector('.dot').textContent=i===steps.length-1?'🏁':on?'✓':i+1;const a=qget();a[id]=[...done];qput(a);if(on){chaching();if(i===steps.length-1)confetti()}};li.onclick=tog;li.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}}})}
+
+// ---- grow textarea, hide Help while typing ----
+function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('grow'))grow(e.target)});
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input,textarea,select'))document.body.classList.add('typing')});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))document.body.classList.remove('typing')},50));
+$('skills').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit?$('f').requestSubmit():$('go').click()}});
 loadLang(startLang).then(()=>{loadIdeas();progress();splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
 }
 </script>

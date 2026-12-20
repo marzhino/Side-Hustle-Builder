@@ -125,5 +125,17 @@
 "m2": "Cuéntaselo a 20 posibles clientes",
 "m3": "Haz tu primera venta",
 "m4": "{n} ventas: a mitad de camino",
-"m5": "{amt} ganados: ¡primer hito!"
+"m5": "{amt} ganados: ¡primer hito!",
+"ai_est": "Estimación de la IA",
+"retry": "Intentar de nuevo para un plan personal",
+"c_h": "Comprueba las cuentas",
+"c_tag": "Calculado por SHB",
+"c_sales": "Ventas al mes a {price}",
+"c_hours": "Tus horas de trabajo al mes",
+"c_hourly": "Tendrías que ganar por hora",
+"c_need": "Horas que llevan esas ventas ({h} h cada una)",
+"c_warn": "Estas cuentas necesitan más horas de las que tienes. Lee la respuesta franca antes de empezar.",
+"c_note": "SHB lo calcula con el precio del plan, el tiempo por venta y tus horas (22 días laborables al mes). Son estimaciones, no promesas.",
+"en_fallback": "Mostrado en inglés por ahora. Vuelve a intentarlo más tarde para tu idioma.",
+"err_rate": "Has pedido muchos planes en poco tiempo. Espera unos minutos y vuelve a intentarlo."
 }

@@ -125,5 +125,17 @@
 "m2": "Sọ fún ènìyàn 20 tí ó lè rà",
 "m3": "Ṣe títà àkọ́kọ́ rẹ",
 "m4": "Títà {n}: o ti dé ààbọ̀",
-"m5": "O ti jèrè {amt}: àmì àkọ́kọ́!"
+"m5": "O ti jèrè {amt}: àmì àkọ́kọ́!",
+"ai_est": "Ìṣirò AI",
+"retry": "Tún gbìyànjú fún ètò ti ara rẹ",
+"c_h": "Ṣàyẹ̀wò ìṣirò",
+"c_tag": "SHB ló ṣírò rẹ̀",
+"c_sales": "Títà lóṣù ní {price}",
+"c_hours": "Wákàtí iṣẹ́ rẹ lóṣù",
+"c_hourly": "Ohun tí o gbọ́dọ̀ jèrè ní wákàtí kan",
+"c_need": "Wákàtí tí títà wọ̀nyí gbà ({h} wákàtí ọ̀kọ̀ọ̀kan)",
+"c_warn": "Ìṣirò yìí nílò wákàtí ju èyí tí o ní lọ. Ka ìdáhùn òtítọ́ kí o tó bẹ̀rẹ̀.",
+"c_note": "SHB ń ṣírò èyí láti inú iye owó ètò, àkókò fún títà kọ̀ọ̀kan àti wákàtí rẹ (ọjọ́ iṣẹ́ 22 lóṣù). Ìṣirò ni, kì í ṣe ìlérí.",
+"en_fallback": "A fi Gẹ̀ẹ́sì hàn fún báyìí. Tún gbìyànjú lẹ́yìn náà fún èdè rẹ.",
+"err_rate": "O ti béèrè ọ̀pọ̀ ètò ní àkókò kúkúrú. Dúró ìṣẹ́jú díẹ̀ kí o tún gbìyànjú."
 }

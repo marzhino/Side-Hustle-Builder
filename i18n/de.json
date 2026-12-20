@@ -125,5 +125,17 @@
 "m2": "Erzähl 20 möglichen Kunden davon",
 "m3": "Mach deinen ersten Verkauf",
 "m4": "{n} Verkäufe: Halbzeit",
-"m5": "{amt} verdient: erster Meilenstein!"
+"m5": "{amt} verdient: erster Meilenstein!",
+"ai_est": "KI-Schätzung",
+"retry": "Nochmal für einen persönlichen Plan",
+"c_h": "Rechnung prüfen",
+"c_tag": "Von SHB berechnet",
+"c_sales": "Verkäufe pro Monat zu {price}",
+"c_hours": "Deine Arbeitsstunden im Monat",
+"c_hourly": "Nötiger Verdienst pro Stunde",
+"c_need": "Stunden für diese Verkäufe (je {h} h)",
+"c_warn": "Diese Rechnung braucht mehr Stunden, als du hast. Lies die ehrliche Antwort, bevor du startest.",
+"c_note": "SHB berechnet das aus dem Preis im Plan, der Zeit pro Verkauf und deinen Stunden (22 Arbeitstage im Monat). Schätzungen, keine Versprechen.",
+"en_fallback": "Vorerst auf Englisch. Versuch es später für deine Sprache.",
+"err_rate": "Du hast in kurzer Zeit viele Pläne angefragt. Bitte warte ein paar Minuten."
 }

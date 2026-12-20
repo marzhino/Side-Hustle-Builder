@@ -125,5 +125,17 @@
 "m2": "Parlane a 20 possibili clienti",
 "m3": "Fai la tua prima vendita",
 "m4": "{n} vendite: a metà strada",
-"m5": "{amt} guadagnati: primo traguardo!"
+"m5": "{amt} guadagnati: primo traguardo!",
+"ai_est": "Stima dell'IA",
+"retry": "Riprova per un piano personale",
+"c_h": "Controlla i conti",
+"c_tag": "Calcolato da SHB",
+"c_sales": "Vendite al mese a {price}",
+"c_hours": "Le tue ore di lavoro al mese",
+"c_hourly": "Dovresti guadagnare all'ora",
+"c_need": "Ore richieste da queste vendite ({h} h ciascuna)",
+"c_warn": "Questi conti richiedono più ore di quelle che hai. Leggi la risposta sincera prima di iniziare.",
+"c_note": "SHB li calcola dal prezzo del piano, dal tempo per vendita e dalle tue ore (22 giorni lavorativi al mese). Stime, non promesse.",
+"en_fallback": "Mostrato in inglese per ora. Riprova più tardi per la tua lingua.",
+"err_rate": "Hai chiesto molti piani in poco tempo. Aspetta qualche minuto e riprova."
 }

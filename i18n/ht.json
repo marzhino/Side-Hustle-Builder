@@ -125,5 +125,17 @@
 "m2": "Pale ak 20 moun ki ka achte",
 "m3": "Fè premye vant ou",
 "m4": "{n} vant: mwatye chemen",
-"m5": "Ou fè {amt}: premye etap!"
+"m5": "Ou fè {amt}: premye etap!",
+"ai_est": "Estimasyon AI",
+"retry": "Eseye ankò pou yon plan pèsonèl",
+"c_h": "Verifye kalkil yo",
+"c_tag": "SHB kalkile l",
+"c_sales": "Vant chak mwa a {price}",
+"c_hours": "Èdtan travay ou chak mwa",
+"c_hourly": "Ou ta bezwen fè pa èdtan",
+"c_need": "Èdtan vant sa yo pran ({h} è chak)",
+"c_warn": "Kalkil sa yo bezwen plis èdtan pase sa ou genyen. Li repons franch lan anvan ou kòmanse.",
+"c_note": "SHB kalkile sa ak pri plan an, tan pou chak vant ak èdtan ou (22 jou travay pa mwa). Se estimasyon, se pa pwomès.",
+"en_fallback": "Montre an anglè pou kounye a. Eseye pita pou lang ou.",
+"err_rate": "Ou mande anpil plan nan yon ti tan. Tann kèk minit epi eseye ankò."
 }

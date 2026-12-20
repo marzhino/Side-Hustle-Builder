@@ -125,5 +125,17 @@
 "m2": "Tell 20 people who might buy",
 "m3": "Make your first sale",
 "m4": "{n} sales: halfway there",
-"m5": "{amt} earned: first milestone!"
+"m5": "{amt} earned: first milestone!",
+"ai_est": "AI estimate",
+"retry": "Try again for a personal plan",
+"c_h": "Check the sums",
+"c_tag": "Calculated by SHB",
+"c_sales": "Sales a month at {price}",
+"c_hours": "Your working hours a month",
+"c_hourly": "You'd need to earn per hour",
+"c_need": "Hours those sales take ({h} h each)",
+"c_warn": "These sums need more hours than you have. Read the straight answer before you start.",
+"c_note": "SHB works these out from the plan's own price, time per sale and your hours (22 working days a month). Estimates, not promises.",
+"en_fallback": "Shown in English for now. Try again later for your language.",
+"err_rate": "You've asked for a lot of plans in a short time. Please wait a few minutes and try again."
 }

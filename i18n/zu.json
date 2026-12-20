@@ -125,5 +125,17 @@
 "m2": "Tshela abantu abangu-20 abangathenga",
 "m3": "Yenza ukuthengisa kwakho kokuqala",
 "m4": "Ukuthengisa okungu-{n}: uphakathi nendlela",
-"m5": "Uzuze {amt}: igxathu lokuqala!"
+"m5": "Uzuze {amt}: igxathu lokuqala!",
+"ai_est": "Isilinganiso se-AI",
+"retry": "Zama futhi uthole uhlelo lwakho",
+"c_h": "Hlola izibalo",
+"c_tag": "Kubalwe yi-SHB",
+"c_sales": "Ukuthengisa ngenyanga ngo-{price}",
+"c_hours": "Amahora akho okusebenza ngenyanga",
+"c_hourly": "Kuzodingeka uhole ngehora",
+"c_need": "Amahora athathwa yilokho kuthengisa ({h} h ngakunye)",
+"c_warn": "Lezi zibalo zidinga amahora amaningi kunawo onawo. Funda impendulo eqondile ngaphambi kokuqala.",
+"c_note": "I-SHB ikubala ngentengo yohlelo, isikhathi ngokuthengisa ngakunye namahora akho (izinsuku zokusebenza ezingu-22 ngenyanga). Izilinganiso, hhayi izithembiso.",
+"en_fallback": "Kuboniswa ngesiNgisi okwamanje. Zama kamuva ngolimi lwakho.",
+"err_rate": "Ucele izinhlelo eziningi ngesikhathi esifushane. Linda imizuzu embalwa uzame futhi."
 }

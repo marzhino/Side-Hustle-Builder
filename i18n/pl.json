@@ -125,5 +125,17 @@
 "m2": "Powiedz o tym 20 potencjalnym klientom",
 "m3": "Zrób pierwszą sprzedaż",
 "m4": "{n} sprzedaży: połowa drogi",
-"m5": "Zarobione {amt}: pierwszy kamień milowy!"
+"m5": "Zarobione {amt}: pierwszy kamień milowy!",
+"ai_est": "Szacunek AI",
+"retry": "Spróbuj ponownie po osobisty plan",
+"c_h": "Sprawdź wyliczenia",
+"c_tag": "Wyliczone przez SHB",
+"c_sales": "Sprzedaży w miesiącu po {price}",
+"c_hours": "Twoje godziny pracy w miesiącu",
+"c_hourly": "Trzeba by zarabiać na godzinę",
+"c_need": "Godziny na te sprzedaże (po {h} h)",
+"c_warn": "Te wyliczenia wymagają więcej godzin, niż masz. Przeczytaj szczerą odpowiedź przed startem.",
+"c_note": "SHB liczy to z ceny w planie, czasu na sprzedaż i twoich godzin (22 dni robocze w miesiącu). Szacunki, nie obietnice.",
+"en_fallback": "Na razie po angielsku. Spróbuj później w swoim języku.",
+"err_rate": "W krótkim czasie poprosiłeś o wiele planów. Odczekaj kilka minut i spróbuj ponownie."
 }

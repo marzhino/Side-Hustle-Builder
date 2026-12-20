@@ -42,6 +42,8 @@ export async function onRequest(ctx) {
   try {
     const r = await env.ASSETS.fetch(new URL('/maintenance.json', url));
     cfg = await r.json(); on = !!cfg.on;
+    // Safety net: an optional "until" time switches maintenance off by itself, so it can't be left on by mistake.
+    if (on && cfg.until && Date.now() > Date.parse(cfg.until)) on = false;
   } catch {}
   if (!on) return next();
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

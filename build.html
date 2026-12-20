@@ -74,7 +74,9 @@ async function load(email){
  if(!/^txn_[a-z0-9]{10,40}$/.test(id)){ask({wrong:false});const f=$('fo');f&&f.setCustomValidity('');$('out').insertAdjacentHTML('beforeend','<p class="err" role="alert">That order number doesn&#39;t look right. It starts with txn_.</p>');return}
  $('out').className='card';$('out').innerHTML='<h1 style="font-size:32px">'+(email?'Opening your kit…':'Making your starter kit…')+'</h1><div class="track"><i></i></div><p id="st" class="soft">Checking your payment.</p>';mi=0;clearInterval(mt);mt=setInterval(()=>{mi=Math.min(mi+1,msgs.length-1);$('st')&&($('st').textContent=msgs[mi])},5000);
  try{const r=await fetch('/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(email?{txn:id,email}:{txn:id})});const d=await r.json().catch(()=>({}));
- if(d.kit){store.put(id,d.kit);render(d.kit,!!d.again);return}
+ if(d.kit){store.put(id,d.kit);render(d.kit,!!d.again);if(d.saved===false){$('out').insertAdjacentHTML('afterbegin','<p class="err" role="alert">We could not save a backup copy of your kit just now. It is saved in this browser, but please also press Print or save as PDF to keep a copy.</p>')}return}
+ if(d.building){$('st')&&($('st').textContent=d.error);setTimeout(()=>load(email),8000);return}
+ if(d.refunded){fail(d.error);return}
  if(d.needEmail){ask({name:d.name,wrong:!!d.wrong});return}
  fail(d.error||'Something went wrong. Please try again.')}catch(e){fail('We lost connection. Please try again; you will not be charged again.')}
 }
