@@ -1,5 +1,5 @@
 import { ask, reply, clip } from './_ai.js';
-import { priceInfo } from './_stripe.js';
+import { priceInfo } from './_pay.js';
 
 export const SUPPORT_EMAIL = 'jamahri21@fo.wajo.ai';
 
@@ -17,8 +17,8 @@ export async function onRequestPost({ request, env }) {
 Facts you can rely on:
 - The free plan: visitors fill in "I have [money], [hours] hours a day. Build me a [target]/month side business from this." plus skills, location and what they won't do, then get one business idea with prices, sums, a first week and an honest "straight answer" on timing. Free, no account.
 - "Your log" (top right of the home page) keeps a visitor's plans in their own browser on that device only. Clearing browser data or switching device loses it. SHB cannot see or recover it.
-- The paid "Build it for me" starter kit costs ${price}, one-off, paid through Stripe. It includes a 30-day plan, ready-to-send outreach messages, a price sheet, a one-page website they can download, launch posts and a first-ten-customers list. It is made and shown on screen straight after payment, and saved in their browser log. Buyers agree that the kit is supplied immediately, so they lose the 14-day cancellation right once it is supplied. Their statutory rights still apply if the kit is faulty or not as described, for example if it never appears.
-- If a buyer paid but their kit didn't appear: tell them to reopen the link from the payment confirmation page, or refresh the build page. It retries for free and they won't be charged again. If that still fails, they should email ${SUPPORT_EMAIL} with the email address they paid with.
+- The paid "Build it for me" starter kit costs ${price}, one-off (VAT included), paid through Paddle, our online reseller and merchant of record, which also emails a receipt. It includes a 30-day plan, ready-to-send outreach messages, a price sheet, a one-page website they can download, launch posts and a first-ten-customers list. It is made and shown on screen straight after payment, and saved in their browser log. Buyers agree that the kit is supplied immediately, so they lose the 14-day cancellation right once it is supplied. Their statutory rights still apply if the kit is faulty or not as described, for example if it never appears.
+- If a buyer paid but their kit didn't appear: tell them to refresh the build page or reopen it from Your log on the device they paid on. It retries for free and they won't be charged again. If that still fails, they should email ${SUPPORT_EMAIL} with the email address they paid with. Paddle can also help with payment questions via the link in their Paddle receipt email.
 - Promotional emails only go to people who ticked the separate opt-in box, and every email has an unsubscribe link. They can also email ${SUPPORT_EMAIL} to opt out.
 - SHB gives no guarantee of income. Plans are AI-written ideas, not financial, legal or tax advice.
 - Terms: /terms.html. Privacy: /privacy.html. Contact: /contact.html.

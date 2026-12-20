@@ -1,7 +1,6 @@
-import { priceInfo, stripe } from './_stripe.js';
+import { priceInfo, paddle } from './_pay.js';
 import { reply, clip } from './_ai.js';
 import { validCur } from './_lang.js';
-
 
 export async function onRequestPost({ request, env }) {
   let b;
@@ -10,8 +9,8 @@ export async function onRequestPost({ request, env }) {
   const p = priceInfo(env);
   if (!p.enabled) return reply({ error: 'Paid builds are not switched on yet. Please check back soon.' }, 503);
   const i = b.input || {};
-  const origin = new URL(request.url).origin;
-  const meta = {
+  const now = new Date().toISOString();
+  const custom = {
     cur: validCur(i.cur),
     lang: /^[a-z]{2}$/.test(String(b.lang || '')) ? b.lang : 'en',
     money: String(Math.max(0, Math.round(+i.money || 0))),
@@ -22,27 +21,24 @@ export async function onRequestPost({ request, env }) {
     avoid: clip(i.avoid, 200),
     plan_name: clip(b.planName, 100),
     plan_line: clip(b.planLine, 300),
-    consent: 'immediate-supply-and-terms ' + new Date().toISOString(),
-    marketing_opt_in: b.marketing === true ? 'yes ' + new Date().toISOString() : 'no',
+    consent: 'immediate-supply-and-terms ' + now,
+    marketing_opt_in: b.marketing === true ? 'yes ' + now : 'no',
   };
-  const params = {
-    mode: 'payment',
-    'line_items[0][quantity]': '1',
-    'line_items[0][price_data][currency]': 'gbp',
-    'line_items[0][price_data][unit_amount]': String(p.now),
-    'line_items[0][price_data][product_data][name]': 'SHB "Build it for me" starter kit',
-    'line_items[0][price_data][product_data][description]': 'Your full side-business starter kit, made by AI from your answers: 30-day plan, outreach messages, price sheet, one-page website and launch posts. Delivered instantly on screen.',
-    allow_promotion_codes: 'true',
-    customer_creation: 'always',
-    success_url: origin + '/build.html?session_id={CHECKOUT_SESSION_ID}',
-    cancel_url: origin + '/#build',
-    'custom_text[submit][message]': 'Your starter kit is made and shown straight after payment. By paying you agree to the SHB terms and that you lose the 14-day cancellation right once the kit is supplied.',
-  };
-  for (const [k, v] of Object.entries(meta)) params['metadata[' + k + ']'] = v;
-  for (const [k, v] of Object.entries(meta)) params['payment_intent_data[metadata][' + k + ']'] = v;
   try {
-    const s = await stripe(env, 'POST', 'checkout/sessions', params);
-    return reply({ url: s.url });
+    const t = await paddle(env, 'POST', 'transactions', {
+      items: [{
+        quantity: 1,
+        price: {
+          description: 'SHB starter kit, one-off',
+          name: 'SHB "Build it for me" starter kit',
+          tax_mode: 'internal',
+          unit_price: { amount: String(p.now), currency_code: 'GBP' },
+          product: { name: 'SHB "Build it for me" starter kit', tax_category: 'standard', description: 'A full side-business starter kit made by AI from your answers: 30-day plan, outreach messages, price sheet, one-page website and launch posts. Delivered instantly on screen.' },
+        },
+      }],
+      custom_data: custom,
+    });
+    return reply({ url: '/pay.html?_ptxn=' + encodeURIComponent(t.id) });
   } catch (e) {
     console.log('checkout failed', e.message);
     return reply({ error: 'The payment page could not open. Please try again in a minute.', code: e.message }, 502);

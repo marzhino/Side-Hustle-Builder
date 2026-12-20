@@ -1,4 +1,4 @@
-import { stripe } from './_stripe.js';
+import { paddle } from './_pay.js';
 import { ask, parseJSON, reply, clip } from './_ai.js';
 import { validCur, curSym, langRule } from './_lang.js';
 
@@ -6,17 +6,15 @@ import { validCur, curSym, langRule } from './_lang.js';
 export async function onRequestPost({ request, env }) {
   let b;
   try { b = await request.json(); } catch { return reply({ error: 'Something went wrong. Refresh the page.' }, 400); }
-  const id = String(b?.session_id || '');
-  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return reply({ error: 'This link is not a valid order link.' }, 400);
+  const id = String(b?.txn || '');
+  if (!/^txn_[a-z0-9]{10,40}$/.test(id)) return reply({ error: 'This link is not a valid order link.' }, 400);
 
-  let s;
-  try { s = await stripe(env, 'GET', 'checkout/sessions/' + id, { 'expand[]': 'payment_intent' }); }
+  let t;
+  try { t = await paddle(env, 'GET', 'transactions/' + id); }
   catch (e) { return reply({ error: 'We could not check your payment just now. Refresh in a minute; you will not be charged again.' }, 502); }
-  if (s.payment_status !== 'paid') return reply({ error: 'This order has not been paid, so the kit cannot be made.' }, 402);
-  const pi = s.payment_intent && typeof s.payment_intent === 'object' ? s.payment_intent : null;
-  if (pi?.metadata?.built) return reply({ already: true, name: pi.metadata.built_name || '' });
-
-  const m = s.metadata || {};
+  if (!['paid', 'completed'].includes(t.status)) return reply({ error: 'This order has not been paid yet, so the kit cannot be made. If you just paid, wait a few seconds and refresh.' }, 402);
+  const m = t.custom_data || {};
+  if (m.built) return reply({ already: true, name: m.built_name || '' });
   const cur = validCur(m.cur), sym = curSym(cur);
   const prompt = `I paid for a full side-business starter kit. Build it from my answers.
 I have ${sym}${m.money}, ${m.hours} hours a day. I want ${sym}${m.target}/month. Currency: ${cur}.
@@ -42,7 +40,7 @@ Return JSON only:
   }
   kit.cur = cur;
   try {
-    await stripe(env, 'POST', 'payment_intents/' + pi.id, { 'metadata[built]': new Date().toISOString(), 'metadata[built_name]': clip(kit.name, 100) });
+    await paddle(env, 'PATCH', 'transactions/' + id, { custom_data: { ...m, built: new Date().toISOString(), built_name: clip(kit.name, 100) } });
   } catch (e) { console.log('could not mark built', e.message); }
   return reply({ kit });
 }

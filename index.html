@@ -110,6 +110,11 @@ html[data-look=premium] .go{background:var(--stamp);color:var(--onstamp)}
 .go:hover{transform:translateY(-2px)}.go:active{transform:translateY(1px)}
 .go:disabled{opacity:.6;cursor:wait}
 .err{color:var(--stamp);font-weight:600;min-height:1.5em;margin:10px 0 0}
+.teaser{margin-top:18px;border:2px dashed var(--line);border-radius:var(--rad);padding:18px clamp(18px,4vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;animation:rise .8s .4s both}
+.teaser h3{font-size:20px}.teaser ul{margin:6px 0 0;padding-inline-start:20px;display:flex;flex-wrap:wrap;gap:2px 22px;font-size:14px;color:var(--soft)}
+.teaser .tp{font-family:var(--hand);font-size:34px;color:var(--pen);white-space:nowrap;text-align:end}.teaser .tp s{font-size:.6em;opacity:.6;margin-inline-end:6px}
+@media(max-width:640px){.teaser{grid-template-columns:1fr}.teaser .tp{text-align:start}}
+
 </style>
 <main class="wrap">
 <form class="cheque" id="f" novalidate>
@@ -127,6 +132,7 @@ html[data-look=premium] .go{background:var(--stamp);color:var(--onstamp)}
 </div>
 <p class="err" id="err" role="alert"></p>
 </form>
+<section class="teaser" id="teaser" hidden></section>
 </main>
 
 <style>
@@ -286,7 +292,7 @@ function applyText(){
  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i)});
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=T(e.dataset.ph)});
  $('engOnly').hidden=lang==='en';
- buildSentence();fillCur();drawLog();hourly();
+ buildSentence();fillCur();drawLog();hourly();teaser();
  $('today').textContent=new Date().toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'});
  if(current){const b=$('plan').querySelector('.stamp');show(current,!!(b&&b.dataset.log),true)}
 }
@@ -343,7 +349,7 @@ function drawLog(){
  const l=store.get(),kits=Object.entries(kitStore()).sort((a,b)=>b[1].at-a[1].at);
  $('logCount').textContent=l.length+kits.length;
  const d=t=>esc(new Date(t).toLocaleDateString(lang,{day:'numeric',month:'short'}));
- const kh=kits.map(([id,k])=>`<a class="le" href="/build.html?session_id=${encodeURIComponent(id)}"><b>${esc(T('kit_label'))} ${esc(k.kit?.name)}</b><span>${d(k.at)} · ${esc(T('paid_kit'))}</span></a>`).join('');
+ const kh=kits.map(([id,k])=>`<a class="le" href="/build.html?txn=${encodeURIComponent(id)}"><b>${esc(T('kit_label'))} ${esc(k.kit?.name)}</b><span>${d(k.at)} · ${esc(T('paid_kit'))}</span></a>`).join('');
  const ph=l.map((e,i)=>`<button class="le" data-i="${i}" type="button"><b>${esc(e.plan.name)}</b><span>${d(e.at)} · ${fmt(e.input.money,e.input.cur||'GBP')} · ${esc(e.input.hours)} ${esc(T('per_day'))} · ${esc(T('target'))} ${fmt(e.input.target,e.input.cur||'GBP')}</span></button>`).join('');
  $('logList').innerHTML=kh+ph||`<p class="empty">${esc(T('empty'))}</p>`;
 }
@@ -452,6 +458,8 @@ $('hf').addEventListener('submit',e=>{e.preventDefault();const q=$('hq').value.t
 /* ---------- paid kit ---------- */
 let price=null;
 const gbpP=p=>{try{return new Intl.NumberFormat(lang,{style:'currency',currency:'GBP'}).format(p/100)}catch{return '£'+(p/100).toFixed(2)}};
+function teaser(){const t=$('teaser');if(!t)return;if(!price){t.hidden=true;return}t.hidden=false;
+ t.innerHTML=`<div><h3>${esc(T(price.enabled?'buy_h':'buy_soon_h'))}</h3><ul>${[1,2,3,4,5].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul></div><div class="tp">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}</div>`}
 function buyHTML(){
  if(!price||!price.enabled)return `<div class="sec buy" id="buyBox"><h3>${esc(T('buy_soon_h'))}</h3><p>${esc(T('buy_soon_p'))}</p></div>`;
  const terms=`<a href="/terms.html" target="_blank">${esc(T('terms_word'))}</a>`;
@@ -481,7 +489,7 @@ function wireBuy(p){
 {let saved=null;try{saved=localStorage.getItem('shb-cur')}catch{};const reg=(navigator.language||'').split('-')[1]?.toUpperCase();cur=CODES.includes(saved)?saved:(REG[reg]||(reg?'USD':'GBP'))}
 let startLang='en';try{startLang=localStorage.getItem('shb-lang')||''}catch{};
 if(!startLang){const n=(navigator.language||'en').slice(0,2).toLowerCase();startLang=LANGS.some(x=>x[0]===n)?n:'en'}
-fetch('/api/price').then(r=>r.json()).then(d=>{price=d;const b=$('buyBox');if(b&&current){b.outerHTML=buyHTML();wireBuy(current);b.classList&&0}const nb=$('buyBox');if(nb)nb.classList.add('in')}).catch(()=>{});
+fetch('/api/price').then(r=>r.json()).then(d=>{price=d;teaser();const b=$('buyBox');if(b&&current){b.outerHTML=buyHTML();wireBuy(current);b.classList&&0}const nb=$('buyBox');if(nb)nb.classList.add('in')}).catch(()=>{});
 loadLang(startLang).then(()=>{const last=store.get()[0];if(last)show(last.plan,true,true)});
 }
 </script>

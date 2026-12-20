@@ -38,7 +38,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='shb-kits-v1',E='jamahri21@fo.wajo.ai';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},put(id,k){try{const s=store.get();s[id]={at:Date.now(),kit:k};localStorage.setItem(KEY,JSON.stringify(s))}catch{}}};
-const id=new URLSearchParams(location.search).get('session_id')||'';
+const qs=new URLSearchParams(location.search);const id=qs.get('txn')||qs.get('_ptxn')||'';
 const msgs=['Checking your payment.','Writing your 30-day plan…','Writing your outreach messages…','Designing your one-page website…','Almost there…'];let mi=0,mt=setInterval(()=>{mi=Math.min(mi+1,msgs.length-1);$('st')&&($('st').textContent=msgs[mi])},5000);
 function fail(t){clearInterval(mt);$('out').innerHTML=`<h1 style="font-size:32px">We couldn't show your kit yet</h1><p>${esc(t)}</p><div class="acts"><button class="btn" onclick="location.reload()">Try again</button><a class="btn ghost" href="/support.html">Get help</a></div><p class="soft">Still stuck? Email <strong>${E}</strong> with the email address you paid with.</p>`}
 function siteHTML(k){const s=k.site||{};const sv=(s.services||[]).map(x=>`<div class="s"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><b>${esc(x.price)}</b></div>`).join('');
@@ -64,9 +64,9 @@ $('out').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;try{awai
 document.querySelectorAll('.ks').forEach((s,i)=>setTimeout(()=>s.classList.add('in'),100+i*120));
 }
 async function go(){
- if(!id){fail('This page needs the link from your payment confirmation.');return}
+ if(!id){fail('This page needs the link from your payment. If you paid, open Your log on the home page.');return}
  const saved=store.get()[id];if(saved){render(saved.kit,true);return}
- try{const r=await fetch('/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:id})});const d=await r.json().catch(()=>({}));
+ try{const r=await fetch('/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({txn:id})});const d=await r.json().catch(()=>({}));
  if(d.kit){store.put(id,d.kit);render(d.kit);return}
  if(d.already){fail(`Your kit${d.name?' "'+d.name+'"':''} was already made, but it was saved in a different browser or device. Open this link on the device you first used, or email us and we'll help.`);return}
  fail(d.error||'Something went wrong. Please try again.')}catch(e){fail('We lost connection. Please try again; you will not be charged again.')}
