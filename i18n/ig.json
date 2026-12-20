@@ -100,5 +100,16 @@
 "greet": "Ndewo! Gwa m ihe ị nwere, m ga-ewuru gị azụmahịa n'akụkụ.",
 "voice_on": "Ekele olu gbanyere",
 "voice_off": "Ekele olu gbanyụrụ",
-"refunds_word": "iwu nkwụghachi ego"
+"refunds_word": "iwu nkwụghachi ego",
+"progress": "Atụmatụ gị juru {n}%",
+"spin": "Tụgharịa maka echiche",
+"quest_h": "Njem Azụmahịa N'akụkụ: ụbọchị 7 mbụ",
+"quest_n": "Emechara ọrụ {n} n'ime {t}",
+"badge1": "Ị mere nzọụkwụ mbụ!",
+"badge2": "Ọkara ụzọ, gaa n'ihu!",
+"badge3": "Izu mbụ agwụla! 🏆",
+"share": "Mepụta kaadị nkekọrịta",
+"share_tag": "M haziri azụmahịa n'akụkụ m na SHB",
+"share_note": "Atụmatụ AI dere, ọ bụghị nkwa ego",
+"spin_list": "ịnya ụgbọ|isi nri|nhicha|ọrụ ndị ahịa|mgbasa ozi ọha|ndozi|nkuzi|ise foto|ide ihe|ire ahịa n'ịntanetị|mmega ahụ|ilekọta mmadụ|ntutu na mma|imepụta"
 }

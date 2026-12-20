@@ -100,5 +100,16 @@
 "greet": "Sawubona! Ngitshele ukuthi unani, ngizokwakhela ibhizinisi eliseceleni.",
 "voice_on": "Ukubingelela ngezwi kuvuliwe",
 "voice_off": "Ukubingelela ngezwi kuvaliwe",
-"refunds_word": "nenqubomgomo yokubuyiselwa kwemali"
+"refunds_word": "nenqubomgomo yokubuyiselwa kwemali",
+"progress": "Uhlelo lwakho lugcwele ngo-{n}%",
+"spin": "Phendula uthole umbono",
+"quest_h": "Uhambo Lwebhizinisi Eliseceleni: izinsuku zakho zokuqala ezi-7",
+"quest_n": "Kuqediwe {n} kwe-{t}",
+"badge1": "Isinyathelo sokuqala senziwe!",
+"badge2": "Uphakathi nendlela, qhubeka!",
+"badge3": "Isonto lokuqala liphelile! 🏆",
+"share": "Yenza ikhadi lokwabelana",
+"share_tag": "Ngihlele ibhizinisi lami eliseceleni ku-SHB",
+"share_note": "Uhlelo olubhalwe yi-AI, akusona isiqinisekiso semali",
+"spin_list": "ukushayela|ukupheka|ukuhlanza|ukusiza amakhasimende|izinkundla zokuxhumana|ukulungisa|ukufundisa|ukuthwebula|ukubhala|ukuthengisa ku-inthanethi|ukuzivocavoca|ukunakekela abantu|izinwele nobuhle|ukuklama"
 }

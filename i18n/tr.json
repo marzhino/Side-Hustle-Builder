@@ -100,5 +100,16 @@
 "greet": "Merhaba! Elinde ne olduğunu söyle, sana bir yan iş kurayım.",
 "voice_on": "Sesli karşılama açık",
 "voice_off": "Sesli karşılama kapalı",
-"refunds_word": "iade politikasını"
+"refunds_word": "iade politikasını",
+"progress": "Planın %{n} dolduruldu",
+"spin": "Fikir için çevir",
+"quest_h": "Yan İş Görevi: ilk 7 günün",
+"quest_n": "{t} görevden {n} tanesi tamam",
+"badge1": "İlk adım atıldı!",
+"badge2": "Yolun yarısı, devam et!",
+"badge3": "İlk hafta bitti! 🏆",
+"share": "Paylaşım kartı oluştur",
+"share_tag": "Yan işimi SHB'de planladım",
+"share_note": "Yapay zekâ yazdı, gelir garantisi değil",
+"spin_list": "şoförlük|yemek|temizlik|müşteri hizmetleri|sosyal medya|tamir|özel ders|fotoğrafçılık|yazarlık|online satış|fitness|bakım|kuaförlük ve güzellik|tasarım"
 }

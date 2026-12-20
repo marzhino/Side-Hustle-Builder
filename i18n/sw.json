@@ -100,5 +100,16 @@
 "greet": "Habari! Niambie ulicho nacho, nami nitakujengea biashara ya ziada.",
 "voice_on": "Salamu ya sauti imewashwa",
 "voice_off": "Salamu ya sauti imezimwa",
-"refunds_word": "sera ya kurejesha pesa"
+"refunds_word": "sera ya kurejesha pesa",
+"progress": "Mpango wako umejazwa {n}%",
+"spin": "Zungusha upate wazo",
+"quest_h": "Safari ya Biashara ya Ziada: siku 7 za kwanza",
+"quest_n": "Misheni {n} kati ya {t} zimekamilika",
+"badge1": "Hatua ya kwanza imefanyika!",
+"badge2": "Nusu ya njia, endelea!",
+"badge3": "Wiki ya kwanza imekamilika! 🏆",
+"share": "Tengeneza kadi ya kushiriki",
+"share_tag": "Nilipanga biashara yangu ya ziada kwenye SHB",
+"share_note": "Mpango ulioandikwa na AI, si dhamana ya mapato",
+"spin_list": "udereva|upishi|usafi|huduma kwa wateja|mitandao ya kijamii|ufundi|ufundishaji|upigaji picha|uandishi|kuuza mtandaoni|mazoezi|kuhudumia watu|nywele na urembo|ubunifu"
 }

@@ -100,5 +100,16 @@
 "greet": "Ciao! Dimmi cosa hai e ti costruisco un'attività extra.",
 "voice_on": "Saluto vocale attivo",
 "voice_off": "Saluto vocale spento",
-"refunds_word": "politica di rimborso"
+"refunds_word": "politica di rimborso",
+"progress": "Il tuo piano è compilato al {n}%",
+"spin": "Gira per un'idea",
+"quest_h": "Missione Attività Extra: i tuoi primi 7 giorni",
+"quest_n": "{n} missioni su {t} completate",
+"badge1": "Primo passo fatto!",
+"badge2": "A metà strada, continua!",
+"badge3": "Prima settimana fatta! 🏆",
+"share": "Crea una card da condividere",
+"share_tag": "Ho pianificato la mia attività extra su SHB",
+"share_note": "Piano scritto dall'IA, nessuna garanzia di guadagno",
+"spin_list": "guida|cucina|pulizie|servizio clienti|social media|riparazioni|ripetizioni|fotografia|scrittura|vendita online|fitness|assistenza alle persone|capelli e bellezza|design"
 }

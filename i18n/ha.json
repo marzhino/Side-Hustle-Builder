@@ -100,5 +100,16 @@
 "greet": "Sannu! Faɗa min abin da kake da shi, zan gina maka ƙaramin kasuwanci.",
 "voice_on": "An kunna gaisuwar murya",
 "voice_off": "An kashe gaisuwar murya",
-"refunds_word": "manufar mayar da kuɗi"
+"refunds_word": "manufar mayar da kuɗi",
+"progress": "Shirinka ya cika {n}%",
+"spin": "Juya don samun ra'ayi",
+"quest_h": "Tafiyar Ƙaramin Kasuwanci: kwanaki 7 na farko",
+"quest_n": "An kammala aiki {n} cikin {t}",
+"badge1": "Matakin farko ya cika!",
+"badge2": "Rabin hanya, ci gaba!",
+"badge3": "Makon farko ya ƙare! 🏆",
+"share": "Ƙirƙiri katin rabawa",
+"share_tag": "Na shirya ƙaramin kasuwancina a SHB",
+"share_note": "Shirin da AI ta rubuta, ba tabbacin samun kuɗi ba",
+"spin_list": "tuƙi|girki|tsaftacewa|hidimar abokan ciniki|kafofin sada zumunta|gyare-gyare|koyarwa|ɗaukar hoto|rubutu|sayarwa ta intanet|motsa jiki|kula da mutane|gashi da kwalliya|zane"
 }

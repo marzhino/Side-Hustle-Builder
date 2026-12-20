@@ -100,5 +100,16 @@
 "greet": "Salut ! Dis-moi ce que tu as, et je te construis une activité en plus.",
 "voice_on": "Accueil vocal activé",
 "voice_off": "Accueil vocal désactivé",
-"refunds_word": "politique de remboursement"
+"refunds_word": "politique de remboursement",
+"progress": "Ton plan est rempli à {n} %",
+"spin": "Tourne pour une idée",
+"quest_h": "Quête Activité en plus : tes 7 premiers jours",
+"quest_n": "{n} missions sur {t} faites",
+"badge1": "Premier pas fait !",
+"badge2": "À mi-chemin, continue !",
+"badge3": "Première semaine terminée ! 🏆",
+"share": "Créer une carte à partager",
+"share_tag": "J'ai planifié mon activité en plus sur SHB",
+"share_note": "Plan écrit par une IA, sans garantie de revenus",
+"spin_list": "conduite|cuisine|ménage|service client|réseaux sociaux|bricolage|cours particuliers|photographie|rédaction|vente en ligne|sport|aide à la personne|coiffure et beauté|design"
 }

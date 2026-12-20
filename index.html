@@ -40,6 +40,25 @@ header,main,section,footer{position:relative;z-index:1}
 .hi-bubble{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink,#14231b);color:var(--paper,#fff);padding:12px 18px;border-radius:18px;font-weight:600;max-width:min(92vw,520px);text-align:center;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:bubble .5s cubic-bezier(.2,1.4,.4,1) both}
 .hi-bubble.out{animation:bubbleOut .4s ease-in forwards}
 @keyframes bubble{from{opacity:0;transform:translate(-50%,30px) scale(.8)}}@keyframes bubbleOut{to{opacity:0;transform:translate(-50%,20px)}}
+
+.prog{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:14px;color:var(--soft)}
+.prog .bar{flex:1;height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--stamp,#e6533c),var(--pen,#14231b));transition:width .5s cubic-bezier(.2,1.2,.4,1)}
+.prog.full .bar i{animation:glowbar 1.2s ease-in-out infinite alternate}@keyframes glowbar{to{filter:brightness(1.3)}}
+.spin{margin-inline-start:8px;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:2px 10px;font:inherit;font-size:13px;cursor:pointer;vertical-align:middle}
+.spin.go2 .dice{display:inline-block;animation:roll .5s linear infinite}@keyframes roll{to{transform:rotate(360deg)}}
+.quest .qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--stamp,#e6533c) calc(var(--p)*1%),color-mix(in srgb,var(--line) 70%,transparent) 0);display:grid;place-items:center;transition:--p .6s}
+.ring b{width:44px;height:44px;border-radius:50%;background:var(--card,var(--paper,#fff));display:grid;place-items:center;font-size:13px}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.quest ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.quest li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;transition:background .2s,transform .2s}
+.quest li label:hover{transform:translateX(3px)}
+.quest input{width:20px;height:20px;margin-top:2px;accent-color:var(--stamp,#e6533c);flex:none}
+.quest li.done label{background:color-mix(in srgb,var(--stamp,#e6533c) 12%,transparent)}.quest li.done span{text-decoration:line-through;opacity:.7}
+.quest li.pop label{animation:qpop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes qpop{40%{transform:scale(1.04)}}
+.badge{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:99px;background:var(--pen,#14231b);color:var(--paper,#fff);font-weight:700;animation:bubble .5s cubic-bezier(.2,1.4,.4,1) both}
+.tw::after{content:"▍";animation:blink .8s infinite;margin-inline-start:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -139,9 +158,9 @@ html[data-look=premium] .go{background:var(--stamp);color:var(--onstamp)}
 <form class="cheque" id="f" novalidate>
 <div class="ctop"><span data-i="payto">Pay to: your side business</span><label class="curl"><span data-i="currency">Currency</span> <select id="cur"></select></label><span id="today"></span></div>
 <p class="sentence" id="sentence"></p>
-<p class="hourly" id="hourly" aria-live="polite"></p>
+<p class="hourly" id="hourly" aria-live="polite"></p><div class="prog" id="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div>
 <div class="more">
-<label for="skills"><span data-i="skills">I'm good at, or I've worked as</span><input class="blank" id="skills" data-ph="ph_skills" autocomplete="off"></label>
+<label for="skills"><span><span data-i="skills">I'm good at, or I've worked as</span><button type="button" class="spin" id="spin"><span class="dice" aria-hidden="true">🎲</span> <span data-i="spin">Spin for an idea</span></button></span><input class="blank" id="skills" data-ph="ph_skills" autocomplete="off"></label>
 <label for="place"><span data-i="place">I live in</span><input class="blank" id="place" data-ph="ph_place" autocomplete="off"></label>
 <label for="avoid"><span><span data-i="avoid">I won't do</span> <span style="font-weight:400;color:var(--soft)" data-i="optional">(optional)</span></span><input class="blank" id="avoid" data-ph="ph_avoid" autocomplete="off"></label>
 </div>
@@ -307,7 +326,7 @@ async function loadLang(l){
  try{localStorage.setItem('shb-lang',l)}catch{}
  applyText();
 }
-function applyText(){setTimeout(()=>{splitH1();try{voiceUI()}catch{}},0);
+function applyText(){setTimeout(()=>{splitH1();try{voiceUI();progress()}catch{}},0);
  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i)});
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=T(e.dataset.ph)});
  $('engOnly').hidden=lang==='en';
@@ -402,25 +421,25 @@ function show(p,fromLog,quiet){
  const hit=ramp.find(r=>+r.v>=+p.target);
  const html=`<article class="pl">
  <div class="stamp" ${fromLog?'data-log="1"':''}>${esc(T(fromLog?'from_log':'plan_ready'))}</div>
- <div class="ph"><h2>${esc(p.name)}</h2><p>${esc(p.oneLiner)}</p></div>
+ <div class="ph"><h2 id="pname">${esc(p.name)}</h2><p>${esc(p.oneLiner)}</p></div>
  ${p.source==='library'?`<div class="sec in" style="background:color-mix(in srgb,var(--line) 30%,transparent)"><p>${esc(T('library_note'))}</p></div>`:''}
  <div class="figs"><div><b id="figT">${fmtP(p.target)}</b><span>${esc(T('fig_target'))}</span></div><div><b>${esc(p.unitsNeeded||'')}</b><span>${esc(T('fig_units'))}</span></div><div><b>${esc(hit?hit.m:T('month18'))}</b><span>${esc(T('fig_when'))}</span></div></div>
  <div class="sec"><h3>${esc(T('h_sell'))}</h3><p>${esc(p.whatYouSell)}</p><p style="margin-top:10px"><b>${esc(T('who_buys'))}</b> ${esc(p.whoBuys)}</p></div>
  <div class="sec"><h3>${esc(T('h_prices'))}</h3><div class="scroll"><table><thead><tr><th>${esc(T('th_what'))}</th><th>${esc(T('th_price'))}</th><th>${esc(T('th_why'))}</th></tr></thead><tbody>${(p.prices||[]).map(x=>`<tr><td>${esc(x.item)}</td><td class="n">${esc(x.price)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="sec"><h3>${esc(T('h_sums'))}</h3><p>${esc(p.maths)}</p></div>
  <div class="sec"><h3>${esc(T('h_month'))}</h3><div class="ramp">${ramp.map(r=>`<div><span>${esc(r.m)}</span><i data-w="${Math.max(2,Math.min(100,(+r.v||0)/max*100))}"></i><em>${fmtP(r.v)}</em></div>`).join('')}<div class="t"><span>${esc(T('target'))}</span><i data-w="${(+p.target||0)/max*100}"></i><em>${fmtP(p.target)}</em></div></div></div>
- <div class="sec"><h3>${esc(T('h_days'))}</h3><ol>${(p.days||[]).map(d=>`<li>${esc(String(d).replace(/^Day\s*\d+:\s*/i,''))}</li>`).join('')}</ol></div>
+ <div class="sec quest" id="quest"></div>
  <div class="sec"><h3>${esc(T('h_week'))}</h3><p>${esc(p.week)}</p></div>
  <div class="sec"><h3>${esc(T('h_tools'))}</h3><ul>${(p.tools||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
  <div class="sec straight"><h3>${esc(T('h_straight'))}</h3><p>${esc(p.straightAnswer)}</p></div>
  ${buyHTML()}
- <div class="sec"><div class="acts"><button type="button" id="copy">${esc(T('copy'))}</button><button type="button" id="ask">${esc(T('ask_plan'))}</button><button type="button" id="again">${esc(T('again'))}</button></div></div>
+ <div class="sec"><div class="acts"><button type="button" id="share">📸 ${esc(T('share'))}</button><button type="button" id="copy">${esc(T('copy'))}</button><button type="button" id="ask">${esc(T('ask_plan'))}</button><button type="button" id="again">${esc(T('again'))}</button></div></div>
  </article>`;
  const reveal=()=>{
   if(!quiet)$('plan').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   document.querySelectorAll('#plan .sec').forEach((s,i)=>quiet?s.classList.add('in'):setTimeout(()=>s.classList.add('in'),120+i*110));
   setTimeout(()=>document.querySelectorAll('#plan .ramp i').forEach(b=>b.style.width=b.dataset.w+'%'),quiet?0:500);
-  if(!quiet){countUp($('figT'),+p.target,c);if(!fromLog)setTimeout(confetti,250)}
+  if(!quiet){countUp($('figT'),+p.target,c);if(!fromLog)setTimeout(confetti,250);typeName(p.name)}
  };
  const go=()=>{$('plan').innerHTML=html;wire(p);requestAnimationFrame(()=>requestAnimationFrame(reveal))};
  document.startViewTransition&&!reduce&&!quiet?document.startViewTransition(go):go();
@@ -428,12 +447,13 @@ function show(p,fromLog,quiet){
 function wire(p){
  $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'',T('h_sell')+': '+p.whatYouSell,T('who_buys')+' '+p.whoBuys,'',T('h_prices')+':',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'',T('h_sums')+': '+p.maths,'',T('h_days')+':',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'',T('h_week')+': '+p.week,'',T('h_straight')+': '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent=T('copied')}catch{$('copy').textContent=T('copy_blocked')}};
  $('ask').onclick=()=>help(true);
+ quest(p);$('share').onclick=()=>shareCard(p);
  wireBuy(p);
  $('again').onclick=()=>{$('f').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('money').focus(),400)};
 }
 
 $('f').addEventListener('submit',async e=>{
- e.preventDefault();$('err').textContent='';
+ e.preventDefault();$('err').textContent='';chaching();
  const input={cur,lang,money:num(vals.money),hours:num(vals.hours),target:num(vals.target),skills:$('skills').value.trim(),place:$('place').value.trim(),avoid:$('avoid').value.trim()};
  if(!isFinite(input.money)){$('err').textContent=T('err_money');$('money').focus();return}
  if(!isFinite(input.hours)||input.hours<=0){$('err').textContent=T('err_hours');$('hours').focus();return}
@@ -523,11 +543,51 @@ function bubble(t){const b=document.createElement('div');b.className='hi-bubble'
 function sayHi(force){if(greeted&&!force)return;greeted=true;try{sessionStorage.setItem('shb-greeted','1')}catch{}
  const text=T('greet');bubble(text);if(!voiceOn||!('speechSynthesis' in window))return;
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const lang=document.documentElement.lang||'en';u.lang=lang;u.rate=1;u.pitch=1.05;
- const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)));if(vs.length)u.voice=vs.find(v=>/natural|neural|google|premium|enhanced/i.test(v.name))||vs[0];
+ const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)));const fem=/female|woman|samantha|zira|serena|karen|moira|tessa|victoria|fiona|libby|sonia|maisie|aria|jenny|emma|ava|allison|susan|hazel|kate|natasha|clara|paulina|monica|amelie|anna|alice|elsa|mariya|milena|zuzana|yuna|tingting|meijia|lekha|heera|kalpana|salli|joanna|kendra|kimberly|ivy|amy|olivia|nicky|google uk english female/i,male=/\bmale\b|daniel|alex|fred|thomas|david|mark|george|james|ryan|guy|aaron|arthur|oliver/i;if(vs.length)u.voice=vs.find(v=>fem.test(v.name)&&/natural|neural|premium|enhanced|google/i.test(v.name))||vs.find(v=>fem.test(v.name))||vs.find(v=>!male.test(v.name))||vs[0];if(!u.voice||!fem.test(u.voice.name))u.pitch=1.25;
  u.onstart=()=>$('voice').classList.add('talk');u.onend=u.onerror=()=>$('voice').classList.remove('talk');speechSynthesis.speak(u)}catch{}}
 $('voice').onclick=e=>{e.stopPropagation();voiceOn=!voiceOn;try{localStorage.setItem(VKEY,voiceOn?'on':'off')}catch{};voiceUI();if(voiceOn)sayHi(true);else{try{speechSynthesis.cancel()}catch{};$('voice').classList.remove('talk')}};
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#voice'))return;sayHi(false)},{once:true,capture:true}));
-loadLang(startLang).then(()=>{splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
+
+// ---- progress meter, cha-ching, spin, typewriter, quest, share card ----
+function progress(){const ids=['money','hours','target','skills','place'];let n=0;
+ ids.forEach(k=>{const v=['money','hours','target'].includes(k)?String(vals[k]??'').trim():($(k)?.value||'').trim();if(v!=='')n++});
+ const pct=Math.round(n/ids.length*100);$('progBar').style.width=pct+'%';$('progTxt').textContent=T('progress',{n:pct});$('prog').classList.toggle('full',pct===100)}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#f'))progress()});
+let actx;function chaching(){if(!voiceOn||reduce)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+ [[1318.5,0],[1760,.09],[2637,.16]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.18,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.9);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+1)});
+ const b=actx.createBuffer(1,actx.sampleRate*.12,actx.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,3);const ns=actx.createBufferSource(),ng=actx.createGain();ns.buffer=b;ng.gain.value=.12;ns.connect(ng).connect(actx.destination);ns.start(t)}catch{}}
+$('spin').onclick=()=>{const list=T('spin_list').split('|').filter(Boolean),inp=$('skills'),b=$('spin');if(!list.length)return;b.classList.add('go2');b.disabled=true;
+ let i=0,steps=reduce?1:14+Math.floor(Math.random()*6);const tick=()=>{inp.value=list[Math.floor(Math.random()*list.length)];i++;if(i<steps)setTimeout(tick,40+i*i*1.6);else{b.classList.remove('go2');b.disabled=false;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()}};tick()};
+function typeName(name){const h=$('pname');if(!h||reduce)return;const full=String(name||'');h.textContent='';h.classList.add('tw');let i=0;const step=()=>{h.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,38);else setTimeout(()=>h.classList.remove('tw'),600)};setTimeout(step,250)}
+const QKEY='shb-quest-v1';
+function qget(){try{return JSON.parse(localStorage.getItem(QKEY))||{}}catch{return{}}}
+function qput(o){try{localStorage.setItem(QKEY,JSON.stringify(o))}catch{}}
+function quest(p){const box=$('quest');if(!box)return;const days=(p.days||[]).map(d=>String(d).replace(/^Day\s*\d+:\s*/i,''));const id=(p.name||'')+'|'+(p.target||'')+'|'+days.length;
+ const all=qget(),done=new Set(all[id]||[]);const t=days.length||1;
+ const badgeFor=n=>n>=t?T('badge3'):n>=Math.ceil(t/2)?T('badge2'):n>=1?T('badge1'):'';
+ box.innerHTML=`<div class="qhead"><div class="ring" id="qring"><b id="qnum">0/${t}</b></div><div><h3>${esc(T('quest_h'))}</h3><p class="soft" id="qtxt"></p></div></div><ul>${days.map((d,i)=>`<li class="${done.has(i)?'done':''}"><label><input type="checkbox" data-q="${i}" ${done.has(i)?'checked':''}><span>${esc(d)}</span></label></li>`).join('')}</ul><div id="qbadge" aria-live="polite"></div>`;
+ const upd=(celebrate)=>{const n=done.size;$('qring').style.setProperty('--p',Math.round(n/t*100));$('qnum').textContent=n+'/'+t;$('qtxt').textContent=T('quest_n',{n,t});
+  if(celebrate){const before=badgeFor(n-1),now=badgeFor(n);if(now&&now!==before){$('qbadge').innerHTML=`<span class="badge">${esc(now)}</span>`;if(n>=t||n===1)confetti()}}};
+ box.querySelectorAll('input[data-q]').forEach(c=>c.onchange=()=>{const i=+c.dataset.q,li=c.closest('li');if(c.checked){done.add(i);li.classList.add('done','pop');setTimeout(()=>li.classList.remove('pop'),500);chaching()}else{done.delete(i);li.classList.remove('done')}
+  const a=qget();a[id]=[...done];qput(a);upd(c.checked)});
+ upd(false);if(done.size)$('qbadge').innerHTML=`<span class="badge">${esc(badgeFor(done.size))}</span>`}
+function wrapLines(ctx,text,maxW,maxLines){const words=String(text||'').split(/\s+/);const lines=[];let line='';
+ for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;if(lines.length===maxLines)break}else line=test}
+ if(lines.length<maxLines&&line)lines.push(line);if(lines.length===maxLines&&words.join(' ').length>lines.join(' ').length)lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…';return lines}
+async function shareCard(p){const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');const cs=getComputedStyle(document.documentElement);
+ const look=document.documentElement.dataset.look||'cheque';const C={cheque:['#e2eee6','#14231b','#e6533c','#14231b'],bold:['#2a0f57','#ffffff','#ff6b5b','#c6ff6b'],premium:['#0a0f1d','#f4ecd8','#d8b46a','#d8b46a']}[look]||['#e2eee6','#14231b','#e6533c','#14231b'];
+ const [bg,ink,acc,hi]=C;const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,bg);g.addColorStop(1,look==='bold'?'#7b2ff7':look==='premium'?'#1a2238':'#cfe3d6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=acc;ctx.lineWidth=6;ctx.strokeRect(48,48,W-96,H-96);
+ const font=f=>`${f} ${cs.getPropertyValue('--sans')||'system-ui, sans-serif'}`;ctx.fillStyle=acc;ctx.font=font('800 40px');ctx.fillText('SHB · Side hustle builder',96,150);
+ ctx.fillStyle=ink;ctx.font=font('700 44px');ctx.fillText(T('share_tag'),96,250);
+ ctx.font=font('900 92px');let y=380;wrapLines(ctx,p.name,W-192,3).forEach(l=>{ctx.fillText(l,96,y);y+=104});
+ ctx.font=font('500 42px');ctx.globalAlpha=.9;y+=10;wrapLines(ctx,p.oneLiner,W-192,4).forEach(l=>{ctx.fillText(l,96,y);y+=58});ctx.globalAlpha=1;
+ y=Math.max(y+40,920);ctx.fillStyle=hi;ctx.font=font('900 120px');ctx.fillText(fmt(p.target,p.cur||cur),96,y);ctx.fillStyle=ink;ctx.font=font('600 40px');ctx.fillText(T('fig_target'),96,y+60);
+ ctx.font=font('600 34px');ctx.globalAlpha=.75;ctx.fillText(T('share_note'),96,H-150);ctx.fillText('side-hustle-builder.pages.dev',96,H-100);ctx.globalAlpha=1;
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return;const file=new File([blob],'my-side-hustle-plan.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:p.name,text:T('share_tag')+' · side-hustle-builder.pages.dev'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-side-hustle-plan.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+loadLang(startLang).then(()=>{progress();splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
 }
 </script>
 </body>

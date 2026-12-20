@@ -100,5 +100,16 @@
 "greet": "Bonjou! Di m sa ou genyen, m ap bati yon ti biznis sou kote pou ou.",
 "voice_on": "Bonjou vwa limen",
 "voice_off": "Bonjou vwa etenn",
-"refunds_word": "politik ranbousman"
+"refunds_word": "politik ranbousman",
+"progress": "Plan ou ranpli a {n}%",
+"spin": "Vire pou yon ide",
+"quest_h": "Kès Ti Biznis: 7 premye jou ou",
+"quest_n": "{n} sou {t} misyon fini",
+"badge1": "Premye pa fèt!",
+"badge2": "Mwatye chemen, kontinye!",
+"badge3": "Premye semèn fini! 🏆",
+"share": "Fè yon kat pou pataje",
+"share_tag": "Mwen planifye ti biznis mwen sou SHB",
+"share_note": "Plan AI ekri, se pa yon garanti lajan",
+"spin_list": "kondi|kwit manje|netwayaj|sèvis kliyan|rezo sosyal|repare bagay|bay leson|foto|ekri|vann sou entènèt|espò|okipe moun|cheve ak bote|desen"
 }

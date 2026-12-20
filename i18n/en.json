@@ -100,5 +100,16 @@
 "greet": "Hi there! Tell me what you've got, and I'll build you a side business.",
 "voice_on": "Voice greeting on",
 "voice_off": "Voice greeting off",
-"refunds_word": "refund policy"
+"refunds_word": "refund policy",
+"progress": "Your plan is {n}% filled in",
+"spin": "Spin for an idea",
+"quest_h": "Side Hustle Quest: your first 7 days",
+"quest_n": "{n} of {t} missions done",
+"badge1": "First step taken!",
+"badge2": "Halfway there, keep going!",
+"badge3": "Week one done! 🏆",
+"share": "Make a share card",
+"share_tag": "I planned my side hustle on SHB",
+"share_note": "AI-written plan, not an income guarantee",
+"spin_list": "driving|cooking|cleaning|customer service|social media|fixing things|tutoring|photography|writing|selling online|fitness|caring for people|hair and beauty|design"
 }

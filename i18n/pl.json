@@ -100,5 +100,16 @@
 "greet": "Cześć! Powiedz mi, co masz, a zbuduję ci biznes na boku.",
 "voice_on": "Powitanie głosowe włączone",
 "voice_off": "Powitanie głosowe wyłączone",
-"refunds_word": "zasady zwrotów"
+"refunds_word": "zasady zwrotów",
+"progress": "Twój plan jest wypełniony w {n}%",
+"spin": "Zakręć po pomysł",
+"quest_h": "Misja Biznes na boku: twoje pierwsze 7 dni",
+"quest_n": "Ukończono {n} z {t} misji",
+"badge1": "Pierwszy krok zrobiony!",
+"badge2": "Połowa drogi, tak trzymaj!",
+"badge3": "Pierwszy tydzień za tobą! 🏆",
+"share": "Utwórz kartę do udostępnienia",
+"share_tag": "Zaplanowałem biznes na boku w SHB",
+"share_note": "Plan napisany przez AI, bez gwarancji zarobków",
+"spin_list": "prowadzenie auta|gotowanie|sprzątanie|obsługa klienta|media społecznościowe|naprawy|korepetycje|fotografia|pisanie|sprzedaż online|fitness|opieka nad ludźmi|fryzjerstwo i uroda|projektowanie"
 }

@@ -100,5 +100,16 @@
 "greet": "¡Hola! Cuéntame lo que tienes y te armo un negocio extra.",
 "voice_on": "Saludo de voz activado",
 "voice_off": "Saludo de voz desactivado",
-"refunds_word": "política de reembolso"
+"refunds_word": "política de reembolso",
+"progress": "Tu plan está completo al {n}%",
+"spin": "Gira para una idea",
+"quest_h": "Misión Negocio Extra: tus primeros 7 días",
+"quest_n": "{n} de {t} misiones hechas",
+"badge1": "¡Primer paso dado!",
+"badge2": "¡A mitad de camino, sigue!",
+"badge3": "¡Primera semana hecha! 🏆",
+"share": "Crear tarjeta para compartir",
+"share_tag": "Planeé mi negocio extra en SHB",
+"share_note": "Plan escrito por IA, sin garantía de ingresos",
+"spin_list": "conducir|cocinar|limpieza|atención al cliente|redes sociales|reparaciones|clases particulares|fotografía|redacción|vender en línea|fitness|cuidado de personas|peluquería y belleza|diseño"
 }
