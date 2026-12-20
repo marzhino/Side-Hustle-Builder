@@ -23,7 +23,7 @@
 "optional": "(isteğe bağlı)",
 "ph_avoid": "ör. kamera karşısında satış",
 "hourly": "Günde {hours} saatte aylık {target} hedefine ulaşmak için çalıştığın her saatin yaklaşık {perhour} getirmesi gerekiyor.",
-"disclaimer": "Planları yapay zekâ yazar ve yanlış olabilir. Para harcamadan önce fiyatları ve kuralları kontrol et. Özel bilgilerini yazma: girdiğin her şey planı yazmak için bir yapay zekâ hizmetine (Claude, ya da yedek olarak Google'ın Gemini'si) gönderilir.",
+"disclaimer": "Para harcamadan önce fiyatları ve kuralları kontrol et, çünkü yanılabiliriz.",
 "go": "Planımı oluştur",
 "err_money": "Başlamak için ne kadar paran olduğunu yaz. Hiç yoksa 0 yaz.",
 "err_hours": "Bu işe günde kaç saat ayırabileceğini yaz.",

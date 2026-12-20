@@ -23,7 +23,7 @@
 "optional": "(opcional)",
 "ph_avoid": "ex.: vender na frente da câmera",
 "hourly": "Para chegar a {target} por mês com {hours} horas por dia, cada hora trabalhada precisa render cerca de {perhour}.",
-"disclaimer": "Os planos são escritos por IA e podem estar errados. Confira preços e regras antes de gastar dinheiro. Não digite dados privados: o que você preencher é enviado a um serviço de IA (Claude, ou o Gemini, do Google, como reserva) para escrever o plano.",
+"disclaimer": "Confirma preços e regras antes de gastar dinheiro, porque podemos errar.",
 "go": "Monte meu plano",
 "err_money": "Preencha quanto dinheiro você tem para começar. Coloque 0 se não tiver nada.",
 "err_hours": "Preencha quantas horas por dia você pode dedicar.",

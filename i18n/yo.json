@@ -23,7 +23,7 @@
 "optional": "(kò ṣe dandan)",
 "ph_avoid": "bí àpẹẹrẹ, tita lórí kamẹ́rà",
 "hourly": "Láti dé {target} lóṣooṣù pẹ̀lú wákàtí {hours} lójoojúmọ́, wákàtí kọ̀ọ̀kan tí o bá ṣiṣẹ́ gbọ́dọ̀ mú bí {perhour} wá.",
-"disclaimer": "Àwọn ètò yìí ni AI kọ, ó sì lè ṣe àṣìṣe. Ṣàyẹ̀wò iye owó àti òfin kí o tó ná owó. Má ṣe kọ àṣírí ara ẹni: ohun tí o bá tẹ̀ ni a máa fi ránṣẹ́ sí iṣẹ́ AI kan (Claude, tàbí Google's Gemini gẹ́gẹ́ bí àfikún) láti kọ ètò náà.",
+"disclaimer": "Ṣàyẹ̀wò iye owó àti òfin kí o tó ná owó, nítorí a lè ṣàṣìṣe.",
 "go": "Kọ́ ètò mi",
 "err_money": "Kún iye owó tí o ní láti bẹ̀rẹ̀. Fi 0 sí i tí o kò bá ní nǹkankan.",
 "err_hours": "Kún iye wákàtí tí o lè fi lójoojúmọ́.",

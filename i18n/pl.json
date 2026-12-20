@@ -23,7 +23,7 @@
 "optional": "(opcjonalnie)",
 "ph_avoid": "np. sprzedaży przed kamerą",
 "hourly": "Żeby osiągnąć {target} miesięcznie przy {hours} godzinach dziennie, każda godzina pracy musi przynieść około {perhour}.",
-"disclaimer": "Plany pisze AI i mogą być błędne. Sprawdź ceny i przepisy, zanim wydasz pieniądze. Nie wpisuj prywatnych danych: to, co wpiszesz, jest wysyłane do usługi AI (Claude lub, jako zapasowa, Gemini od Google), która pisze plan.",
+"disclaimer": "Sprawdź ceny i przepisy, zanim wydasz pieniądze, bo możemy się mylić.",
 "go": "Zbuduj mój plan",
 "err_money": "Wpisz, ile pieniędzy masz na start. Wpisz 0, jeśli nic nie masz.",
 "err_hours": "Wpisz, ile godzin dziennie możesz temu poświęcić.",

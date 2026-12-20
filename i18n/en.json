@@ -23,7 +23,7 @@
 "optional": "(optional)",
 "ph_avoid": "e.g. selling on camera",
 "hourly": "To hit {target} a month on {hours} hours a day, each hour you work needs to bring in about {perhour}.",
-"disclaimer": "Plans are written by AI and can be wrong. Check prices and rules before you spend money. Don't type private details: what you enter is sent to an AI service (Claude, or Google's Gemini as a backup) to write the plan.",
+"disclaimer": "Check prices and rules before you spend money, as we can be wrong.",
 "go": "Build my plan",
 "err_money": "Fill in how much money you have to start. Put 0 if you have nothing.",
 "err_hours": "Fill in how many hours a day you can give it.",

@@ -23,7 +23,7 @@
 "optional": "(facultatif)",
 "ph_avoid": "ex. vendre face caméra",
 "hourly": "Pour atteindre {target} par mois avec {hours} heures par jour, chaque heure de travail doit rapporter environ {perhour}.",
-"disclaimer": "Les plans sont rédigés par une IA et peuvent se tromper. Vérifie les prix et les règles avant de dépenser de l'argent. N'écris pas de détails privés : ce que tu saisis est envoyé à un service d'IA (Claude, ou Gemini de Google en secours) pour rédiger le plan.",
+"disclaimer": "Vérifie les prix et les règles avant de dépenser de l'argent, car nous pouvons nous tromper.",
 "go": "Crée mon plan",
 "err_money": "Indique combien d'argent tu as pour démarrer. Mets 0 si tu n'as rien.",
 "err_hours": "Indique combien d'heures par jour tu peux y consacrer.",

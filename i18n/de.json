@@ -23,7 +23,7 @@
 "optional": "(optional)",
 "ph_avoid": "z. B. Verkauf vor der Kamera",
 "hourly": "Um {target} im Monat bei {hours} Stunden am Tag zu erreichen, muss jede Stunde deiner Arbeit etwa {perhour} einbringen.",
-"disclaimer": "Pläne werden von KI geschrieben und können falsch sein. Prüfe Preise und Regeln, bevor du Geld ausgibst. Gib keine privaten Daten ein: Was du eingibst, wird an einen KI-Dienst gesendet (Claude oder Gemini von Google als Ersatz), um den Plan zu schreiben.",
+"disclaimer": "Prüfe Preise und Regeln, bevor du Geld ausgibst, denn wir können uns irren.",
 "go": "Plan erstellen",
 "err_money": "Trag ein, wie viel Geld du zum Start hast. Gib 0 ein, wenn du nichts hast.",
 "err_hours": "Trag ein, wie viele Stunden am Tag du investieren kannst.",

@@ -23,7 +23,7 @@
 "optional": "(zaɓi)",
 "ph_avoid": "misali sayarwa a gaban kyamara",
 "hourly": "Don kai {target} a wata a cikin sa'o'i {hours} a kowace rana, kowace sa'a da kake aiki tana buƙatar kawo kusan {perhour}.",
-"disclaimer": "AI ne ke rubuta tsare-tsare, kuma suna iya yin kuskure. Duba farashi da dokoki kafin ka kashe kuɗi. Kada ka rubuta bayanan sirri: abin da ka shigar za a aika zuwa sabis na AI (Claude, ko Gemini na Google a matsayin madadi) don rubuta tsarin.",
+"disclaimer": "Duba farashi da dokoki kafin ka kashe kuɗi, domin muna iya kuskure.",
 "go": "Gina min tsarina",
 "err_money": "Cika yawan kuɗin da kake da su don farawa. Sa 0 idan ba ka da komai.",
 "err_hours": "Cika yawan sa'o'in da za ka iya bayarwa a kowace rana.",

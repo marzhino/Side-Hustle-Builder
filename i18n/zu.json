@@ -23,7 +23,7 @@
 "optional": "(akudingekile)",
 "ph_avoid": "isb. ukuthengisa ngekhamera",
 "hourly": "Ukuze ufinyelele {target} ngenyanga ngamahora angu-{hours} ngosuku, ihora ngalinye oliyisebenzayo kufanele libuyisele cishe {perhour}.",
-"disclaimer": "Amapulani abhalwa yi-AI futhi angase abe yiphutha. Hlola amanani nemithetho ngaphambi kokuthi uchithe imali. Ungabhali imininingwane yakho eyimfihlo: okufakile kuthunyelwa kwisevisi ye-AI (Claude, noma i-Gemini ka-Google njengesipele) ukuze kubhalwe ipulani.",
+"disclaimer": "Hlola amanani nemithetho ngaphambi kokusebenzisa imali, ngoba singenza iphutha.",
 "go": "Yakha ipulani lami",
 "err_money": "Gcwalisa imali onayo yokuqala. Beka 0 uma ungenayo.",
 "err_hours": "Gcwalisa amahora angakwazi ukunikela ngawo ngosuku.",

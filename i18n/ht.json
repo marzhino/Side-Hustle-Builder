@@ -23,7 +23,7 @@
 "optional": "(opsyonèl)",
 "ph_avoid": "egz. vann devan kamera",
 "hourly": "Pou rive a {target} chak mwa ak {hours} èdtan chak jou, chak èdtan w travay dwe rapòte apeprè {perhour}.",
-"disclaimer": "Plan yo ekri pa IA e yo ka genyen erè. Verifye pri yo ak règ yo anvan ou depanse lajan. Pa tape detay prive: sa ou antre a voye bay yon sèvis IA (Claude, oswa Gemini nan Google kòm rezèv) pou ekri plan an.",
+"disclaimer": "Verifye pri ak règ yo anvan ou depanse lajan, paske nou ka fè erè.",
 "go": "Bati plan mwen an",
 "err_money": "Ranpli konbyen lajan ou genyen pou kòmanse. Mete 0 si ou pa gen anyen.",
 "err_hours": "Ranpli konbyen èdtan chak jou ou ka bay li.",

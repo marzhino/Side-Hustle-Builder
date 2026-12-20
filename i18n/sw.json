@@ -23,7 +23,7 @@
 "optional": "(si lazima)",
 "ph_avoid": "k.m. kuuza mbele ya kamera",
 "hourly": "Ili kufikia {target} kwa mwezi kwa saa {hours} kwa siku, kila saa unayofanya kazi inahitaji kuleta takriban {perhour}.",
-"disclaimer": "Mipango hii imeandikwa na AI na inaweza kuwa si sahihi. Angalia bei na sheria kabla ya kutumia pesa. Usiandike taarifa binafsi: unachoingiza kinatumwa kwa huduma ya AI (Claude, au Gemini ya Google kama mbadala) ili kuandika mpango.",
+"disclaimer": "Kagua bei na sheria kabla ya kutumia pesa, kwa kuwa tunaweza kukosea.",
 "go": "Jenga mpango wangu",
 "err_money": "Jaza pesa ngapi unazo za kuanzia. Weka 0 ikiwa huna chochote.",
 "err_hours": "Jaza saa ngapi kwa siku unaweza kutoa kwa hili.",
