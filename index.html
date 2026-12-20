@@ -541,11 +541,8 @@ let greeted=false;try{greeted=sessionStorage.getItem('shb-greeted')==='1'}catch{
 function voiceUI(){$('voiceIco').textContent=voiceOn?'🔊':'🔇';$('voice').setAttribute('aria-pressed',voiceOn);const l=T(voiceOn?'voice_on':'voice_off');$('voice').title=l;$('voice').setAttribute('aria-label',l)}
 function bubble(t){const b=document.createElement('div');b.className='hi-bubble';b.setAttribute('role','status');b.textContent='👋 '+t;document.body.appendChild(b);setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),450)},5200)}
 function sayHi(force){if(greeted&&!force)return;greeted=true;try{sessionStorage.setItem('shb-greeted','1')}catch{}
- const text=T('greet');bubble(text);if(!voiceOn||!('speechSynthesis' in window))return;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const lang=document.documentElement.lang||'en';u.lang=lang;u.rate=1;u.pitch=1.05;
- const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)));const fem=/female|woman|samantha|zira|serena|karen|moira|tessa|victoria|fiona|libby|sonia|maisie|aria|jenny|emma|ava|allison|susan|hazel|kate|natasha|clara|paulina|monica|amelie|anna|alice|elsa|mariya|milena|zuzana|yuna|tingting|meijia|lekha|heera|kalpana|salli|joanna|kendra|kimberly|ivy|amy|olivia|nicky|google uk english female/i,male=/\bmale\b|daniel|alex|fred|thomas|david|mark|george|james|ryan|guy|aaron|arthur|oliver/i;if(vs.length)u.voice=vs.find(v=>fem.test(v.name)&&/natural|neural|premium|enhanced|google/i.test(v.name))||vs.find(v=>fem.test(v.name))||vs.find(v=>!male.test(v.name))||vs[0];if(!u.voice||!fem.test(u.voice.name))u.pitch=1.25;
- u.onstart=()=>$('voice').classList.add('talk');u.onend=u.onerror=()=>$('voice').classList.remove('talk');speechSynthesis.speak(u)}catch{}}
-$('voice').onclick=e=>{e.stopPropagation();voiceOn=!voiceOn;try{localStorage.setItem(VKEY,voiceOn?'on':'off')}catch{};voiceUI();if(voiceOn)sayHi(true);else{try{speechSynthesis.cancel()}catch{};$('voice').classList.remove('talk')}};
+ bubble(T('greet'))}
+$('voice').onclick=e=>{e.stopPropagation();voiceOn=!voiceOn;try{localStorage.setItem(VKEY,voiceOn?'on':'off')}catch{};voiceUI();if(voiceOn)chaching()};
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#voice'))return;sayHi(false)},{once:true,capture:true}));
 
 // ---- progress meter, cha-ching, spin, typewriter, quest, share card ----
