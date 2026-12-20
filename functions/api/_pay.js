@@ -3,6 +3,7 @@
 //   PADDLE_API_KEY       (secret)  server API key from Paddle > Developer tools > Authentication
 //   PADDLE_CLIENT_TOKEN  (text)    client-side token from the same page (safe to show in the browser)
 //   PADDLE_ENV           (text)    "sandbox" while testing, "production" when selling for real
+//   PADDLE_TEST_PUBLIC optional: set to yes to let the public use the sandbox checkout (test cards only). Off by default.
 //   PRICE_PENCE   optional, full price in pence (default 2500 = £25.00, VAT included)
 //   SALE_PERCENT  optional, e.g. 50 for half price; empty = no sale
 //   SALE_LABEL    optional, e.g. "Christmas sale"
@@ -12,7 +13,7 @@ export function priceInfo(env) {
   const pct = Math.min(90, Math.max(0, parseInt(env.SALE_PERCENT || '0', 10) || 0));
   const now = pct ? Math.floor(full * (100 - pct) / 100) : full;
   const sandbox = paddleEnv(env) === 'sandbox';
-  return { currency: 'gbp', full, now, salePercent: pct, saleLabel: pct ? String(env.SALE_LABEL || 'Sale') : '', enabled: !!(env.PADDLE_API_KEY && env.PADDLE_CLIENT_TOKEN), sandbox, clientToken: String(env.PADDLE_CLIENT_TOKEN || '').trim() };
+  return { currency: 'gbp', full, now, salePercent: pct, saleLabel: pct ? String(env.SALE_LABEL || 'Sale') : '', enabled: !!(env.PADDLE_API_KEY && env.PADDLE_CLIENT_TOKEN) && (!sandbox || String(env.PADDLE_TEST_PUBLIC || '') === 'yes'), sandbox, clientToken: String(env.PADDLE_CLIENT_TOKEN || '').trim() };
 }
 
 export function paddleEnv(env) {
