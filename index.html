@@ -598,6 +598,7 @@ fetch('/api/price').then(r=>r.json()).then(d=>{price=d;teaser();const b=$('buyBo
 
 // ---- alive: letters, floating icons, ripples, voice hello ----
 function splitH1(){const h=document.querySelector('.intro h1');if(!h||reduce)return;const t=h.textContent;let i=0;
+ if(/[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F]/.test(t)){h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>'<span class="c" aria-hidden="true" style="--i:'+(i++)+';animation-delay:'+(i*90)+'ms">'+esc(w)+'</span>').join(' ');return}
  h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<span class="c" style="--i:'+(i++)+';animation-delay:'+(i*28)+'ms">'+esc(c)+'</span>').join('')+'</span>').join(' ')}
 (function floaty(){const f=$('floaty');const ic=['💷','💵','💶','🪙','🚀','💡','📈','⭐','🛠️','✨'];
  const cnt=reduce?6:14;for(let n=0;n<cnt;n++){const e=document.createElement('span');e.textContent=ic[n%ic.length];e.style.left=(Math.random()*100)+'vw';e.style.fontSize=(16+Math.random()*18)+'px';const d=(reduce?30:14)+Math.random()*16;e.style.animationDuration=d+'s';e.style.animationDelay=(-Math.random()*25)+'s';if(reduce){try{e.animate([{transform:'translateY(0)',opacity:0},{opacity:.3,offset:.1},{opacity:.3,offset:.9},{transform:'translateY(-110vh)',opacity:0}],{duration:d*1000,iterations:Infinity,delay:-Math.random()*25000})}catch{}}f.appendChild(e)}})();
