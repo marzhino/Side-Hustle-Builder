@@ -12,7 +12,7 @@
 <meta name="robots" content="noindex">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="links"><a href="/">Build a plan</a><a href="/support.html">Support</a><a href="/contact.html">Contact</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="links"><a href="/">Build a plan</a><a href="/build.html">Find my kit</a><a href="/support.html">Support</a><a href="/contact.html">Contact</a></nav></div></header>
 <main class="page"><div class="wrap">
 <style>
 .kit h2{margin-top:0}
@@ -27,6 +27,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .track{height:6px;background:var(--line);overflow:hidden;margin:16px 0}.track i{display:block;height:100%;width:35%;background:var(--ink);animation:slide 1.4s ease-in-out infinite}
 @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.order{border:2px dashed var(--line);padding:10px 14px;margin:8px 0 14px}.order .cp{margin:0 0 0 8px}
+.find{display:grid;gap:14px;max-width:440px;margin:16px 0}.find label{display:grid;gap:6px;font-weight:700}.find input{font:inherit;padding:10px 12px;border:2px solid var(--ink);background:var(--paper,#fff);color:inherit}.err{color:var(--stamp);font-weight:600}
 @media print{header.top,footer.bottom,.acts,.cp{display:none!important}body{background:#fff;color:#000}.card{border:0}.ks{opacity:1;transform:none}}
 </style>
 <div id="out" class="card" aria-live="polite"><h1 style="font-size:32px">Making your starter kit…</h1><div class="track"><i></i></div><p id="st" class="soft">Checking your payment.</p></div>
@@ -38,7 +40,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='shb-kits-v1',E='jamahri21@fo.wajo.ai';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},put(id,k){try{const s=store.get();s[id]={at:Date.now(),kit:k};localStorage.setItem(KEY,JSON.stringify(s))}catch{}}};
-const qs=new URLSearchParams(location.search);const id=qs.get('txn')||qs.get('_ptxn')||'';
+const qs=new URLSearchParams(location.search);let id=qs.get('txn')||qs.get('_ptxn')||'';
 const msgs=['Checking your payment.','Writing your 30-day plan…','Writing your outreach messages…','Designing your one-page website…','Almost there…'];let mi=0,mt=setInterval(()=>{mi=Math.min(mi+1,msgs.length-1);$('st')&&($('st').textContent=msgs[mi])},5000);
 function fail(t){clearInterval(mt);$('out').innerHTML=`<h1 style="font-size:32px">We couldn't show your kit yet</h1><p>${esc(t)}</p><div class="acts"><button class="btn" onclick="location.reload()">Try again</button><a class="btn ghost" href="/support.html">Get help</a></div><p class="soft">Still stuck? Email <strong>${E}</strong> with the email address you paid with.</p>`}
 function siteHTML(k){const s=k.site||{};const sv=(s.services||[]).map(x=>`<div class="s"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><b>${esc(x.price)}</b></div>`).join('');
@@ -47,7 +49,7 @@ function render(k,again){clearInterval(mt);
 const sec=(t,b)=>`<section class="ks"><h2>${t}</h2>${b}</section>`;
 const cpy=(t)=>`<button class="cp" type="button" data-t="${esc(t)}">Copy</button>`;
 $('out').className='card kit';
-$('out').innerHTML=`<p class="soft">${again?'Your saved starter kit':'Your starter kit is ready'}</p><h1>${esc(k.name)}</h1><p class="lead">${esc(k.tagline)}</p><p>${esc(k.summary)}</p>
+$('out').innerHTML=`<p class="soft">${again?'Your saved starter kit':'Your starter kit is ready'}</p><p class="order">Order number <strong>${esc(id)}</strong> <button class="cp" type="button" data-t="${esc(id)}">Copy</button><br><span class="soft">Keep this (it's also on your Paddle receipt email). With it and the email you paid with, you can open your kit on any device at <a href="/build.html">Find my kit</a>.</span></p><h1>${esc(k.name)}</h1><p class="lead">${esc(k.tagline)}</p><p>${esc(k.summary)}</p>
 <div class="acts"><button class="btn" id="dl" type="button">Download your website</button><button class="btn ghost" id="pr" type="button">Print or save as PDF</button><a class="btn ghost" href="/">Back to SHB</a></div>`+
 sec('Your 30-day plan',(k.weeks||[]).map(w=>`<div class="wk"><b>${esc(w.week)}: ${esc(w.goal)}</b><ul>${(w.tasks||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join(''))+
 sec('Ready-to-send messages',(k.outreach||[]).map(o=>`<div class="msg"><div class="t">${esc(o.label)}${o.subject?' · Subject: '+esc(o.subject):''}</div>${esc(o.message)}<br>${cpy((o.subject?'Subject: '+o.subject+'\n\n':'')+o.message)}</div>`).join(''))+
@@ -63,13 +65,23 @@ $('pr').onclick=()=>window.print();
 $('out').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}};
 document.querySelectorAll('.ks').forEach((s,i)=>setTimeout(()=>s.classList.add('in'),100+i*120));
 }
-async function go(){
- if(!id){fail('This page needs the link from your payment. If you paid, open Your log on the home page.');return}
- const saved=store.get()[id];if(saved){render(saved.kit,true);return}
- try{const r=await fetch('/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({txn:id})});const d=await r.json().catch(()=>({}));
- if(d.kit){store.put(id,d.kit);render(d.kit);return}
- if(d.already){fail(`Your kit${d.name?' "'+d.name+'"':''} was already made, but it was saved in a different browser or device. Open this link on the device you first used, or email us and we'll help.`);return}
+function ask(opts){clearInterval(mt);opts=opts||{};
+ $('out').className='card';
+ $('out').innerHTML=`<h1 style="font-size:32px">Find my kit</h1><p>${opts.name?'Your kit "'+esc(opts.name)+'" was made on another device or browser. ':''}Enter your order number and the email you paid with to open your kit here.</p><p class="soft">The order number starts with <strong>txn_</strong> and is on your Paddle receipt email.</p><form id="ff" class="find"><label>Order number<input id="fo" required autocomplete="off" placeholder="txn_…" value="${esc(id)}"></label><label>Email you paid with<input id="fe" type="email" required autocomplete="email"></label>${opts.wrong?'<p class="err" role="alert">That email doesn&#39;t match this order. Check for typos, or use the email on your Paddle receipt.</p>':''}<button class="btn" type="submit">Open my kit</button></form><p class="soft">Lost your order number? Email <strong>${E}</strong> with the email you paid with.</p>`;
+ $('ff').onsubmit=e=>{e.preventDefault();id=$('fo').value.trim();history.replaceState(null,'','/build.html?txn='+encodeURIComponent(id));load($('fe').value.trim())};
+}
+async function load(email){
+ if(!/^txn_[a-z0-9]{10,40}$/.test(id)){ask({wrong:false});const f=$('fo');f&&f.setCustomValidity('');$('out').insertAdjacentHTML('beforeend','<p class="err" role="alert">That order number doesn&#39;t look right. It starts with txn_.</p>');return}
+ $('out').className='card';$('out').innerHTML='<h1 style="font-size:32px">'+(email?'Opening your kit…':'Making your starter kit…')+'</h1><div class="track"><i></i></div><p id="st" class="soft">Checking your payment.</p>';mi=0;clearInterval(mt);mt=setInterval(()=>{mi=Math.min(mi+1,msgs.length-1);$('st')&&($('st').textContent=msgs[mi])},5000);
+ try{const r=await fetch('/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(email?{txn:id,email}:{txn:id})});const d=await r.json().catch(()=>({}));
+ if(d.kit){store.put(id,d.kit);render(d.kit,!!d.again);return}
+ if(d.needEmail){ask({name:d.name,wrong:!!d.wrong});return}
  fail(d.error||'Something went wrong. Please try again.')}catch(e){fail('We lost connection. Please try again; you will not be charged again.')}
+}
+function go(){
+ if(!id){ask();return}
+ const saved=store.get()[id];if(saved){render(saved.kit,true);return}
+ load('');
 }
 go();
 }

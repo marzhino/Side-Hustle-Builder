@@ -48,6 +48,7 @@ Paddle is the merchant of record, so it handles VAT and sales tax in every count
   - `PADDLE_ENV` as text, set to `sandbox` for testing or `production` for real sales
 - In Paddle, go to **Checkout**, then **Checkout settings**, then **Default payment link**, and set it to `https://side-hustle-builder.pages.dev/pay.html`.
 - Each paid order can make its kit once. The kit is saved in the buyer's browser log.
+- Lost kits: a buyer can open **Find my kit** (`/build.html`) on any device with their order number (txn_..., on the Paddle receipt) and the email they paid with. Without extra setup the kit is re-made from their saved answers (up to 3 times). For an exact copy instead, create a Workers KV namespace and bind it to this Pages project as `KITS` (Settings > Bindings).
 - A buyer's opt-in to promotional emails is saved on the Paddle transaction as `custom_data.marketing_opt_in`.
 
 Pages: `terms.html`, `privacy.html`, `contact.html`, `support.html` (the AI support agent), and `build.html` (shows the paid kit), `pay.html` (opens the Paddle checkout).

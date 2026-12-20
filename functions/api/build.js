@@ -14,7 +14,18 @@ export async function onRequestPost({ request, env }) {
   catch (e) { return reply({ error: 'We could not check your payment just now. Refresh in a minute; you will not be charged again.' }, 502); }
   if (!['paid', 'completed'].includes(t.status)) return reply({ error: 'This order has not been paid yet, so the kit cannot be made. If you just paid, wait a few seconds and refresh.' }, 402);
   const m = t.custom_data || {};
-  if (m.built) return reply({ already: true, name: m.built_name || '' });
+  // Already made once: get it back on any device with the email used to pay.
+  // An exact copy comes from storage if the KITS store is connected; otherwise the kit is re-made from the saved answers (up to 3 times).
+  const remakes = parseInt(m.remakes || '0', 10) || 0;
+  if (m.built) {
+    const email = String(b.email || '').trim().toLowerCase();
+    if (!email) return reply({ needEmail: true, name: m.built_name || '' });
+    let paidWith = '';
+    try { paidWith = String((await paddle(env, 'GET', 'customers/' + t.customer_id)).email || '').trim().toLowerCase(); } catch {}
+    if (!paidWith || paidWith !== email) return reply({ needEmail: true, wrong: true, name: m.built_name || '' });
+    if (env.KITS) { try { const k = await env.KITS.get('kit:' + id, 'json'); if (k) return reply({ kit: k, again: true }); } catch {} }
+    if (remakes >= 3) return reply({ error: 'This kit has already been re-made 3 times. Email us with your order number and we will send you a copy.' }, 429);
+  }
   const cur = validCur(m.cur), sym = curSym(cur);
   const prompt = `I paid for a full side-business starter kit. Build it from my answers.
 I have ${sym}${m.money}, ${m.hours} hours a day. I want ${sym}${m.target}/month. Currency: ${cur}.
@@ -40,7 +51,8 @@ Return JSON only:
   }
   kit.cur = cur;
   try {
-    await paddle(env, 'PATCH', 'transactions/' + id, { custom_data: { ...m, built: new Date().toISOString(), built_name: clip(kit.name, 100) } });
+    await paddle(env, 'PATCH', 'transactions/' + id, { custom_data: { ...m, built: m.built || new Date().toISOString(), built_name: clip(kit.name, 100), remakes: String(m.built ? remakes + 1 : 0) } });
   } catch (e) { console.log('could not mark built', e.message); }
-  return reply({ kit });
+  if (env.KITS) { try { await env.KITS.put('kit:' + id, JSON.stringify(kit), { expirationTtl: 60 * 60 * 24 * 400 }); } catch (e) { console.log('kit not stored', e.message); } }
+  return reply({ kit, again: !!m.built });
 }
