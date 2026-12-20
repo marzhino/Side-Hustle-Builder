@@ -27,7 +27,7 @@ export async function onRequestGet({ request, env }) {
       try {
         const { text } = await ask(env, {
           system: `Translate side-business ideas into ${langName(lang)}. Keep each meaning exact, natural and short. Keep brand names (Google, Canva, WhatsApp) as they are. Return JSON only: {"ideas":[{"name":"","line":"","who":""}]} in the same order.`,
-          messages: [{ role: 'user', content: JSON.stringify({ ideas }) }],
+          messages: [{ role: 'user', text: JSON.stringify({ ideas }) }],
           json: true, maxTokens: 6000, timeoutMs: 40000,
         }, tried);
         const t = parseJSON(text);
