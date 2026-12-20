@@ -23,7 +23,7 @@ p{opacity:.85;margin:8px 0}a{color:#c6ff3d}
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/i18n/') || url.pathname === '/maintenance.json' || /^\/(terms|privacy|refunds|contact)(\.html)?\/?$/.test(url.pathname) || /\.(css|js|json|png|jpg|svg|ico|txt)$/.test(url.pathname)) return next();
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/i18n/') || url.pathname === '/maintenance.json' || /^\/(terms|privacy|refunds|contact|pricing)(\.html)?\/?$/.test(url.pathname) || /\.(css|js|json|png|jpg|svg|ico|txt)$/.test(url.pathname)) return next();
 
   const pv = url.searchParams.get('preview');
   if (pv === '1' || pv === '0') {
