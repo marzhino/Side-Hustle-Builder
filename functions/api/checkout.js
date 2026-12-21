@@ -26,8 +26,23 @@ export async function onRequestPost({ request, env }) {
     consent: 'terms-and-refund-policy ' + now,
     marketing_opt_in: b.marketing === true ? 'yes ' + now : 'no',
   };
+  const code = String(b.code || '').trim().toUpperCase().slice(0, 40);
+  let discount_id;
+  if (code) {
+    if (!/^[A-Z0-9_-]+$/.test(code)) return reply({ error: "That discount code isn't valid." }, 400);
+    try {
+      const list = await paddle(env, 'GET', 'discounts?status=active&code=' + encodeURIComponent(code));
+      const d = (list || []).find(x => String(x.code || '').toUpperCase() === code);
+      if (!d) return reply({ error: "That discount code isn't valid or has run out." }, 400);
+      discount_id = d.id;
+    } catch (e) {
+      console.log('discount lookup failed', e.message);
+      return reply({ error: "We couldn't check that discount code. Try again, or remove it to pay full price." }, 502);
+    }
+  }
   try {
     const t = await paddle(env, 'POST', 'transactions', {
+      ...(discount_id ? { discount_id } : {}),
       items: [{
         quantity: 1,
         price: {

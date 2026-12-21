@@ -32,7 +32,7 @@ function fail(t){$('box').innerHTML='<h1 style="font-size:30px">The checkout did
  const look=document.documentElement.dataset.look;
  let lang='en';try{lang=localStorage.getItem('shb-lang')||'en'}catch{}
  Paddle.Initialize({token:cfg.clientToken,eventCallback:e=>{if(e.name==='checkout.completed')location.href='/build.html?txn='+encodeURIComponent(txn);if(e.name==='checkout.closed')$('st').textContent='Checkout closed. You can go back to SHB, or refresh this page to try again.'}});
- Paddle.Checkout.open({transactionId:txn,settings:{displayMode:'overlay',theme:look==='bold'||look==='premium'?'dark':'light',locale:lang,successUrl:location.origin+'/build.html?txn='+encodeURIComponent(txn)}});
+ Paddle.Checkout.open({transactionId:txn,settings:{displayMode:'overlay',showAddDiscounts:true,theme:look==='bold'||look==='premium'?'dark':'light',locale:lang,successUrl:location.origin+'/build.html?txn='+encodeURIComponent(txn)}});
 })();
 }
 </script>

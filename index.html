@@ -575,6 +575,7 @@ function buyHTML(){
  <p style="font-size:14px;opacity:.85">${esc(T('oneoff'))}${price.test?' '+esc(T('test_mode')):''}</p>
  <label class="ck"><input type="checkbox" id="agree"><span>${esc(T('agree',{terms:'\u0001',refunds:'\u0002'})).replace('\u0001',terms).replace('\u0002',`<a href="/refunds.html" target="_blank">${esc(T('refunds_word'))}</a>`)}</span></label>
  <label class="ck"><input type="checkbox" id="promo"><span>${esc(T('promo'))}</span></label>
+ <input id="dcode" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${esc(T('code_ph'))}" aria-label="${esc(T('code_ph'))}" style="width:100%;max-width:320px;margin:6px 0 4px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit">
  <button class="buybtn" id="buyGo" type="button" disabled>${esc(T('buy_btn',{price:gbpP(price.now)}))}</button>
  <p class="buyerr" id="buyErr" role="alert"></p></div>`;
 }
@@ -584,7 +585,7 @@ function wireBuy(p){
  g.onclick=async()=>{
   if(!a.checked)return;g.disabled=true;g.textContent=T('opening');
   const last=store.get()[0];
-  try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({consent:true,marketing:$('promo').checked,lang,input:last?last.input:{},planName:p.name,planLine:p.oneLiner})});
+  try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({consent:true,marketing:$('promo').checked,code:($('dcode')?.value||'').trim(),lang,input:last?last.input:{},planName:p.name,planLine:p.oneLiner})});
    const d=await r.json().catch(()=>({}));if(!r.ok||!d.url)throw new Error(d.error||T('checkout_err'));location.href=d.url}
   catch(e){$('buyErr').textContent=e.message;g.disabled=false;g.textContent=T('buy_btn',{price:gbpP(price.now)})}
  };
