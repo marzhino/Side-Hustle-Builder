@@ -86,7 +86,7 @@
 "buy_i4": "Własna jednostronicowa strona do pobrania",
 "buy_i5": "Posty na start w mediach społecznościowych",
 "off": "zniżki",
-"oneoff": "Jednorazowa płatność, bez subskrypcji. Kody promocyjne można dodać przy kasie.",
+"oneoff": "Jednorazowa płatność, bez subskrypcji.",
 "test_mode": "(Tryb testowy: nie pobierane są żadne prawdziwe pieniądze.)",
 "agree": "Akceptuję {terms} oraz {refunds}.",
 "terms_word": "regulaminem",
