@@ -153,5 +153,19 @@
   "prev_note": "Kifurushi kamili kinakuandikia yote haya: tovuti nzima, ujumbe zaidi, orodha ya bei, machapisho ya uzinduzi na mpango wako wa siku 30.",
   "nav_unsure": "Matunzio ya mawazo",
   "unsure_btn": "🤔 Sijui nianze nini",
-  "browse_h": "Au angalia mawazo:"
+  "browse_h": "Au angalia mawazo:",
+  "nav_kit": "Kifurushi changu",
+  "listen": "Sikiliza",
+  "settings": "Mipangilio",
+  "sounds": "Sauti",
+  "wf_all": "Zote",
+  "wf_free": "Bila pesa",
+  "wf_online": "Mtandaoni",
+  "wf_local": "Karibu",
+  "wf_weekend": "Wikendi",
+  "w_shuffle": "Changanya",
+  "w_tip": "Gusa kipande kukichagua, au zungusha.",
+  "w_numbers": "Ona namba",
+  "watch_btn": "Tazama mpango wako",
+  "watch_end": "Hatua yako ya kwanza"
 }

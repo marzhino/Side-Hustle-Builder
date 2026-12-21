@@ -19,16 +19,17 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   if (limited(request, 'remind', 30, 600)) return reply({ error: 'Too many tries. Please wait a few minutes.' }, 429);
   if (!env.KITS) return reply({ error: 'Reminders are not available right now.' }, 503);
-  let b; try { b = await request.json(); } catch { return reply({ error: 'bad request' }, 400); }
-  // one-click unsubscribe from mail apps
+  // one-click unsubscribe from mail apps (body is form data, not JSON)
   const u = new URL(request.url);
   if (u.searchParams.get('stop')) { await stop(env, u.searchParams.get('stop'), u.searchParams.get('k')); return reply({ ok: true }); }
+  let b; try { b = await request.json(); } catch { return reply({ error: 'bad request' }, 400); }
   const txn = String(b?.txn || '');
   if (!okTxn(txn)) return reply({ error: 'This is not a valid order number.' }, 400);
   const key = 'rem:' + txn;
   if (b.action === 'progress' || b.action === 'off') {
     const r = await env.KITS.get(key, 'json');
     if (!r) return reply({ on: false });
+    if (!b.k || b.k !== r.token) return reply({ error: 'Please turn reminders on again from this device.' }, 403);
     if (b.action === 'off') { await env.KITS.delete(key); return reply({ on: false }); }
     r.done = (Array.isArray(b.done) ? b.done : []).map(String).filter(x => /^\d{1,2}\.\d{1,2}$/.test(x)).slice(0, 200);
     if (Array.isArray(b.recent)) r.recent = b.recent.map(x => String(x).slice(0, 200)).slice(-5);
@@ -46,8 +47,8 @@ export async function onRequestPost({ request, env }) {
   if (!paidWith || paidWith !== email) return reply({ error: 'Please use the same email you paid with.' }, 403);
   const old = await env.KITS.get(key, 'json');
   const token = old?.token || [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
-  const r = { txn, email, token, start: old?.start || today(), done: Array.isArray(b.done) ? b.done.map(String).slice(0, 200) : (old?.done || []), recent: old?.recent || [], last: today(), on: today() };
+  const r = { txn, email, token, start: old?.start || today(), done: Array.isArray(b.done) ? b.done.map(String).filter(x => /^\d{1,2}\.\d{1,2}$/.test(x)).slice(0, 200) : (old?.done || []), recent: old?.recent || [], last: today(), on: today() };
   await env.KITS.put(key, JSON.stringify(r), { expirationTtl: 60 * 60 * 24 * 400 });
-  try { await sendFor(env, r, 'welcome'); } catch (e) { console.log('welcome mail failed', e.message); return reply({ on: true, mailed: false, error: 'Reminders are on, but the first email could not be sent. We will try again tomorrow morning.' }); }
-  return reply({ on: true, mailed: true });
+  try { await sendFor(env, r, 'welcome'); } catch (e) { console.log('welcome mail failed', e.message); return reply({ on: true, k: token, mailed: false, error: 'Reminders are on, but the first email could not be sent. We will try again tomorrow morning.' }); }
+  return reply({ on: true, k: token, mailed: true });
 }

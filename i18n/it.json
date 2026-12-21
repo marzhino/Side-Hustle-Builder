@@ -153,5 +153,19 @@
   "prev_note": "Il kit completo scrive tutto per te: il sito intero, altri messaggi, un listino prezzi, post di lancio e il tuo piano di 30 giorni.",
   "nav_unsure": "Galleria di idee",
   "unsure_btn": "🤔 Non so cosa avviare",
-  "browse_h": "Oppure guarda le idee:"
+  "browse_h": "Oppure guarda le idee:",
+  "nav_kit": "Il mio kit",
+  "listen": "Ascolta",
+  "settings": "Impostazioni",
+  "sounds": "Suoni",
+  "wf_all": "Tutte",
+  "wf_free": "Senza soldi",
+  "wf_online": "Online",
+  "wf_local": "In zona",
+  "wf_weekend": "Weekend",
+  "w_shuffle": "Mescola",
+  "w_tip": "Tocca uno spicchio per sceglierlo, o gira.",
+  "w_numbers": "Vedi i numeri",
+  "watch_btn": "Guarda il tuo piano",
+  "watch_end": "Il tuo primo passo"
 }

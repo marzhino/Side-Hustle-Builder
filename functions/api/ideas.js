@@ -3,6 +3,7 @@
 import { IDEAS } from './_library.js';
 import { ask, parseJSON, reply } from './_ai.js';
 import { langName, LANG_NAMES } from './_lang.js';
+import { limited } from './_check.js';
 
 const ONLINE = /online|remote|digital|social|virtual|email|web|video|design|writ|tutor|admin|data|edit|podcast|youtube|canva|copy|translat|transcri/i;
 const WEEKEND = /event|party|wedding|market|weekend|car|garden|clean|photo|bak|cake|craft|tutor|dog|pet|valet|lift|music|dj/i;
@@ -42,7 +43,7 @@ export async function onRequestGet({ request, env }) {
     let cached = null;
     if (env.KITS) { try { cached = await env.KITS.get(key, 'json'); } catch {} }
     if (Array.isArray(cached) && cached.length === ideas.length) { ideas = cached; translated = true; }
-    else {
+    else if (!limited(request, 'ideas-tr', 20, 600)) {
       try {
         const { text } = await ask(env, {
           system: `Translate side-business ideas into ${langName(lang)}. Keep each meaning exact, natural and short. Keep brand names (Google, Canva, WhatsApp) as they are. Return JSON only: {"ideas":[{"name":"","line":"","who":""}]} in the same order.`,

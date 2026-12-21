@@ -6,6 +6,7 @@ import { sendFor, today } from './_remind.js';
 export async function onRequestPost({ request, env }) {
   if (limited(request, 'remindrun', 6, 3600)) return reply({ error: 'rate' }, 429);
   if (!env.KITS || !env.RESEND_API_KEY) return reply({ error: 'not configured' }, 503);
+  if (new Date().getUTCHours() < 7) return reply({ error: 'too early' }, 425);
   const day = today(); let sent = 0, skipped = 0, failed = 0, cursor;
   do {
     const page = await env.KITS.list({ prefix: 'rem:', cursor, limit: 1000 });

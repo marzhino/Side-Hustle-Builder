@@ -153,5 +153,19 @@
   "prev_note": "Tam kitin bunların hepsini senin için yazar: sitenin tamamı, daha fazla mesaj, fiyat listesi, tanıtım paylaşımları ve 30 günlük planın.",
   "nav_unsure": "Fikir galerisi",
   "unsure_btn": "🤔 Ne başlatacağımı bilmiyorum",
-  "browse_h": "Ya da fikirlere göz at:"
+  "browse_h": "Ya da fikirlere göz at:",
+  "nav_kit": "Kitim",
+  "listen": "Dinle",
+  "settings": "Ayarlar",
+  "sounds": "Sesler",
+  "wf_all": "Hepsi",
+  "wf_free": "Parasız",
+  "wf_online": "Çevrim içi",
+  "wf_local": "Yerel",
+  "wf_weekend": "Hafta sonları",
+  "w_shuffle": "Karıştır",
+  "w_tip": "Seçmek için bir dilime dokun ya da çevir.",
+  "w_numbers": "Rakamları gör",
+  "watch_btn": "Planını izle",
+  "watch_end": "İlk adımın"
 }

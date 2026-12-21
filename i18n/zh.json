@@ -153,5 +153,19 @@
   "prev_note": "完整工具包会帮你写好这一切：完整网站、更多消息、价目表、发布帖子和 30 天计划。",
   "nav_unsure": "副业灵感库",
   "unsure_btn": "🤔 我不知道该做什么",
-  "browse_h": "或浏览创意："
+  "browse_h": "或浏览创意：",
+  "nav_kit": "我的工具包",
+  "listen": "朗读",
+  "settings": "设置",
+  "sounds": "声音",
+  "wf_all": "全部",
+  "wf_free": "无需资金",
+  "wf_online": "线上",
+  "wf_local": "本地",
+  "wf_weekend": "周末",
+  "w_shuffle": "打乱",
+  "w_tip": "点一格来选择，或者转动。",
+  "w_numbers": "查看数字",
+  "watch_btn": "观看你的计划",
+  "watch_end": "你的第一步"
 }

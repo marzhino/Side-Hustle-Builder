@@ -153,5 +153,19 @@
   "prev_note": "O kit completo escreve tudo por si: o site completo, mais mensagens, uma tabela de preços, posts de lançamento e o seu plano de 30 dias.",
   "nav_unsure": "Galeria de ideias",
   "unsure_btn": "🤔 Não sei o que começar",
-  "browse_h": "Ou veja ideias:"
+  "browse_h": "Ou veja ideias:",
+  "nav_kit": "O meu kit",
+  "listen": "Ouvir",
+  "settings": "Definições",
+  "sounds": "Sons",
+  "wf_all": "Todas",
+  "wf_free": "Sem dinheiro",
+  "wf_online": "Online",
+  "wf_local": "Local",
+  "wf_weekend": "Fins de semana",
+  "w_shuffle": "Baralhar",
+  "w_tip": "Toca numa fatia para a escolher, ou gira.",
+  "w_numbers": "Ver os números",
+  "watch_btn": "Ver o teu plano",
+  "watch_end": "O teu primeiro passo"
 }

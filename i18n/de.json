@@ -153,5 +153,19 @@
   "prev_note": "Dein komplettes Kit schreibt all das für dich: die ganze Website, weitere Nachrichten, eine Preisliste, Launch-Posts und deinen 30-Tage-Plan.",
   "nav_unsure": "Ideen-Galerie",
   "unsure_btn": "🤔 Ich weiß nicht, womit ich anfangen soll",
-  "browse_h": "Oder Ideen ansehen:"
+  "browse_h": "Oder Ideen ansehen:",
+  "nav_kit": "Mein Kit",
+  "listen": "Anhören",
+  "settings": "Einstellungen",
+  "sounds": "Töne",
+  "wf_all": "Alle",
+  "wf_free": "Ohne Geld",
+  "wf_online": "Online",
+  "wf_local": "Vor Ort",
+  "wf_weekend": "Wochenenden",
+  "w_shuffle": "Mischen",
+  "w_tip": "Tippe ein Feld an oder dreh das Rad.",
+  "w_numbers": "Zahlen ansehen",
+  "watch_btn": "Plan ansehen",
+  "watch_end": "Dein erster Schritt"
 }

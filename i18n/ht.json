@@ -153,5 +153,19 @@
   "prev_note": "Kit konplè ou a ekri tout sa pou ou: tout sit la, plis mesaj, yon lis pri, pòs pou lansman ak plan 30 jou ou.",
   "nav_unsure": "Galri lide",
   "unsure_btn": "🤔 Mwen pa konnen kisa pou m kòmanse",
-  "browse_h": "Oswa gade lide yo:"
+  "browse_h": "Oswa gade lide yo:",
+  "nav_kit": "Kit mwen",
+  "listen": "Koute",
+  "settings": "Paramèt",
+  "sounds": "Son",
+  "wf_all": "Tout",
+  "wf_free": "San lajan",
+  "wf_online": "Sou entènèt",
+  "wf_local": "Lokal",
+  "wf_weekend": "Wikenn",
+  "w_shuffle": "Melanje",
+  "w_tip": "Tape yon pati pou chwazi l, oswa vire.",
+  "w_numbers": "Wè chif yo",
+  "watch_btn": "Gade plan ou",
+  "watch_end": "Premye etap ou"
 }

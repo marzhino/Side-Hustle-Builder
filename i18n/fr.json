@@ -153,5 +153,19 @@
   "prev_note": "Votre kit complet rédige tout pour vous : le site entier, plus de messages, une grille de prix, des posts de lancement et votre plan sur 30 jours.",
   "nav_unsure": "Galerie d'idées",
   "unsure_btn": "🤔 Je ne sais pas quoi lancer",
-  "browse_h": "Ou parcourez des idées :"
+  "browse_h": "Ou parcourez des idées :",
+  "nav_kit": "Mon kit",
+  "listen": "Écouter",
+  "settings": "Réglages",
+  "sounds": "Sons",
+  "wf_all": "Tout",
+  "wf_free": "Sans argent",
+  "wf_online": "En ligne",
+  "wf_local": "Local",
+  "wf_weekend": "Week-ends",
+  "w_shuffle": "Mélanger",
+  "w_tip": "Touchez une part pour la choisir, ou tournez.",
+  "w_numbers": "Voir les chiffres",
+  "watch_btn": "Voir votre plan",
+  "watch_end": "Votre première étape"
 }

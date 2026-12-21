@@ -153,5 +153,19 @@
   "prev_note": "Ikhithi yakho ephelele ikubhalela konke lokhu: iwebhusayithi ephelele, eminye imilayezo, uhlu lwamanani, okuthunyelwa kokwethula kanye nohlelo lwakho lwezinsuku ezingama-30.",
   "nav_unsure": "Igalari yemibono",
   "unsure_btn": "🤔 Angazi ukuthi ngiqale ini",
-  "browse_h": "Noma buka imibono:"
+  "browse_h": "Noma buka imibono:",
+  "nav_kit": "Ikhithi yami",
+  "listen": "Lalela",
+  "settings": "Izilungiselelo",
+  "sounds": "Imisindo",
+  "wf_all": "Konke",
+  "wf_free": "Ngaphandle kwemali",
+  "wf_online": "Ku-inthanethi",
+  "wf_local": "Endaweni",
+  "wf_weekend": "Ngezimpelasonto",
+  "w_shuffle": "Xuba",
+  "w_tip": "Thepha ingxenye ukuyikhetha, noma uphendule.",
+  "w_numbers": "Bona izinombolo",
+  "watch_btn": "Buka uhlelo lwakho",
+  "watch_end": "Isinyathelo sakho sokuqala"
 }

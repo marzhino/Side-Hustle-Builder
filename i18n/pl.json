@@ -153,5 +153,19 @@
   "prev_note": "Pełny zestaw napisze to wszystko za Ciebie: całą stronę, więcej wiadomości, cennik, posty na start i Twój plan na 30 dni.",
   "nav_unsure": "Galeria pomysłów",
   "unsure_btn": "🤔 Nie wiem, od czego zacząć",
-  "browse_h": "Albo przejrzyj pomysły:"
+  "browse_h": "Albo przejrzyj pomysły:",
+  "nav_kit": "Mój zestaw",
+  "listen": "Słuchaj",
+  "settings": "Ustawienia",
+  "sounds": "Dźwięki",
+  "wf_all": "Wszystkie",
+  "wf_free": "Bez pieniędzy",
+  "wf_online": "Online",
+  "wf_local": "Lokalnie",
+  "wf_weekend": "Weekendy",
+  "w_shuffle": "Wymieszaj",
+  "w_tip": "Dotknij pola, aby je wybrać, albo zakręć.",
+  "w_numbers": "Zobacz liczby",
+  "watch_btn": "Obejrzyj swój plan",
+  "watch_end": "Twój pierwszy krok"
 }
