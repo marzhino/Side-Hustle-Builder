@@ -30,12 +30,12 @@ export async function onRequest(ctx) {
   // Security: API calls that change things must come from SHB's own pages (stops other sites using our AI credit), and stay small.
   if (url.pathname.startsWith('/api/') && request.method !== 'GET' && request.method !== 'HEAD') {
     const origin = request.headers.get('origin') || '';
-    const okOrigin = /^https:\/\/([a-z0-9-]+\.)?side-hustle-builder\.pages\.dev$/.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+    const okOrigin = /^https:\/\/([a-z0-9-]+\.)?side-hustle-builder\.pages\.dev$/.test(origin) || /^https:\/\/(www\.)?thesidehustlebuilder\.com$/.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
     if (!okOrigin) return new Response(JSON.stringify({ error: 'This request must come from the SHB website.' }), { status: 403, headers: { 'content-type': 'application/json' } });
     const len = Number(request.headers.get('content-length') || 0);
     if (len > 65536) return new Response(JSON.stringify({ error: 'That message is too long.' }), { status: 413, headers: { 'content-type': 'application/json' } });
   }
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/i18n/') || url.pathname === '/maintenance.json' || /^\/(terms|privacy|refunds|contact|pricing)(\.html)?\/?$/.test(url.pathname) || /\.(css|js|json|png|jpg|svg|ico|txt)$/.test(url.pathname)) return next();
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/i18n/') || url.pathname === '/maintenance.json' || url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml' || /^\/(terms|privacy|refunds|contact|pricing)(\.html)?\/?$/.test(url.pathname) || /\.(css|js|json|png|jpg|svg|ico|txt)$/.test(url.pathname)) return next();
 
   const pv = url.searchParams.get('preview');
   if (pv === '1' || pv === '0') {
