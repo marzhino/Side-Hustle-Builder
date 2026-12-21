@@ -585,7 +585,7 @@ function show(p,fromLog,quiet){
  document.startViewTransition&&!reduce&&!quiet?document.startViewTransition(go):go();
 }
 function wire(p){
- $('watchBtn').onclick=()=>watchPlan(p);
+ $('watchBtn').onclick=()=>watchPlan(p);if(voiceOn&&window.shbListen)setTimeout(()=>window.shbListen.prefetch([p.name,p.oneLiner].filter(Boolean).join('. ')),1200);
  $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'',T('h_sell')+': '+p.whatYouSell,T('who_buys')+' '+p.whoBuys,'',T('h_prices')+':',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'',T('h_sums')+': '+p.maths,'',T('h_days')+':',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'',T('h_week')+': '+p.week,...(p.paperwork?['',T('h_paper')+': '+p.paperwork]:[]),'',T('h_straight')+': '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent=T('copied')}catch{$('copy').textContent=T('copy_blocked')}};
  $('ask').onclick=()=>help(true);
  const rb=$('retryPlan');if(rb)rb.onclick=()=>{$('f').requestSubmit?$('f').requestSubmit():$('go').click()};
