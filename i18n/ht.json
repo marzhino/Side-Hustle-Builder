@@ -144,5 +144,11 @@
   "buy_i6": "Kote pou jwenn premye 10 kliyan ou yo",
   "buy_i7": "Zouti gratis pou fè l mache, plis règ ak papye pou verifye",
   "buy_i8": "Yon repons onèt sou sa pou w tann",
-  "buy_how": "Li parèt sou ekran an anviwon yon minit apre ou peye. Kenbe nimewo kòmand ou: avè l ak imèl ou, ou ka louvri kit ou sou nenpòt aparèy. Garanti ranbousman 30 jou."
+  "buy_how": "Li parèt sou ekran an anviwon yon minit apre ou peye. Kenbe nimewo kòmand ou: avè l ak imèl ou, ou ka louvri kit ou sou nenpòt aparèy. Garanti ranbousman 30 jou.",
+  "prev_h": "Yon apèsi kit ou",
+  "prev_site": "Sit entènèt ou ki gen yon sèl paj",
+  "prev_msg": "Youn nan mesaj ou yo ki pare pou voye",
+  "prev_msg_tpl": "Bonjou! Mwen fèk kòmanse {name}. {line} Èske ou ta renmen youn nan premye kliyan mwen yo?",
+  "prev_cta": "Kontakte m",
+  "prev_note": "Kit konplè ou a ekri tout sa pou ou: tout sit la, plis mesaj, yon lis pri, pòs pou lansman ak plan 30 jou ou."
 }

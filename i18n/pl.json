@@ -144,5 +144,11 @@
   "buy_i6": "Gdzie znaleźć pierwszych 10 klientów",
   "buy_i7": "Darmowe narzędzia do prowadzenia oraz przepisy i formalności do sprawdzenia",
   "buy_i8": "Szczera odpowiedź, czego się spodziewać",
-  "buy_how": "Pojawia się na ekranie około minuty po płatności. Zachowaj numer zamówienia: z nim i swoim e-mailem otworzysz zestaw na każdym urządzeniu. 30-dniowa gwarancja zwrotu pieniędzy."
+  "buy_how": "Pojawia się na ekranie około minuty po płatności. Zachowaj numer zamówienia: z nim i swoim e-mailem otworzysz zestaw na każdym urządzeniu. 30-dniowa gwarancja zwrotu pieniędzy.",
+  "prev_h": "Podgląd Twojego zestawu",
+  "prev_site": "Twoja jednostronicowa strona",
+  "prev_msg": "Jedna z Twoich gotowych wiadomości",
+  "prev_msg_tpl": "Cześć! Właśnie zaczynam {name}. {line} Chcesz być jednym z moich pierwszych klientów?",
+  "prev_cta": "Skontaktuj się",
+  "prev_note": "Pełny zestaw napisze to wszystko za Ciebie: całą stronę, więcej wiadomości, cennik, posty na start i Twój plan na 30 dni."
 }

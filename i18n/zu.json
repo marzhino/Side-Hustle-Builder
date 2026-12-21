@@ -144,5 +144,11 @@
   "buy_i6": "Lapho uzothola khona amakhasimende akho okuqala ayi-10",
   "buy_i7": "Amathuluzi amahhala okuyiqhuba, kanye nemithetho namaphepha okufanele uwahlole",
   "buy_i8": "Impendulo eqotho ngalokho okufanele ukulindele",
-  "buy_how": "Kuvela esikrinini cishe ngemuva komzuzu owodwa ukhokhile. Gcina inombolo ye-oda yakho: ngayo kanye ne-imeyili yakho ungavula ikhithi yakho kunoma iyiphi idivayisi. Isiqinisekiso sokubuyiselwa imali sezinsuku ezingama-30."
+  "buy_how": "Kuvela esikrinini cishe ngemuva komzuzu owodwa ukhokhile. Gcina inombolo ye-oda yakho: ngayo kanye ne-imeyili yakho ungavula ikhithi yakho kunoma iyiphi idivayisi. Isiqinisekiso sokubuyiselwa imali sezinsuku ezingama-30.",
+  "prev_h": "Ukubuka kuqala ikhithi yakho",
+  "prev_site": "Iwebhusayithi yakho enekhasi elilodwa",
+  "prev_msg": "Omunye wemilayezo yakho esilungele ukuthunyelwa",
+  "prev_msg_tpl": "Sawubona! Ngisanda kuqala {name}. {line} Ungathanda ukuba ngomunye wamakhasimende ami okuqala?",
+  "prev_cta": "Xhumana nami",
+  "prev_note": "Ikhithi yakho ephelele ikubhalela konke lokhu: iwebhusayithi ephelele, eminye imilayezo, uhlu lwamanani, okuthunyelwa kokwethula kanye nohlelo lwakho lwezinsuku ezingama-30."
 }

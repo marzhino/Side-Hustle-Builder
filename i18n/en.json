@@ -146,5 +146,11 @@
   "buy_i6": "Where to find your first 10 customers",
   "buy_i7": "Free tools to run it, plus the rules and paperwork to check",
   "buy_i8": "An honest answer on what to expect",
-  "buy_how": "Shown on screen about a minute after you pay. Keep your order number: with it and your email you can open your kit again on any device. 30-day money-back guarantee."
+  "buy_how": "Shown on screen about a minute after you pay. Keep your order number: with it and your email you can open your kit again on any device. 30-day money-back guarantee.",
+  "prev_h": "A preview of your kit",
+  "prev_site": "Your one-page website",
+  "prev_msg": "One of your ready-to-send messages",
+  "prev_msg_tpl": "Hi! I've just started {name}. {line} Would you like to be one of my first customers?",
+  "prev_cta": "Get in touch",
+  "prev_note": "Your full kit writes all of this for you: the complete website, more messages, a price sheet, launch posts and your 30-day plan."
 }

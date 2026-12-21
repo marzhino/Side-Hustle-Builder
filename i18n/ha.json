@@ -144,5 +144,11 @@
   "buy_i6": "Inda za ka sami kwastomominka 10 na farko",
   "buy_i7": "Kayan aiki kyauta don gudanar da shi, da dokoki da takardun da za a duba",
   "buy_i8": "Amsa ta gaskiya kan abin da za ka yi tsammani",
-  "buy_how": "Yana bayyana a allo kusan minti daya bayan ka biya. Ka adana lambar odarka: da ita da imel ɗinka za ka iya buɗe kit ɗinka a kowace na'ura. Garantin mayar da kuɗi na kwanaki 30."
+  "buy_how": "Yana bayyana a allo kusan minti daya bayan ka biya. Ka adana lambar odarka: da ita da imel ɗinka za ka iya buɗe kit ɗinka a kowace na'ura. Garantin mayar da kuɗi na kwanaki 30.",
+  "prev_h": "Hango kit ɗinka",
+  "prev_site": "Shafin yanar gizonka mai shafi ɗaya",
+  "prev_msg": "Ɗaya daga cikin saƙonninka da ke shirye don aikawa",
+  "prev_msg_tpl": "Sannu! Na fara {name}. {line} Kana so ka kasance ɗaya daga cikin kwastomomina na farko?",
+  "prev_cta": "Tuntuɓe ni",
+  "prev_note": "Cikakken kit ɗinka zai rubuta maka duk wannan: cikakken shafin yanar gizo, ƙarin saƙonni, jerin farashi, rubuce-rubucen ƙaddamarwa da shirinka na kwanaki 30."
 }

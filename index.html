@@ -108,6 +108,17 @@ html{background:var(--bg,#160733)}
 label[for="skills"]>span:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 @media(max-width:640px){#helpBtn{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:0!important;color:transparent!important;background:transparent!important;box-shadow:none!important;overflow:visible;display:grid;place-items:center}#helpBtn::before{content:"💬";font-size:34px;color:initial;filter:drop-shadow(0 3px 6px rgb(0 0 0/.45))}.ctop{flex-wrap:wrap;row-gap:8px}.curl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;order:3}.curl select{width:100%;max-width:100%;margin:0;align-self:stretch}.curl,.curl>span{text-align:start;align-self:stretch;justify-content:flex-start}.curl>span{display:block;width:100%}#plan .figs b{font-size:clamp(24px,8vw,36px);white-space:nowrap}#plan .figs b.long{white-space:normal}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.kprev{margin:16px 0;padding:14px;border-radius:16px;background:rgb(255 255 255/.06);border:1px dashed rgb(255 255 255/.28)}
+.kph{font-weight:800;margin-bottom:10px}.kgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;align-items:start}
+.kprev figure{margin:0}.kprev figcaption{font-size:13px;opacity:.75;margin-top:6px;text-align:center}
+.ksite{background:#fff;color:#14231b;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgb(0 0 0/.25)}
+.kbar{display:flex;gap:5px;align-items:center;background:#eceff1;padding:7px 9px}.kbar i{width:8px;height:8px;border-radius:50%;background:#c4c9cd}.kbar span{margin-left:6px;font-size:11px;color:#555;background:#fff;border-radius:6px;padding:2px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.kbody{padding:12px 14px 14px;font-size:13px;line-height:1.45}.kbody b{display:block;font-size:17px;margin-bottom:4px}.kbody p{margin:0 0 8px;color:#3a4a42}
+.kpr{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e6e9eb;padding:5px 0}.kpr b{font-size:13px;margin:0;display:inline}
+.kcta{display:inline-block;margin-top:8px;background:#1d6b4a;color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:12px}
+.kbub{background:#dcf8c6;color:#111;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 4px 12px rgb(0 0 0/.2)}
+.kpn{font-size:14px;opacity:.8;margin:10px 0 0}
+@media (max-width:560px){.kgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -350,7 +361,7 @@ html[data-look=bold] footer.ft,html[data-look=premium] footer.ft{border-top:1px 
 footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer.ft a{color:var(--soft)}
 </style>
-<footer class="ft"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html" data-i="terms">Terms</a> · <a href="/privacy.html" data-i="privacy">Privacy</a> · <a href="/pricing.html">Pricing</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html" data-i="nav_contact">Contact</a> · <a href="/support.html" data-i="nav_support">Support</a></span><span id="engOnly" data-i="english_only" hidden></span></div></footer>
+<footer class="ft"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html" data-i="terms">Terms</a> · <a href="/privacy.html" data-i="privacy">Privacy</a> · <a href="/ideas/">Ideas</a> · <a href="/pricing.html">Pricing</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html" data-i="nav_contact">Contact</a> · <a href="/support.html" data-i="nav_support">Support</a></span><span id="engOnly" data-i="english_only" hidden></span></div></footer>
 <button id="helpBtn" type="button" aria-controls="help" aria-expanded="false" data-i="help">Help</button>
 <section id="help" aria-label="Help" aria-hidden="true">
 <div class="hh"><h2 data-i="help_title">Ask for help</h2><button class="x" id="closeHelp" type="button" aria-label="Close">×</button></div>
@@ -383,6 +394,7 @@ function applyText(){setTimeout(()=>{splitH1();try{voiceUI();progress();if(IDEA_
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=T(e.dataset.ph)});
  $('engOnly').hidden=lang==='en';
  buildSentence();fillCur();drawLog();hourly();teaser();
+ {const iq=new URLSearchParams(location.search).get('idea');if(iq)setTimeout(()=>useIdea({name:iq.slice(0,80)}),400)}
  (async()=>{const ids=Object.keys(kitStore()).slice(0,5);if(!ids.length)return;try{const r=await fetch('/api/status',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({txns:ids})});const d=await r.json();if(r.ok&&d.txns?.length){const s=kitStore();d.txns.forEach(x=>delete s[x]);localStorage.setItem('shb-kits-v1',JSON.stringify(s));drawLog()}}catch{}})();
  $('today').textContent=new Date().toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'});
  if(current){const b=$('plan').querySelector('.stamp');show(current,!!(b&&b.dataset.log),true)}
@@ -567,12 +579,21 @@ let price=null;
 const gbpP=p=>{try{return new Intl.NumberFormat(lang,{style:'currency',currency:'GBP'}).format(p/100)}catch{return '£'+(p/100).toFixed(2)}};
 function teaser(){const t=$('teaser');if(!t)return;if(!price||current){t.hidden=true;return}t.hidden=false;
  t.innerHTML=`<div><h3>${esc(T(price.enabled?'buy_h':'buy_soon_h'))}</h3><ul>${[1,2,3,4,5,6,7,8].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul></div><div class="tp">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}</div>`}
+function kitPreview(p){if(!p||!p.name)return '';
+ const pr=(p.prices||[]).slice(0,3).map(x=>`<div class="kpr"><span>${esc(x.item)}</span><b>${esc(x.price)}</b></div>`).join('');
+ const msg=T('prev_msg_tpl',{name:p.name,line:p.oneLiner||''});
+ return `<div class="kprev" aria-label="${esc(T('prev_h'))}"><div class="kph">${esc(T('prev_h'))}</div>
+ <div class="kgrid"><figure class="ksite"><div class="kbar"><i></i><i></i><i></i><span>${esc(String(p.name).toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,22)||'yourbusiness')}.com</span></div>
+ <div class="kbody"><b>${esc(p.name)}</b><p>${esc(p.oneLiner||'')}</p>${pr}<span class="kcta">${esc(T('prev_cta'))}</span></div><figcaption>${esc(T('prev_site'))}</figcaption></figure>
+ <figure class="kmsg"><div class="kbub">${esc(msg)}</div><figcaption>${esc(T('prev_msg'))}</figcaption></figure></div>
+ <p class="kpn">${esc(T('prev_note'))}</p></div>`}
 function buyHTML(){
  if(!price||!price.enabled)return `<div class="sec buy" id="buyBox"><h3>${esc(T('buy_soon_h'))}</h3><p>${esc(T('buy_soon_p'))}</p></div>`;
  const terms=`<a href="/terms.html" target="_blank">${esc(T('terms_word'))}</a>`;
  return `<div class="sec buy" id="buyBox"><h3>${esc(T('buy_h'))}</h3>
  <p>${esc(T('buy_p'))}</p>
  <ul>${[1,2,3,4,5,6,7,8].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul>
+ ${kitPreview(current)}
  <p class="soft" style="font-size:15px">${esc(T('buy_how'))}</p>
  <div class="pr">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}${price.salePercent?`<span class="salet">${esc(price.saleLabel)} ${price.salePercent}% ${esc(T('off'))}</span>`:''}</div>
  <p style="font-size:14px;opacity:.85">${esc(T('oneoff'))}${price.test?' '+esc(T('test_mode')):''}</p>

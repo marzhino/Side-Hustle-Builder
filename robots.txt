@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /build.html
+Disallow: /pay.html
+
+Sitemap: https://side-hustle-builder.pages.dev/sitemap.xml

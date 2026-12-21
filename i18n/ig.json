@@ -144,5 +144,11 @@
   "buy_i6": "Ebe ị ga-achọta ndị ahịa gị 10 mbụ",
   "buy_i7": "Ngwaọrụ efu iji gbaa ya, yana iwu na akwụkwọ ị ga-elele",
   "buy_i8": "Azịza eziokwu gbasara ihe ị ga-atụ anya ya",
-  "buy_how": "Ọ na-apụta na ihuenyo ihe dị ka otu nkeji mgbe ị kwụchara ụgwọ. Chekwaa nọmba odar gị: site na ya na email gị, ị nwere ike imeghe kit gị na ngwaọrụ ọ bụla. Nkwa nloghachi ego ụbọchị 30."
+  "buy_how": "Ọ na-apụta na ihuenyo ihe dị ka otu nkeji mgbe ị kwụchara ụgwọ. Chekwaa nọmba odar gị: site na ya na email gị, ị nwere ike imeghe kit gị na ngwaọrụ ọ bụla. Nkwa nloghachi ego ụbọchị 30.",
+  "prev_h": "Nlele kit gị",
+  "prev_site": "Weebụsaịtị gị nwere otu peeji",
+  "prev_msg": "Otu n'ime ozi gị dị njikere iziga",
+  "prev_msg_tpl": "Ndewo! Amalitere m {name}. {line} Ị ga-achọ ịbụ otu n'ime ndị ahịa m mbụ?",
+  "prev_cta": "Kpọtụrụ m",
+  "prev_note": "Kit gị zuru ezu na-edere gị ihe ndị a niile: weebụsaịtị zuru ezu, ozi ndị ọzọ, ndepụta ọnụ ahịa, posts mmalite na atụmatụ ụbọchị 30 gị."
 }

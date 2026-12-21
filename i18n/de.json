@@ -144,5 +144,11 @@
   "buy_i6": "Wo du deine ersten 10 Kunden findest",
   "buy_i7": "Kostenlose Tools für den Betrieb, plus Regeln und Formalitäten zum Prüfen",
   "buy_i8": "Eine ehrliche Antwort, was du erwarten kannst",
-  "buy_how": "Etwa eine Minute nach der Zahlung auf dem Bildschirm. Bewahre deine Bestellnummer auf: Damit und mit deiner E-Mail öffnest du dein Kit auf jedem Gerät. 30 Tage Geld-zurück-Garantie."
+  "buy_how": "Etwa eine Minute nach der Zahlung auf dem Bildschirm. Bewahre deine Bestellnummer auf: Damit und mit deiner E-Mail öffnest du dein Kit auf jedem Gerät. 30 Tage Geld-zurück-Garantie.",
+  "prev_h": "Eine Vorschau deines Kits",
+  "prev_site": "Deine einseitige Website",
+  "prev_msg": "Eine deiner fertigen Nachrichten",
+  "prev_msg_tpl": "Hallo! Ich habe gerade {name} gestartet. {line} Möchtest du einer meiner ersten Kunden sein?",
+  "prev_cta": "Kontakt aufnehmen",
+  "prev_note": "Dein komplettes Kit schreibt all das für dich: die ganze Website, weitere Nachrichten, eine Preisliste, Launch-Posts und deinen 30-Tage-Plan."
 }

@@ -144,5 +144,11 @@
   "buy_i6": "Où trouver vos 10 premiers clients",
   "buy_i7": "Des outils gratuits pour le gérer, et les règles et démarches à vérifier",
   "buy_i8": "Une réponse honnête sur ce qui vous attend",
-  "buy_how": "Affiché à l'écran environ une minute après le paiement. Gardez votre numéro de commande : avec lui et votre e-mail, vous rouvrez votre kit sur n'importe quel appareil. Satisfait ou remboursé 30 jours."
+  "buy_how": "Affiché à l'écran environ une minute après le paiement. Gardez votre numéro de commande : avec lui et votre e-mail, vous rouvrez votre kit sur n'importe quel appareil. Satisfait ou remboursé 30 jours.",
+  "prev_h": "Un aperçu de votre kit",
+  "prev_site": "Votre site d'une page",
+  "prev_msg": "Un de vos messages prêts à envoyer",
+  "prev_msg_tpl": "Bonjour ! Je viens de lancer {name}. {line} Voulez-vous faire partie de mes premiers clients ?",
+  "prev_cta": "Me contacter",
+  "prev_note": "Votre kit complet rédige tout pour vous : le site entier, plus de messages, une grille de prix, des posts de lancement et votre plan sur 30 jours."
 }

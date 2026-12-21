@@ -144,5 +144,11 @@
   "buy_i6": "Mahali pa kupata wateja wako 10 wa kwanza",
   "buy_i7": "Zana za bure za kuendesha biashara, pamoja na sheria na makaratasi ya kukagua",
   "buy_i8": "Jibu la ukweli kuhusu unachotarajia",
-  "buy_how": "Inaonekana kwenye skrini takriban dakika moja baada ya kulipa. Hifadhi namba ya oda yako: kwa hiyo na barua pepe yako unaweza kufungua kifurushi chako kwenye kifaa chochote. Dhamana ya kurudishiwa pesa ndani ya siku 30."
+  "buy_how": "Inaonekana kwenye skrini takriban dakika moja baada ya kulipa. Hifadhi namba ya oda yako: kwa hiyo na barua pepe yako unaweza kufungua kifurushi chako kwenye kifaa chochote. Dhamana ya kurudishiwa pesa ndani ya siku 30.",
+  "prev_h": "Muhtasari wa kifurushi chako",
+  "prev_site": "Tovuti yako ya ukurasa mmoja",
+  "prev_msg": "Moja ya ujumbe wako ulio tayari kutumwa",
+  "prev_msg_tpl": "Habari! Nimeanza {name}. {line} Ungependa kuwa mmoja wa wateja wangu wa kwanza?",
+  "prev_cta": "Wasiliana",
+  "prev_note": "Kifurushi kamili kinakuandikia yote haya: tovuti nzima, ujumbe zaidi, orodha ya bei, machapisho ya uzinduzi na mpango wako wa siku 30."
 }

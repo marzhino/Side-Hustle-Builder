@@ -144,5 +144,11 @@
   "buy_i6": "Ibi ti o ti le ri awọn onibara 10 akọkọ rẹ",
   "buy_i7": "Awọn irinṣẹ ọfẹ lati ṣiṣẹ rẹ, pẹlu awọn ofin ati iwe-aṣẹ lati ṣayẹwo",
   "buy_i8": "Idahun otitọ lori ohun ti o le reti",
-  "buy_how": "O han loju iboju ni bii iṣẹju kan lẹhin ti o sanwo. Tọju nọmba aṣẹ rẹ: pẹlu rẹ ati imeeli rẹ o le ṣi kit rẹ lori ẹrọ eyikeyi. Iṣeduro idapada owo fun ọjọ 30."
+  "buy_how": "O han loju iboju ni bii iṣẹju kan lẹhin ti o sanwo. Tọju nọmba aṣẹ rẹ: pẹlu rẹ ati imeeli rẹ o le ṣi kit rẹ lori ẹrọ eyikeyi. Iṣeduro idapada owo fun ọjọ 30.",
+  "prev_h": "Àwòkọ́ kit rẹ",
+  "prev_site": "Ojú-òpó wẹẹbù rẹ olójú-ìwé kan",
+  "prev_msg": "Ọ̀kan nínú àwọn ìfiranṣẹ́ rẹ tí ó ti ṣetán",
+  "prev_msg_tpl": "Báwo! Mo ṣẹ̀ṣẹ̀ bẹ̀rẹ̀ {name}. {line} Ṣé o fẹ́ jẹ́ ọ̀kan lára àwọn oníbàárà mi àkọ́kọ́?",
+  "prev_cta": "Kàn sí mi",
+  "prev_note": "Kit rẹ pípé ń kọ gbogbo èyí fún ọ: gbogbo ojú-òpó wẹẹbù, àwọn ìfiranṣẹ́ míì, àtòjọ iye owó, àwọn ìfiránṣẹ́ ìfilọ́lẹ̀ àti ètò ọjọ́ 30 rẹ."
 }
