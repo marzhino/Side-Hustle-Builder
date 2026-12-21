@@ -1,1 +1,7 @@
-{"on": false}
+{
+ "on": true,
+ "progress": 10,
+ "eta": "about 45 minutes",
+ "note": "Adding kit previews and new idea pages",
+ "until": "2026-12-21T16:13:14Z"
+}
