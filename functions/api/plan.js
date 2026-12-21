@@ -39,10 +39,11 @@ How to answer:
 - Never suggest anything deceptive or risky to other people: no fake reviews, misleading claims, pyramid schemes, gambling, trading or crypto schemes, or work that needs a licence I haven't mentioned.
 - The plan stays confident, but the "straightAnswer" field must be the honest truth in 2-4 sentences: realistic income at month 3 and month 12, and what has to go right. Never promise the target.
 - "mainPrice" is the number price of the main thing you sell (no symbol), in ${cur}. "hoursPerUnit" is the honest number of hours one sale, job or customer takes per month. SHB uses these two numbers to check your sums.
+- "paperwork": in 1-2 sentences, name any registration, licence, permit, insurance or tax sign-up this business needs where I live, including free or cheap ones (for example, home food businesses in the UK must register free with the council and need a food hygiene certificate). Keep it matter-of-fact. If truly nothing is needed beyond telling the tax office, say that.
 - Plain English, short sentences.${langRule(lang)}
 
 Return JSON only, exactly this shape:
-{"name":"short business name","oneLiner":"one sentence","whatYouSell":"2-4 sentences","whoBuys":"one sentence","prices":[{"item":"","price":"${sym.trim()}...","note":"short reason"}],"unitsNeeded":"e.g. 34 clients","maths":"2-3 sentences with the sums and hours","target":${target},"mainPrice":0,"hoursPerUnit":0,"ramp":[{"m":"Month 1","v":0},{"m":"Month 3","v":0},{"m":"Month 6","v":0},{"m":"Month 12","v":0},{"m":"Month 18","v":0}],"days":["7 short first-week actions, one per day"],"week":"one sentence weekly routine","tools":["free tools"],"straightAnswer":"honest 2-4 sentences"}`;
+{"name":"short business name","oneLiner":"one sentence","whatYouSell":"2-4 sentences","whoBuys":"one sentence","prices":[{"item":"","price":"${sym.trim()}...","note":"short reason"}],"unitsNeeded":"e.g. 34 clients","maths":"2-3 sentences with the sums and hours","target":${target},"mainPrice":0,"hoursPerUnit":0,"ramp":[{"m":"Month 1","v":0},{"m":"Month 3","v":0},{"m":"Month 6","v":0},{"m":"Month 12","v":0},{"m":"Month 18","v":0}],"days":["7 short first-week actions, one per day"],"week":"one sentence weekly routine","tools":["free tools"],"paperwork":"1-2 sentences","straightAnswer":"honest 2-4 sentences"}`;
 
   const usedNames = (Array.isArray(body?.history) ? body.history : []).map(h => clip(h.name, 60));
   const tried = [];

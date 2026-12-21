@@ -497,6 +497,7 @@ function show(p,fromLog,quiet){
  <div class="sec quest" id="quest"></div><div class="sec road" id="road"></div>
  <div class="sec"><h3>${esc(T('h_week'))}</h3><p>${esc(p.week)}</p></div>
  <div class="sec"><h3>${esc(T('h_tools'))}</h3><ul>${(p.tools||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+ ${p.paperwork?`<div class="sec"><h3>${esc(T('h_paper'))}</h3><p>${esc(p.paperwork)}</p></div>`:''}
  <div class="sec straight"><h3>${esc(T('h_straight'))}</h3><p>${esc(p.straightAnswer)}</p><p class="enote">${esc(T('legal_note'))}</p></div>
  ${buyHTML()}
  <div class="sec"><div class="acts"><button type="button" id="share">📸 ${esc(T('share'))}</button><button type="button" id="copy">${esc(T('copy'))}</button><button type="button" id="ask">${esc(T('ask_plan'))}</button><button type="button" id="again">${esc(T('again'))}</button></div></div>
@@ -511,7 +512,7 @@ function show(p,fromLog,quiet){
  document.startViewTransition&&!reduce&&!quiet?document.startViewTransition(go):go();
 }
 function wire(p){
- $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'',T('h_sell')+': '+p.whatYouSell,T('who_buys')+' '+p.whoBuys,'',T('h_prices')+':',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'',T('h_sums')+': '+p.maths,'',T('h_days')+':',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'',T('h_week')+': '+p.week,'',T('h_straight')+': '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent=T('copied')}catch{$('copy').textContent=T('copy_blocked')}};
+ $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'',T('h_sell')+': '+p.whatYouSell,T('who_buys')+' '+p.whoBuys,'',T('h_prices')+':',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'',T('h_sums')+': '+p.maths,'',T('h_days')+':',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'',T('h_week')+': '+p.week,...(p.paperwork?['',T('h_paper')+': '+p.paperwork]:[]),'',T('h_straight')+': '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent=T('copied')}catch{$('copy').textContent=T('copy_blocked')}};
  $('ask').onclick=()=>help(true);
  const rb=$('retryPlan');if(rb)rb.onclick=()=>{$('f').requestSubmit?$('f').requestSubmit():$('go').click()};
  quest(p);road(p);$('share').onclick=()=>shareCard(p);

@@ -317,6 +317,7 @@ export function libraryPlan({ cur, sym, money, hours, target, skills, avoid, use
     days: ['Write your offer and prices on one page.', 'List 40 people or businesses who fit "who buys".', 'Message or visit 20 of them with a free first chat or sample.', 'Contact the other 20.', 'Do your first job really well and ask for a review.', 'Follow up everyone who did not reply.', 'Ask your first customer who else could use you.'],
     week: `About half your ${hours} hours a day finding customers, half doing the work.`,
     tools: i.tools,
+    paperwork: 'Check with your local council whether this kind of business needs registering or a licence, think about public liability insurance if you work in people\'s homes, and tell the tax office once you start earning.',
     straightAnswer: `This is a quick plan from our built-in library, with rough local prices, so check what others charge near you. Realistically expect around ${f(ramp[1].v)} a month by month 3 and ${f(ramp[3].v)} by month 12 if you contact people every day. ${need > cap ? `Your full target needs more hours than you have, so treat ${f(top)} a month as the ceiling at these prices.` : 'Reaching the full target takes steady selling and keeping customers happy.'}`,
   };
 }
