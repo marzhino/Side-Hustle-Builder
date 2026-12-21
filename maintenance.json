@@ -1,1 +1,7 @@
-{"on": false}
+{
+ "on": true,
+ "progress": 40,
+ "eta": "about 15 minutes",
+ "note": "Hustle gallery and a brighter wheel",
+ "until": "2026-12-21T16:18:23Z"
+}
