@@ -11,7 +11,7 @@
  const voice=()=>{if(!S)return null;const want=lang(),vs=S.getVoices();const pick=l=>vs.filter(l).sort((a,b)=>score(b)-score(a))[0];return pick(v=>v.lang===want)||pick(v=>v.lang.startsWith(want.slice(0,2)))||null};
  let active=null,run=0,audio=null;
  const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('button,select,input,textarea,script,style,.buy,.coach,.kprev,.noread,nav,svg,[aria-hidden=true]').forEach(x=>x.remove());return c.innerText||c.textContent||''};
- const split=(t,max)=>t.replace(/\s+/g,' ').trim().split(/(?<=[.!?。！？])\s+/).reduce((a,s)=>{const lim=a.length<=1?Math.min(max,200):max;if(a.length&&(a[a.length-1]+' '+s).length<lim)a[a.length-1]+=' '+s;else a.push(s);return a},[]).filter(x=>x.trim());
+ const split=(t,max)=>t.replace(/\s+/g,' ').trim().split(/(?<=[.!?。！？])\s+/).reduce((a,s)=>{const lim=a.length===0?Math.min(max,110):a.length===1?Math.min(max,240):max;if(a.length&&(a[a.length-1]+' '+s).length<lim)a[a.length-1]+=' '+s;else a.push(s);return a},[]).filter(x=>x.trim());
  const cache=new Map();
  function clip(text){const k=code()+'|'+text;if(!cache.has(k)){cache.set(k,fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,lang:code()})}).then(r=>{if(!r.ok)throw new Error('voice '+r.status);return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{cache.delete(k);throw e}))}return cache.get(k)}
  function mark(btn,on){if(!btn)return;btn.setAttribute('aria-pressed',on?'true':'false');btn.classList.toggle('reading',on)}
