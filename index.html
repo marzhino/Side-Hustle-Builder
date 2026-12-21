@@ -814,16 +814,18 @@ function watchPlan(p){
  let i=0,playing=true,timer=null;const d=document.createElement('div');d.className='wp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',T('watch_btn'));
  d.innerHTML=`<div class="wpbg"><i></i><i></i><i></i></div><div class="wpstage" id="wpS"></div><div class="wpbar"><div class="wpdots">${sc.map(()=>'<i></i>').join('')}</div><div class="wpctl"><button type="button" id="wpPrev" aria-label="Back">⏮</button><button type="button" id="wpPlay" aria-label="Pause">⏸</button><button type="button" id="wpNext" aria-label="Next">⏭</button><button type="button" id="wpX" aria-label="${esc(T('close'))}">✕</button></div></div>`;
  document.body.appendChild(d);document.body.style.overflow='hidden';
- const say=x=>{try{window.shbListen&&window.shbListen.stop();if(!voiceOn||!window.speechSynthesis)return null;const u=new SpeechSynthesisUtterance(x);const L={en:'en-GB'}[lang]||lang;u.lang=L;speechSynthesis.speak(u);return u}catch{return null}};
- function show(n){clearTimeout(timer);try{speechSynthesis.cancel()}catch{};i=Math.max(0,Math.min(sc.length-1,n));const s=sc[i];
+ const say=(x,onend)=>{try{if(!voiceOn||!window.shbListen)return false;return window.shbListen.speak(x,null,{ai:true,onend})}catch{return false}};
+ const sceneText=s=>[s.h,s.t,s.s,...(s.list||[])].filter(Boolean).join('. ');
+ function show(n){clearTimeout(timer);try{window.shbListen&&window.shbListen.stop()}catch{};i=Math.max(0,Math.min(sc.length-1,n));const s=sc[i];
   d.querySelectorAll('.wpdots i').forEach((e,j)=>e.className=j<i?'done':j===i?'on':'');
   const st=$('wpS');st.innerHTML=`<div class="wpcard${s.big?' big':''}">${s.h?`<div class="wph">${esc(s.h)}</div>`:''}${s.t?`<h2>${esc(s.t)}</h2>`:''}${s.s?`<p>${esc(s.s)}</p>`:''}${s.list?`<ul>${s.list.map((x,j)=>`<li style="animation-delay:${.25+j*.35}s">${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
-  const text=[s.h,s.t,s.s,...(s.list||[])].filter(Boolean).join('. ');const u=say(text);
-  if(!playing)return;const next=()=>{if(playing&&i<sc.length-1)show(i+1)};
-  if(u){u.onend=()=>{timer=setTimeout(next,600)}}else timer=setTimeout(next,Math.max(3500,text.length*55))}
- const close=()=>{playing=false;clearTimeout(timer);try{speechSynthesis.cancel()}catch{};d.remove();document.body.style.overflow='';$('watchBtn')&&$('watchBtn').focus()};
+  const text=sceneText(s);const next=()=>{if(playing&&i<sc.length-1)show(i+1)};
+  const spoke=say(text,()=>{if(playing)timer=setTimeout(next,500)});
+  if(sc[i+1]&&voiceOn&&window.shbListen)window.shbListen.prefetch(sceneText(sc[i+1])); // get the next line ready so there's no gap
+  if(!spoke&&playing)timer=setTimeout(next,Math.max(3500,text.length*55))}
+ const close=()=>{playing=false;clearTimeout(timer);try{window.shbListen&&window.shbListen.stop()}catch{};d.remove();document.body.style.overflow='';$('watchBtn')&&$('watchBtn').focus()};
  $('wpX').onclick=close;$('wpNext').onclick=()=>show(i+1);$('wpPrev').onclick=()=>show(i-1);
- $('wpPlay').onclick=()=>{playing=!playing;$('wpPlay').textContent=playing?'⏸':'▶';$('wpPlay').setAttribute('aria-label',playing?'Pause':'Play');if(playing)show(i);else{clearTimeout(timer);try{speechSynthesis.cancel()}catch{}}};
+ $('wpPlay').onclick=()=>{playing=!playing;$('wpPlay').textContent=playing?'⏸':'▶';$('wpPlay').setAttribute('aria-label',playing?'Pause':'Play');if(playing)show(i);else{clearTimeout(timer);try{window.shbListen&&window.shbListen.stop()}catch{}}};
  d.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
  show(0);$('wpX').focus()}
 
