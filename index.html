@@ -784,13 +784,6 @@ document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('i
 document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))document.body.classList.remove('typing')},50));
 $('skills').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit?$('f').requestSubmit():$('go').click()}});
 loadLang(startLang).then(()=>{loadIdeas();progress();splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
-}
-
-{const sb=document.getElementById('setBtn'),sp=document.getElementById('setPop');
- sb.onclick=e=>{e.stopPropagation();const o=sp.hidden;sp.hidden=!o;sb.setAttribute('aria-expanded',String(o))};
- document.addEventListener('click',e=>{if(!sp.hidden&&!sp.contains(e.target)&&e.target!==sb){sp.hidden=true;sb.setAttribute('aria-expanded','false')}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sp.hidden){sp.hidden=true;sb.setAttribute('aria-expanded','false');sb.focus()}});}
-
 /* ---------- Watch your plan: an animated, narrated walkthrough built from the plan ---------- */
 function watchPlan(p){
  const c=p.cur||cur,k=p.calc||{};
@@ -816,6 +809,13 @@ function watchPlan(p){
  $('wpPlay').onclick=()=>{playing=!playing;$('wpPlay').textContent=playing?'⏸':'▶';$('wpPlay').setAttribute('aria-label',playing?'Pause':'Play');if(playing)show(i);else{clearTimeout(timer);try{speechSynthesis.cancel()}catch{}}};
  d.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
  show(0);$('wpX').focus()}
+
+}
+
+{const sb=document.getElementById('setBtn'),sp=document.getElementById('setPop');
+ sb.onclick=e=>{e.stopPropagation();const o=sp.hidden;sp.hidden=!o;sb.setAttribute('aria-expanded',String(o))};
+ document.addEventListener('click',e=>{if(!sp.hidden&&!sp.contains(e.target)&&e.target!==sb){sp.hidden=true;sb.setAttribute('aria-expanded','false')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sp.hidden){sp.hidden=true;sb.setAttribute('aria-expanded','false');sb.focus()}});}
 </script>
 </body>
 </html>
