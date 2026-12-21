@@ -1,0 +1,13 @@
+name: SHB daily reminders
+on:
+  schedule:
+    - cron: '7 8 * * *'   # every day at about 08:07 UK time in winter
+  workflow_dispatch: {}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send today's reminders
+        run: |
+          curl -sS -X POST "https://side-hustle-builder.pages.dev/api/remind-run" \
+            -H "Origin: https://side-hustle-builder.pages.dev" -H "content-type: application/json" -d '{}'

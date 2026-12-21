@@ -23,6 +23,7 @@ const head = (title, desc, path) => `<!DOCTYPE html>
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="${SITE}${path}">
 ${fonts}
 <link rel="stylesheet" href="/site.css">
+<script src="/listen.js" defer></script>
 <script>try{const l=localStorage.getItem('shb-look');if(l)document.documentElement.dataset.look=l}catch{}</script>
 <style>.facts{width:100%;border-collapse:collapse;margin:8px 0 4px}.facts th,.facts td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}.facts td{font-weight:700}.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:0;list-style:none}.rel a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none}.crumb{font-size:14px;opacity:.75}</style>
 </head>

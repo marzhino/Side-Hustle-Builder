@@ -7,6 +7,7 @@
 <meta name="description" content="Fill in what you've got (money, hours, skills) and get a side business plan with what to sell, the prices and the sums to your target. Any country, 20 languages.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Caveat:wght@500;700&family=Sora:wght@400;600;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="/listen.js" defer></script>
 <script>try{const l=localStorage.getItem('shb-look');if(l)document.documentElement.dataset.look=l}catch{}</script>
 <style>
 :root{color-scheme:light dark;--paper:light-dark(#e2eee6,#0e1c16);--ink:light-dark(#0f261b,#e2efe7);--soft:light-dark(#4d6a5b,#9db8a8);--card:light-dark(#f7fbf8,#152a20);--line:light-dark(#9cc2ab,#2f5442);--stamp:light-dark(#c4302b,#ec5a4c);--pen:light-dark(#1d3fa8,#9db4ff);--onstamp:#fff;--rad:0px;--body:Archivo,system-ui,sans-serif;--head:Archivo,system-ui,sans-serif;--hand:Caveat,cursive;--hw:800;--hs:80%;--shadow:none}
@@ -135,6 +136,39 @@ label[for="skills"]>span:first-child{display:flex;flex-wrap:wrap;align-items:cen
 .unsurebtn{display:inline-block;padding:11px 18px;border-radius:999px;border:2px solid currentColor;font-weight:800;text-decoration:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}.chips>span{opacity:.8}
 .chips a{padding:6px 12px;border-radius:999px;background:rgb(127 127 127/.14);text-decoration:none;font-size:14px}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;background:none;border:1.5px solid var(--line);border-radius:var(--rad);padding:8px 12px;min-height:44px;font-weight:600;color:var(--ink)}
+.iconbtn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.setwrap{position:relative}
+.setpop{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:50;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;min-width:260px;box-shadow:0 14px 40px rgb(0 0 0/.25)}
+.setpop[hidden]{display:none}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.sl{font-weight:700;font-size:14px}
+.setpop #lang{max-width:none;flex:1}
+.setpop .looks button span{display:inline!important}
+.secspk{margin-inline-start:8px;border:0;background:none;font-size:16px;cursor:pointer;vertical-align:middle;opacity:.75}.secspk.reading,.secspk:hover{opacity:1}
+#listenBtn.reading{background:var(--ink);color:var(--paper)}
+.hnav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hnav>a{text-decoration:none;font-weight:700}.hnav>a:hover{text-decoration:underline}
+a.brand{color:inherit;text-decoration:none}
+@media(max-width:640px){header .wrap{flex-direction:row!important;flex-wrap:wrap;align-items:center!important}.hnav{width:100%;justify-content:space-between;gap:8px}.hnav .navsup{display:none}.iconbtn .lbl{display:none}.iconbtn{padding:8px 10px}.logbtn{padding:8px 10px}.hnav>a{font-size:14px}}
+@media(max-width:380px){.logbtn span{display:none}}
+.wctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0 4px}
+.wfil{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.wfil button,.wshuf{border:1.5px solid var(--line);background:none;color:inherit;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;min-height:36px}
+.wfil button[aria-pressed=true]{background:linear-gradient(100deg,#ff6b5b,#ffb36b 45%,#c6ff3d);color:#160733;border-color:transparent}
+.wtip{font-size:13px;opacity:.75;margin:4px 0 0}.wslice{cursor:pointer;transition:filter .2s}.wslice:hover{filter:brightness(1.12)}#wheel text{pointer-events:none}
+.wact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.wact a.useit{text-decoration:none;display:inline-block}
+.watchbtn{margin-top:12px;border:0;border-radius:999px;padding:11px 18px;font-weight:800;background:linear-gradient(100deg,#ff6b5b,#ffb36b 45%,#c6ff3d);color:#160733;box-shadow:0 6px 18px rgb(255 120 80/.35)}
+.wp{position:fixed;inset:0;z-index:200;background:#160733;color:#f7f1ff;display:flex;flex-direction:column}
+.wpbg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}.wpbg i:nth-child(1){width:60vmax;height:60vmax;background:#7b2ff7;top:-20vmax;left:-20vmax;animation:drift 14s ease-in-out infinite alternate}.wpbg i:nth-child(2){width:50vmax;height:50vmax;background:#ff6b5b;bottom:-20vmax;right:-15vmax;animation:drift 18s ease-in-out infinite alternate-reverse}.wpbg i:nth-child(3){width:30vmax;height:30vmax;background:#c6ff3d;top:40%;left:55%;opacity:.25;animation:drift 11s ease-in-out infinite alternate}
+.wpstage{position:relative;flex:1;display:grid;place-items:center;padding:24px}
+.wpcard{max-width:720px;width:100%;animation:wpin .6s cubic-bezier(.2,.8,.2,1)}.wpcard h2{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:6px 0 14px}.wpcard p{font-size:clamp(19px,3.2vw,26px);line-height:1.45;margin:0}
+.wph{display:inline-block;background:#c6ff3d;color:#160733;font-weight:900;border-radius:999px;padding:6px 14px;margin-bottom:14px;font-size:15px}
+.wpcard ul{list-style:none;padding:0;margin:8px 0 0;font-size:clamp(19px,3.2vw,26px)}.wpcard li{background:rgb(255 255 255/.1);border-radius:14px;padding:12px 16px;margin:10px 0;animation:wpin .5s both}
+@keyframes wpin{from{opacity:0;transform:translateY(24px)}}
+.wpbar{position:relative;padding:14px 20px 22px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.wpdots{display:flex;gap:6px}.wpdots i{width:26px;height:5px;border-radius:9px;background:rgb(255 255 255/.25)}.wpdots i.done{background:#c6ff3d}.wpdots i.on{background:#ffb36b}
+.wpctl{display:flex;gap:10px}.wpctl button{width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;font-size:20px}
+@media (prefers-reduced-motion:reduce){.wpbg i,.wpcard,.wpcard li{animation:none!important}}
 </style>
 </head>
 <body>
@@ -173,21 +207,26 @@ html[data-look=premium] .intro h1{font-weight:500;letter-spacing:-.01em}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 </style>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="floaty" id="floaty" aria-hidden="true"></div>
-<header><div class="wrap"><div class="brand">Side hustle builder</div><nav class="hnav">
-<div class="looks" role="group" aria-label="Look" id="looks">
+<header><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="hnav">
+<a href="/ideas/" class="unsure" data-i="nav_unsure">Hustle gallery</a><a href="/build.html" class="navkit" data-i="nav_kit">Find my kit</a><a href="/support.html" class="navsup" data-i="nav_support">Support</a>
+<button class="iconbtn" id="listenBtn" type="button" aria-pressed="false"><span aria-hidden="true">🎧</span><span class="lbl" data-i="listen">Listen</span></button>
+<button class="logbtn" id="openLog" type="button" aria-controls="log"><span data-i="log">Your log</span><b id="logCount">0</b></button>
+<div class="setwrap"><button class="iconbtn" id="setBtn" type="button" aria-expanded="false" aria-controls="setPop"><span aria-hidden="true">⚙️</span><span class="lbl" data-i="settings">Settings</span></button>
+<div class="setpop" id="setPop" hidden>
+<div class="setrow"><span class="sl" data-i="look">Look</span><div class="looks" role="group" aria-label="Look" id="looks">
 <button type="button" data-look="cheque"><i style="background:#e2eee6"></i><span data-i="look_cheque">Cheque</span></button>
 <button type="button" data-look="bold"><i style="background:linear-gradient(135deg,#7b2ff7,#ff6b5b)"></i><span data-i="look_bold">Bold</span></button>
 <button type="button" data-look="premium"><i style="background:linear-gradient(135deg,#0a0f1d,#d8b46a)"></i><span data-i="look_premium">Premium</span></button>
-</div>
-<select id="lang" aria-label="Language"></select>
-<a href="/ideas/" class="unsure" data-i="nav_unsure">Hustle gallery</a><a href="/build.html">Find my kit</a><a href="/support.html" data-i="nav_support">Support</a><a href="/contact.html" data-i="nav_contact">Contact</a>
-<button class="voicebtn" id="voice" type="button" aria-pressed="true"><span aria-hidden="true" id="voiceIco">🔊</span></button><button class="logbtn" id="openLog" type="button" aria-controls="log"><span data-i="log">Your log</span><b id="logCount">0</b></button></nav></div></header>
+</div></div>
+<div class="setrow"><label class="sl" for="lang" data-i="language">Language</label><select id="lang" aria-label="Language"></select></div>
+<div class="setrow"><span class="sl" data-i="sounds">Sounds</span><button class="voicebtn" id="voice" type="button" aria-pressed="true"><span aria-hidden="true" id="voiceIco">🔊</span></button></div>
+</div></div></nav></div></header>
 <section class="intro"><div class="wrap">
 <h1 data-i="h1">Fill in the blanks. Get the business.</h1>
 <p data-i="intro">Write what you've got below, like filling in a cheque. You'll get what to sell, what to charge and the sums to your monthly target.</p>
 <div class="ideabar"><div class="daily" id="daily" hidden><div class="dh" data-i="daily_h">💡 Today's hustle idea</div><b id="dName"></b><p id="dLine"></p><button type="button" class="useit" id="dUse" data-i="use_idea">Use this idea</button></div><button type="button" class="wheelbtn" id="wheelOpen" data-i="wheel_btn">🎡 Spin the hustle wheel</button></div>
 <div class="unsurebar"><a class="unsurebtn" href="/ideas/" data-i="unsure_btn">🤔 I'm not sure what to start</a><span class="chips"><span data-i="browse_h">Or browse ideas:</span> <a href="/ideas/mobile-car-valeting.html">Mobile car valeting</a> <a href="/ideas/dog-walking-and-pet-sitting.html">Dog walking</a> <a href="/ideas/cv-and-linkedin-makeovers.html">CV makeovers</a> <a href="/ideas/online-tutoring.html">Online tutoring</a> <a href="/ideas/home-and-end-of-tenancy-cleaning.html">Home cleaning</a> <a href="/ideas/baking-celebration-cakes.html">Celebration cakes</a></span></div>
-<dialog id="wheelDlg" class="wdlg"><div class="wbox"><button type="button" class="wx" id="wheelClose" aria-label="Close">✕</button><div class="wwrap"><div class="wpin" aria-hidden="true">▼</div><svg id="wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div><button type="button" class="go wspin" id="wheelSpin" data-i="wheel_go">Spin!</button><div id="wRes" aria-live="polite"></div></div></dialog>
+<dialog id="wheelDlg" class="wdlg"><div class="wbox"><button type="button" class="wx" id="wheelClose" aria-label="Close">✕</button><div class="wctl"><div class="wfil" role="group" aria-label="Filter ideas"><button type="button" data-f="all" data-i="wf_all" aria-pressed="true">All</button><button type="button" data-f="free" data-i="wf_free" aria-pressed="false">No money needed</button><button type="button" data-f="online" data-i="wf_online" aria-pressed="false">Online</button><button type="button" data-f="local" data-i="wf_local" aria-pressed="false">Local</button><button type="button" data-f="weekend" data-i="wf_weekend" aria-pressed="false">Weekends</button></div><button type="button" class="wshuf" id="wShuf"><span aria-hidden="true">🔀</span> <span data-i="w_shuffle">Shuffle</span></button></div><p class="wtip" data-i="w_tip">Tap a slice to pick it, or spin.</p><div class="wwrap"><div class="wpin" aria-hidden="true">▼</div><svg id="wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div><button type="button" class="go wspin" id="wheelSpin" data-i="wheel_go">Spin!</button><div id="wRes" aria-live="polite"></div></div></dialog>
 </div></section>
 
 <style>
@@ -516,7 +555,7 @@ function show(p,fromLog,quiet){
  const hit=ramp.find(r=>+r.v>=+p.target);
  const html=`<article class="pl">
  <div class="stamp" ${fromLog?'data-log="1"':''}>${esc(T(fromLog?'from_log':'plan_ready'))}</div>
- <div class="ph"><h2 id="pname">${esc(p.name)}</h2><p>${esc(p.oneLiner)}</p></div>
+ <div class="ph"><h2 id="pname">${esc(p.name)}</h2><p>${esc(p.oneLiner)}</p><button type="button" class="watchbtn" id="watchBtn">▶ ${esc(T('watch_btn'))}</button></div>
  ${p.source==='library'?`<div class="sec in" style="background:color-mix(in srgb,var(--line) 30%,transparent)"><p>${esc(T('library_note'))}</p>${fromLog?'':`<button type="button" class="useit retry" id="retryPlan">${esc(T('retry'))}</button>`}</div>`:''}
  <div class="figs"><div><b id="figT">${fmtP(p.target)}</b><span>${esc(T('fig_target'))}</span></div><div><b${String(p.calc?.salesNeeded||p.unitsNeeded||'').length>14?' class="long"':''}>${esc(p.calc?.salesNeeded?String(p.calc.salesNeeded):(p.unitsNeeded||''))}</b><span>${esc(T('fig_units'))}</span></div><div><b>${esc(hit?hit.m:T('month18'))}</b><span>${esc(T('fig_when'))}</span></div></div>
  <div class="sec"><h3>${esc(T('h_sell'))}</h3><p>${esc(p.whatYouSell)}</p><p style="margin-top:10px"><b>${esc(T('who_buys'))}</b> ${esc(p.whoBuys)}</p></div>
@@ -541,6 +580,7 @@ function show(p,fromLog,quiet){
  document.startViewTransition&&!reduce&&!quiet?document.startViewTransition(go):go();
 }
 function wire(p){
+ $('watchBtn').onclick=()=>watchPlan(p);
  $('copy').onclick=async()=>{const t=[p.name,p.oneLiner,'',T('h_sell')+': '+p.whatYouSell,T('who_buys')+' '+p.whoBuys,'',T('h_prices')+':',...(p.prices||[]).map(x=>`- ${x.item}: ${x.price}`),'',T('h_sums')+': '+p.maths,'',T('h_days')+':',...(p.days||[]).map((d,i)=>`${i+1}. ${String(d).replace(/^Day\s*\d+:\s*/i,'')}`),'',T('h_week')+': '+p.week,...(p.paperwork?['',T('h_paper')+': '+p.paperwork]:[]),'',T('h_straight')+': '+p.straightAnswer].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent=T('copied')}catch{$('copy').textContent=T('copy_blocked')}};
  $('ask').onclick=()=>help(true);
  const rb=$('retryPlan');if(rb)rb.onclick=()=>{$('f').requestSubmit?$('f').requestSubmit():$('go').click()};
@@ -703,9 +743,10 @@ function useIdea(it){if(!it)return;$('skills').value=T('idea_prefix',{name:it.na
 $('dUse').onclick=()=>useIdea(IDEA_LIST[0]);
 const WCOL=['#ff4f6d','#ff9f1c','#ffd23f','#3ddc97','#00b4d8','#4361ee','#9b5de5','#f15bb5'];
 function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
-function drawWheel(){const w=$('wheel');if(!w)return;const list=IDEA_LIST.length?IDEA_LIST:[];const n=list.length||8;let h='<defs><radialGradient id="wsh"><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".22"/></radialGradient><radialGradient id="whub" cx="35%" cy="30%"><stop offset="0" stop-color="#fff8c4"/><stop offset="1" stop-color="#d8a43a"/></radialGradient></defs>';
+let WHEEL_LIST=[],wFilter='all',wShuf=0;
+function drawWheel(){const w=$('wheel');if(!w)return;const list=WHEEL_LIST.length?WHEEL_LIST:(IDEA_LIST.length?IDEA_LIST:[]);const n=list.length||8;let h='<defs><radialGradient id="wsh"><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".22"/></radialGradient><radialGradient id="whub" cx="35%" cy="30%"><stop offset="0" stop-color="#fff8c4"/><stop offset="1" stop-color="#d8a43a"/></radialGradient></defs>';
  for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,r=100;const x0=Math.cos(a0)*r,y0=Math.sin(a0)*r,x1=Math.cos(a1)*r,y1=Math.sin(a1)*r;
-  h+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="1.2"/>`;
+  h+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="1.2" data-k="${i}" class="wslice"/>`;
   const mid=(a0+a1)/2,deg=mid*180/Math.PI,flip=Math.cos(mid)<0;h+=flip?`<text transform="rotate(${(deg+180).toFixed(1)}) translate(-18 2.5)" text-anchor="end">${esc(short(list[i]?.name||'',24))}</text>`:`<text transform="rotate(${deg.toFixed(1)}) translate(18 2.5)">${esc(short(list[i]?.name||'',24))}</text>`}
  h+='<circle r="100" fill="url(#wsh)"/><circle r="104" fill="none" stroke="#d8a43a" stroke-width="8"/><circle r="104" fill="none" stroke="#fff3b0" stroke-width="1.2" opacity=".7"/>';
  for(let i=0;i<24;i++){const a=i/24*2*Math.PI;h+=`<circle class="wbulb${i%2}" cx="${(Math.cos(a)*104).toFixed(2)}" cy="${(Math.sin(a)*104).toFixed(2)}" r="2.4"/>`}
@@ -714,11 +755,17 @@ let wRot=0,spinning=false;
 $('wheelOpen').onclick=()=>{$('wRes').innerHTML='';const d=$('wheelDlg');if(d.showModal)d.showModal();else d.setAttribute('open','')};
 $('wheelClose').onclick=()=>{try{$('wheelDlg').close()}catch{$('wheelDlg').removeAttribute('open')}};
 $('wheelDlg').addEventListener('click',e=>{if(e.target===$('wheelDlg'))$('wheelClose').click()});
-$('wheelSpin').onclick=()=>{if(spinning||!IDEA_LIST.length)return;spinning=true;$('wRes').innerHTML='';const n=IDEA_LIST.length,k=Math.floor(Math.random()*n);
+const wList=()=>WHEEL_LIST.length?WHEEL_LIST:IDEA_LIST;
+function wShow(it){$('wRes').innerHTML=`<div class="soft">${esc(T('wheel_land'))}</div><b>${esc(it.name)}</b><p>${esc(it.line)}</p><div class="wact"><button type="button" class="useit" id="wUse">${esc(T('use_idea'))}</button>${it.slug?`<a class="useit" href="/ideas/${encodeURIComponent(it.slug)}.html">${esc(T('w_numbers'))}</a>`:''}</div>`;$('wUse').onclick=()=>useIdea(it)}
+async function loadWheel(){const w=$('wheel');w.style.opacity=.4;try{const d=await (await fetch('/api/ideas?lang='+encodeURIComponent(lang)+'&filter='+wFilter+'&shuffle='+wShuf)).json();if(Array.isArray(d.ideas)&&d.ideas.length)WHEEL_LIST=d.ideas}catch{}w.style.opacity=1;drawWheel();$('wRes').innerHTML=''}
+document.querySelectorAll('.wfil button').forEach(b=>b.onclick=()=>{if(spinning)return;wFilter=b.dataset.f;wShuf=0;document.querySelectorAll('.wfil button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));loadWheel()});
+$('wShuf').onclick=()=>{if(spinning)return;wShuf=(wShuf+1)%10;loadWheel()};
+$('wheel').addEventListener('click',e=>{const p=e.target.closest('.wslice');if(!p||spinning)return;const it=wList()[+p.dataset.k];if(it){chaching();wShow(it)}});
+$('wheelSpin').onclick=()=>{const L=wList();if(spinning||!L.length)return;spinning=true;$('wRes').innerHTML='';const n=L.length,k=Math.floor(Math.random()*n);
  // segment k centre sits at angle (k+.5)/n*360 from the top; rotate so it ends under the pin
  const target=360-((k+.5)/n*360);const from=wRot;wRot=wRot-(wRot%360)+360*(reduce?3:6)+target;const w=$('wheel');const dur=reduce?2200:4200;w.style.transition='none';try{w.animate([{transform:`rotate(${from}deg)`},{transform:`rotate(${wRot}deg)`}],{duration:dur,easing:'cubic-bezier(.12,.75,.12,1)',fill:'forwards'})}catch{};w.style.transform=`rotate(${wRot}deg)`;
  let ticks=0;const tk=setInterval(()=>{if(++ticks>14)clearInterval(tk);else if(voiceOn)try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=900;g.gain.setValueAtTime(.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.05);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.06)}catch{}},140+ticks*20);
- setTimeout(()=>{spinning=false;const it=IDEA_LIST[k];chaching();confetti();$('wRes').innerHTML=`<div class="soft">${esc(T('wheel_land'))}</div><b>${esc(it.name)}</b><p>${esc(it.line)}</p><button type="button" class="useit" id="wUse">${esc(T('use_idea'))}</button>`;$('wUse').onclick=()=>useIdea(it)},reduce?2300:4300)};
+ setTimeout(()=>{spinning=false;const it=L[k];chaching();confetti();wShow(it)},reduce?2300:4300)};
 
 // ---- road to first milestone (estimates only) ----
 function nice(n){const p=Math.pow(10,Math.floor(Math.log10(Math.max(1,n))));return Math.max(1,Math.round(n/p*2)/2*p)}
@@ -738,6 +785,37 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElem
 $('skills').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit?$('f').requestSubmit():$('go').click()}});
 loadLang(startLang).then(()=>{loadIdeas();progress();splitH1();voiceUI();const last=store.get()[0];if(last)show(last.plan,true,true)});
 }
+
+{const sb=document.getElementById('setBtn'),sp=document.getElementById('setPop');
+ sb.onclick=e=>{e.stopPropagation();const o=sp.hidden;sp.hidden=!o;sb.setAttribute('aria-expanded',String(o))};
+ document.addEventListener('click',e=>{if(!sp.hidden&&!sp.contains(e.target)&&e.target!==sb){sp.hidden=true;sb.setAttribute('aria-expanded','false')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sp.hidden){sp.hidden=true;sb.setAttribute('aria-expanded','false');sb.focus()}});}
+
+/* ---------- Watch your plan: an animated, narrated walkthrough built from the plan ---------- */
+function watchPlan(p){
+ const c=p.cur||cur,k=p.calc||{};
+ const sc=[{t:p.name,s:p.oneLiner,big:true},{h:T('h_sell'),s:p.whatYouSell},{h:T('who_buys'),s:p.whoBuys},
+  {h:T('h_prices'),list:(p.prices||[]).slice(0,3).map(x=>`${x.item}: ${x.price}`)},
+  ...(k.salesNeeded?[{h:T('c_h'),s:T('c_sales')+': '+k.salesNeeded+' · '+T('c_hours')+': '+(k.hoursNeeded??'')}]:[]),
+  {h:T('h_days'),list:(p.days||[]).slice(0,4).map(d=>String(d).replace(/^Day\s*\d+:\s*/i,''))},
+  ...(p.paperwork?[{h:T('h_paper'),s:p.paperwork}]:[]),
+  {h:T('h_straight'),s:p.straightAnswer},
+  {t:T('watch_end'),s:(p.days&&p.days[0]?String(p.days[0]).replace(/^Day\s*\d+:\s*/i,''):''),big:true}].filter(x=>(x.s&&String(x.s).trim())||(x.list&&x.list.length)||x.t);
+ let i=0,playing=true,timer=null;const d=document.createElement('div');d.className='wp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',T('watch_btn'));
+ d.innerHTML=`<div class="wpbg"><i></i><i></i><i></i></div><div class="wpstage" id="wpS"></div><div class="wpbar"><div class="wpdots">${sc.map(()=>'<i></i>').join('')}</div><div class="wpctl"><button type="button" id="wpPrev" aria-label="Back">⏮</button><button type="button" id="wpPlay" aria-label="Pause">⏸</button><button type="button" id="wpNext" aria-label="Next">⏭</button><button type="button" id="wpX" aria-label="${esc(T('close'))}">✕</button></div></div>`;
+ document.body.appendChild(d);document.body.style.overflow='hidden';
+ const say=x=>{try{window.shbListen&&window.shbListen.stop();if(!voiceOn||!window.speechSynthesis)return null;const u=new SpeechSynthesisUtterance(x);const L={en:'en-GB'}[lang]||lang;u.lang=L;speechSynthesis.speak(u);return u}catch{return null}};
+ function show(n){clearTimeout(timer);try{speechSynthesis.cancel()}catch{};i=Math.max(0,Math.min(sc.length-1,n));const s=sc[i];
+  d.querySelectorAll('.wpdots i').forEach((e,j)=>e.className=j<i?'done':j===i?'on':'');
+  const st=$('wpS');st.innerHTML=`<div class="wpcard${s.big?' big':''}">${s.h?`<div class="wph">${esc(s.h)}</div>`:''}${s.t?`<h2>${esc(s.t)}</h2>`:''}${s.s?`<p>${esc(s.s)}</p>`:''}${s.list?`<ul>${s.list.map((x,j)=>`<li style="animation-delay:${.25+j*.35}s">${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
+  const text=[s.h,s.t,s.s,...(s.list||[])].filter(Boolean).join('. ');const u=say(text);
+  if(!playing)return;const next=()=>{if(playing&&i<sc.length-1)show(i+1)};
+  if(u){u.onend=()=>{timer=setTimeout(next,600)}}else timer=setTimeout(next,Math.max(3500,text.length*55))}
+ const close=()=>{playing=false;clearTimeout(timer);try{speechSynthesis.cancel()}catch{};d.remove();document.body.style.overflow='';$('watchBtn')&&$('watchBtn').focus()};
+ $('wpX').onclick=close;$('wpNext').onclick=()=>show(i+1);$('wpPrev').onclick=()=>show(i-1);
+ $('wpPlay').onclick=()=>{playing=!playing;$('wpPlay').textContent=playing?'⏸':'▶';$('wpPlay').setAttribute('aria-label',playing?'Pause':'Play');if(playing)show(i);else{clearTimeout(timer);try{speechSynthesis.cancel()}catch{}}};
+ d.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+ show(0);$('wpX').focus()}
 </script>
 </body>
 </html>

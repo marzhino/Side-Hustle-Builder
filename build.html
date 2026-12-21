@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Caveat:wght@700&family=Sora:wght@400;600;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<script src="/listen.js" defer></script>
 <script>try{const l=localStorage.getItem('shb-look');if(l)document.documentElement.dataset.look=l}catch{}</script>
 <meta name="robots" content="noindex">
 </head>
@@ -30,7 +31,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .order{border:2px dashed var(--line);padding:10px 14px;margin:8px 0 14px}.order .cp{margin:0 0 0 8px}
 .find{display:grid;gap:14px;max-width:440px;margin:16px 0}.find label{display:grid;gap:6px;font-weight:700}.find input{font:inherit;padding:10px 12px;border:2px solid var(--ink);background:var(--paper,#fff);color:inherit}.err{color:var(--stamp);font-weight:600}
 @media print{header.top,footer.bottom,.acts,.cp{display:none!important}body{background:#fff;color:#000}.card{border:0}.ks{opacity:1;transform:none}}
-</style>
+.tasks{list-style:none;padding-left:0}.tasks li{margin:6px 0}.tasks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.tasks input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#1d6b4a}.tasks input:checked+span{text-decoration:line-through;opacity:.6}.rem{border:2px dashed #9cc2ab;border-radius:16px;padding:16px}</style>
 <div id="out" class="card" aria-live="polite"><h1 style="font-size:32px">Making your starter kit…</h1><div class="track"><i></i></div><p id="st" class="soft">Checking your payment.</p></div>
 </div></main>
 <footer class="bottom"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/pricing.html">Pricing</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html">Contact</a> · <a href="/support.html">Support</a></span></div></footer>
@@ -51,7 +52,7 @@ const cpy=(t)=>`<button class="cp" type="button" data-t="${esc(t)}">Copy</button
 $('out').className='card kit';
 $('out').innerHTML=`<p class="soft">${again?'Your saved starter kit':'Your starter kit is ready'}</p><p class="order">Order number <strong>${esc(id)}</strong> <button class="cp" type="button" data-t="${esc(id)}">Copy</button><br><span class="soft">Keep this (it's also on your Paddle receipt email). With it and the email you paid with, you can open your kit on any device at <a href="/build.html">Find my kit</a>.</span></p><h1>${esc(k.name)}</h1><p class="lead">${esc(k.tagline)}</p><p>${esc(k.summary)}</p>
 <div class="acts"><button class="btn" id="dl" type="button">Download your website</button><button class="btn ghost" id="pr" type="button">Print or save as PDF</button><a class="btn ghost" href="/">Back to SHB</a></div>`+
-sec('Your 30-day plan',(k.weeks||[]).map(w=>`<div class="wk"><b>${esc(w.week)}: ${esc(w.goal)}</b><ul>${(w.tasks||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join(''))+
+remBox()+sec('Your 30-day plan',`<p class="soft" id="progTxt"></p>`+(k.weeks||[]).map((w,wi)=>`<div class="wk"><b>${esc(w.week)}: ${esc(w.goal)}</b><ul class="tasks">${(w.tasks||[]).map((t,ti)=>`<li><label><input type="checkbox" data-id="${wi}.${ti}"> <span>${esc(t)}</span></label></li>`).join('')}</ul></div>`).join(''))+
 sec('Ready-to-send messages',(k.outreach||[]).map(o=>`<div class="msg"><div class="t">${esc(o.label)}${o.subject?' · Subject: '+esc(o.subject):''}</div>${esc(o.message)}<br>${cpy((o.subject?'Subject: '+o.subject+'\n\n':'')+o.message)}</div>`).join(''))+
 sec('Your price sheet',`<div style="overflow-x:auto"><table><thead><tr><th>What</th><th>Price</th><th>Details</th></tr></thead><tbody>${(k.prices||[]).map(p=>`<tr><td>${esc(p.item)}</td><td class="n">${esc(p.price)}</td><td>${esc(p.detail)}</td></tr>`).join('')}</tbody></table></div><p class="soft">${esc(k.priceNote)}</p>`)+
 sec('Your one-page website',`<p>We've written a simple website for your business. Download it, open it in any browser, fill in the [bracketed] details, and put it online for free with Cloudflare Pages, Netlify or Google Sites.</p><div class="msg"><div class="t">${esc(k.site?.headline)}</div>${esc(k.site?.subheadline)}</div>`)+
@@ -64,6 +65,7 @@ $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObject
 $('pr').onclick=()=>window.print();
 $('out').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}};
 document.querySelectorAll('.ks').forEach((s,i)=>setTimeout(()=>s.classList.add('in'),100+i*120));
+wireProgress();wireRem();
 }
 function ask(opts){clearInterval(mt);opts=opts||{};
  $('out').className='card';
@@ -90,6 +92,17 @@ async function go(){
 }
 go();
 }
+
+const PK='shb-prog-'+id,RK='shb-rem-'+id;
+const getP=()=>{try{return JSON.parse(localStorage.getItem('shb-prog-'+id))||{done:[],recent:[]}}catch{return{done:[],recent:[]}}};
+const remOn=()=>{try{return localStorage.getItem('shb-rem-'+id)==='on'}catch{return false}};
+function progTxt(){const all=document.querySelectorAll('.tasks input').length,d=document.querySelectorAll('.tasks input:checked').length;const el=$('progTxt');if(el)el.textContent=all?`${d} of ${all} steps done (${Math.round(d/all*100)}%)`:''}
+function wireProgress(){const p=getP();document.querySelectorAll('.tasks input').forEach(c=>{c.checked=p.done.includes(c.dataset.id);c.onchange=()=>{const q=getP();const t=c.closest('li').innerText.trim();if(c.checked){if(!q.done.includes(c.dataset.id))q.done.push(c.dataset.id);q.recent=[...(q.recent||[]),t].slice(-5)}else{q.done=q.done.filter(x=>x!==c.dataset.id)}try{localStorage.setItem('shb-prog-'+id,JSON.stringify(q))}catch{};progTxt();if(remOn())fetch('/api/remind',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({txn:id,action:'progress',done:q.done,recent:q.recent})}).catch(()=>{})}});progTxt()}
+function remBox(){return `<section class="ks rem" id="remBox"></section>`}
+function drawRem(msg){const b=$('remBox');if(!b)return;if(remOn()){b.innerHTML=`<h2>📬 Daily reminders are on</h2><p>Each morning you'll get one short email with what you've done and your next step. Tick steps off below and the emails keep up.</p>${msg?`<p class="soft">${esc(msg)}</p>`:''}<p><button type="button" class="btn ghost" id="remOff">Turn reminders off</button></p>`;$('remOff').onclick=async()=>{try{await fetch('/api/remind',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({txn:id,action:'off'})})}catch{};try{localStorage.removeItem('shb-rem-'+id)}catch{};drawRem()};return}
+ b.innerHTML=`<h2>📬 Get a daily reminder</h2><p>One short email each morning: what you've done so far and your next step. Free with your kit. Stop any time.</p><form id="remF"><label for="remE" class="soft">The email you paid with</label><br><input id="remE" type="email" required autocomplete="email" style="width:100%;max-width:340px;padding:10px 12px;border-radius:10px;border:1.5px solid #9cc2ab;margin:6px 0 10px;font:inherit"><br><label class="ck"><input type="checkbox" id="remC" required> <span>Email me a daily reminder about my kit. I can stop it with one click.</span></label><p><button class="btn" type="submit">Turn on reminders</button></p><p class="soft" id="remMsg" role="status"></p></form>`;
+ $('remF').onsubmit=async e=>{e.preventDefault();const m=$('remMsg');m.textContent='Turning on…';try{const r=await fetch('/api/remind',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({txn:id,action:'on',consent:$('remC').checked,email:$('remE').value,done:getP().done})});const d=await r.json();if(!r.ok||!d.on){m.textContent=d.error||'That did not work. Please try again.';return}try{localStorage.setItem('shb-rem-'+id,'on')}catch{};drawRem(d.mailed?"We've sent your first email. If you can't see it, check your spam folder.":d.error)}catch{m.textContent='We lost connection. Please try again.'}}}
+function wireRem(){drawRem()}
 </script>
 </body>
 </html>

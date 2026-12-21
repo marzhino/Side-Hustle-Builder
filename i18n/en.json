@@ -155,5 +155,19 @@
   "prev_note": "Your full kit writes all of this for you: the complete website, more messages, a price sheet, launch posts and your 30-day plan.",
   "nav_unsure": "Hustle gallery",
   "unsure_btn": "🤔 I'm not sure what to start",
-  "browse_h": "Or browse ideas:"
+  "browse_h": "Or browse ideas:",
+  "nav_kit": "Find my kit",
+  "listen": "Listen",
+  "settings": "Settings",
+  "sounds": "Sounds",
+  "wf_all": "All",
+  "wf_free": "No money needed",
+  "wf_online": "Online",
+  "wf_local": "Local",
+  "wf_weekend": "Weekends",
+  "w_shuffle": "Shuffle",
+  "w_tip": "Tap a slice to pick it, or spin.",
+  "w_numbers": "See the numbers",
+  "watch_btn": "Watch your plan",
+  "watch_end": "Your first step"
 }

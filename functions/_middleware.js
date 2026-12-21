@@ -28,7 +28,7 @@ export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
   // Security: API calls that change things must come from SHB's own pages (stops other sites using our AI credit), and stay small.
-  if (url.pathname.startsWith('/api/') && request.method !== 'GET' && request.method !== 'HEAD') {
+  if (url.pathname.startsWith('/api/') && request.method !== 'GET' && request.method !== 'HEAD' && !(url.pathname === '/api/remind' && url.searchParams.get('stop'))) {
     const origin = request.headers.get('origin') || '';
     const okOrigin = /^https:\/\/([a-z0-9-]+\.)?side-hustle-builder\.pages\.dev$/.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
     if (!okOrigin) return new Response(JSON.stringify({ error: 'This request must come from the SHB website.' }), { status: 403, headers: { 'content-type': 'application/json' } });

@@ -33,6 +33,7 @@ About me:
 ${history ? `\nMy log of earlier plans from this site (newest first):\n${history}\nUse this to make the plan personal: don't repeat an idea I've already had unless my situation now suits it better, notice what has changed in my numbers, and build on it.\n` : ''}
 How to answer:
 - Keep a straight face: confident, direct, matter-of-fact, no hype words, no hedging in the plan itself. Write it like it's totally doable and here's exactly how.
+- Use EVERY skill and job I listed, not just one: build the business around them and make sure each one shows up in what I sell, how I find customers or how I deliver (if one truly can't help, say in one short phrase how it still adds value). Never ignore something I listed.
 - Pick ONE specific, legal business. If I have no money, every first step must be free and the first sales pay for any costs.
 - My currency is ${cur}. Give every price and figure in ${cur} (symbol ${sym.trim()}), based on real current prices for this kind of thing where I live. Fit the business to my country's market, rules and payment methods.
 - Show the exact sums to reach ${sym}${target}/month and check they fit in ${hours} hours a day. Use honest, typical time per customer or unit for the work described (not best-case), and count only the days your weekly routine actually works. If honest sums don't fit, pick a business, price or model that does fit, keep the plan confident, and put the doubts only in "straightAnswer".
