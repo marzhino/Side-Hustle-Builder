@@ -80,9 +80,12 @@ async function load(email){
  if(d.needEmail){ask({name:d.name,wrong:!!d.wrong});return}
  fail(d.error||'Something went wrong. Please try again.')}catch(e){fail('We lost connection. Please try again; you will not be charged again.')}
 }
-function go(){
+async function go(){
  if(!id){ask();return}
- const saved=store.get()[id];if(saved){render(saved.kit,true);return}
+ const saved=store.get()[id];if(saved){
+  let gone=false;try{const r=await fetch('/api/status',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({txn:id})});const d=await r.json();gone=r.ok&&d.refunded===true}catch{}
+  if(gone){try{const s=store.get();delete s[id];localStorage.setItem(KEY,JSON.stringify(s))}catch{};fail('This order was refunded, so the kit has been removed from this device. If you think this is a mistake, email us with your order number.');return}
+  render(saved.kit,true);return}
  load('');
 }
 go();

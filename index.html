@@ -383,6 +383,7 @@ function applyText(){setTimeout(()=>{splitH1();try{voiceUI();progress();if(IDEA_
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=T(e.dataset.ph)});
  $('engOnly').hidden=lang==='en';
  buildSentence();fillCur();drawLog();hourly();teaser();
+ (async()=>{const ids=Object.keys(kitStore()).slice(0,5);if(!ids.length)return;try{const r=await fetch('/api/status',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({txns:ids})});const d=await r.json();if(r.ok&&d.txns?.length){const s=kitStore();d.txns.forEach(x=>delete s[x]);localStorage.setItem('shb-kits-v1',JSON.stringify(s));drawLog()}}catch{}})();
  $('today').textContent=new Date().toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'});
  if(current){const b=$('plan').querySelector('.stamp');show(current,!!(b&&b.dataset.log),true)}
 }
