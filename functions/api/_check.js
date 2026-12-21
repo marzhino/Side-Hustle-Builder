@@ -21,6 +21,7 @@ export function checkPlan(raw, { target, hours }) {
     days: arr(p.days, 10).map(d => str(d, 300)).filter(Boolean),
     week: str(p.week, 400),
     tools: arr(p.tools, 10).map(t => str(t, 100)).filter(Boolean),
+    paperwork: str(p.paperwork, 600),
     straightAnswer: str(p.straightAnswer, 1200),
     mainPrice: num(p.mainPrice),
     hoursPerUnit: num(p.hoursPerUnit),
