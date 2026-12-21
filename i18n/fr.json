@@ -151,7 +151,7 @@
   "prev_msg_tpl": "Bonjour ! Je viens de lancer {name}. {line} Voulez-vous faire partie de mes premiers clients ?",
   "prev_cta": "Me contacter",
   "prev_note": "Votre kit complet rédige tout pour vous : le site entier, plus de messages, une grille de prix, des posts de lancement et votre plan sur 30 jours.",
-  "nav_unsure": "Je ne sais pas",
+  "nav_unsure": "Galerie d'idées",
   "unsure_btn": "🤔 Je ne sais pas quoi lancer",
   "browse_h": "Ou parcourez des idées :"
 }

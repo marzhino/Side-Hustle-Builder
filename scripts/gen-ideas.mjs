@@ -27,7 +27,7 @@ ${fonts}
 <style>.facts{width:100%;border-collapse:collapse;margin:8px 0 4px}.facts th,.facts td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}.facts td{font-weight:700}.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:0;list-style:none}.rel a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none}.crumb{font-size:14px;opacity:.75}</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="links"><a href="/">Build a plan</a><a href="/ideas/">Ideas</a><a href="/build.html">Find my kit</a><a href="/support.html">Support</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="links"><a href="/">Build a plan</a><a href="/ideas/">Hustle gallery</a><a href="/build.html">Find my kit</a><a href="/support.html">Support</a></nav></div></header>
 <main class="page"><div class="wrap">`;
 const foot = `</div></main>
 <footer class="bottom"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/pricing.html">Pricing</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html">Contact</a> · <a href="/support.html">Support</a></span></div></footer>
@@ -52,7 +52,7 @@ function page(i, idx) {
   const related = [1, 2, 3, 4, 5, 6].map(k => IDEAS[(idx + k * 7) % IDEAS.length]).filter((x, n, a) => x !== i && a.indexOf(x) === n).slice(0, 4);
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: `Start a ${i.name} side hustle`, description: desc, publisher: { '@type': 'Organization', name: 'SHB Side hustle builder' }, mainEntityOfPage: SITE + path };
   return [s, head(title, desc, path) + `
-<p class="crumb"><a href="/ideas/">All side hustle ideas</a></p>
+<p class="crumb"><a href="/ideas/">Hustle gallery</a></p>
 <h1>${esc(i.name)}: a side hustle you can start</h1>
 <div class="card">
 <h2>What you sell</h2>
@@ -97,8 +97,9 @@ for (const [n, i] of IDEAS.entries()) {
   seen.add(s); writeFileSync(`ideas/${s}.html`, html);
 }
 const sorted = [...IDEAS].sort((a, b) => a.name.localeCompare(b.name));
-writeFileSync('ideas/index.html', head(`${IDEAS.length} side hustle ideas with prices, hours and sums | SHB`, `${IDEAS.length} side hustle ideas you can start with little or no money, each with typical UK prices, hours, start-up cost and the sums to £500 or £1,000 a month.`, '/ideas/') + `
-<h1>${IDEAS.length} side hustle ideas</h1>
+writeFileSync('ideas/index.html', head(`Hustle gallery: ${IDEAS.length} side hustle ideas with prices, hours and sums | SHB`, `${IDEAS.length} side hustle ideas you can start with little or no money, each with typical UK prices, hours, start-up cost and the sums to £500 or £1,000 a month.`, '/ideas/') + `
+<h1>Hustle gallery</h1>
+<p class="crumb">${IDEAS.length} side hustle ideas</p>
 <p>Each idea shows what you'd sell, who buys, rough UK prices, the hours it takes and how many sales it needs to make £500 or £1,000 a month. Pick one, then get a free personal plan for it.</p>
 <ul class="rel">${sorted.map(i => `<li><a href="/ideas/${slug(i.name)}.html">${esc(i.name)}</a></li>`).join('')}</ul>
 <p><a class="btn" href="/">Build a free plan</a></p>

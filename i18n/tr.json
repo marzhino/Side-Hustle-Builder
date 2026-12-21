@@ -151,7 +151,7 @@
   "prev_msg_tpl": "Merhaba! {name} işine yeni başladım. {line} İlk müşterilerimden biri olmak ister misin?",
   "prev_cta": "İletişime geç",
   "prev_note": "Tam kitin bunların hepsini senin için yazar: sitenin tamamı, daha fazla mesaj, fiyat listesi, tanıtım paylaşımları ve 30 günlük planın.",
-  "nav_unsure": "Emin değilim",
+  "nav_unsure": "Fikir galerisi",
   "unsure_btn": "🤔 Ne başlatacağımı bilmiyorum",
   "browse_h": "Ya da fikirlere göz at:"
 }

@@ -65,13 +65,22 @@ header,main,section,footer{position:relative;z-index:1}
 .daily .dh{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:4px}.daily b{font-size:19px;display:block}.daily p{margin:4px 0 10px;font-size:15px;color:var(--soft)}
 .useit,.wheelbtn{border:2px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s}
 .useit:hover,.wheelbtn:hover{transform:translateY(-2px)}
-.wheelbtn{align-self:center;font-size:17px;padding:12px 20px;animation:rise .7s .45s both}
+.wheelbtn{align-self:center;font-size:17px;padding:13px 22px;animation:rise .7s .45s both;position:relative;overflow:hidden;border:0!important;color:#160733!important;background:linear-gradient(100deg,#ff6b5b,#ffb36b 45%,#c6ff3d);box-shadow:0 6px 22px rgb(255 120 80/.45),inset 0 -3px 0 rgb(0 0 0/.15)}
+.wheelbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.55) 50%,transparent 70%);transform:translateX(-120%);animation:wshine 3.2s 1.2s ease-in-out infinite}
+@keyframes wshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.wheelbtn:hover{box-shadow:0 10px 30px rgb(255 120 80/.6),inset 0 -3px 0 rgb(0 0 0/.15)}
+@media (prefers-reduced-motion:reduce){.wheelbtn::after{animation:none;display:none}}
 .wdlg{border:0;border-radius:22px;padding:0;background:var(--card,var(--paper,#fff));color:var(--ink,inherit);max-width:min(94vw,440px);width:100%}
 .wdlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 .wbox{padding:22px;text-align:center;position:relative}.wx{position:absolute;top:10px;inset-inline-end:12px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}
 .wwrap{position:relative;width:min(80vw,340px);margin:10px auto 14px}.wpin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:28px;z-index:2;color:var(--stamp,#e6533c);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 #wheel{width:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
-#wheel text{font:700 6.3px system-ui,sans-serif;fill:#fff}
+#wheel text{font:800 6.3px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgb(0 0 0/.35);stroke-width:1.2px}
+#wheel .wbulb0,#wheel .wbulb1{fill:#fffbe0;filter:drop-shadow(0 0 1.5px #fff6a0)}
+#wheel .wbulb0{animation:wbulb 1s steps(1) infinite}#wheel .wbulb1{animation:wbulb 1s .5s steps(1) infinite}
+@keyframes wbulb{50%{fill:#ffb36b}}
+@media (prefers-reduced-motion:reduce){#wheel .wbulb0,#wheel .wbulb1{animation:none}}
+.wwrap{filter:drop-shadow(0 12px 24px rgb(0 0 0/.3))}.wpin{color:#d8a43a!important;font-size:34px!important;top:-12px!important}
 .wspin{margin:4px auto 0}#wRes{margin-top:14px;min-height:20px}#wRes b{display:block;font-size:20px;margin:4px 0}#wRes p{margin:0 0 10px;color:var(--soft)}
 
 .road ol{list-style:none;padding:0;margin:14px 0 4px;position:relative}
@@ -170,7 +179,7 @@ html[data-look=premium] .intro h1{font-weight:500;letter-spacing:-.01em}
 <button type="button" data-look="premium"><i style="background:linear-gradient(135deg,#0a0f1d,#d8b46a)"></i><span data-i="look_premium">Premium</span></button>
 </div>
 <select id="lang" aria-label="Language"></select>
-<a href="/ideas/" class="unsure" data-i="nav_unsure">I'm not sure</a><a href="/build.html">Find my kit</a><a href="/support.html" data-i="nav_support">Support</a><a href="/contact.html" data-i="nav_contact">Contact</a>
+<a href="/ideas/" class="unsure" data-i="nav_unsure">Hustle gallery</a><a href="/build.html">Find my kit</a><a href="/support.html" data-i="nav_support">Support</a><a href="/contact.html" data-i="nav_contact">Contact</a>
 <button class="voicebtn" id="voice" type="button" aria-pressed="true"><span aria-hidden="true" id="voiceIco">🔊</span></button><button class="logbtn" id="openLog" type="button" aria-controls="log"><span data-i="log">Your log</span><b id="logCount">0</b></button></nav></div></header>
 <section class="intro"><div class="wrap">
 <h1 data-i="h1">Fill in the blanks. Get the business.</h1>
@@ -368,7 +377,7 @@ html[data-look=bold] footer.ft,html[data-look=premium] footer.ft{border-top:1px 
 footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer.ft a{color:var(--soft)}
 </style>
-<footer class="ft"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html" data-i="terms">Terms</a> · <a href="/privacy.html" data-i="privacy">Privacy</a> · <a href="/ideas/">Ideas</a> · <a href="/pricing.html">Pricing</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html" data-i="nav_contact">Contact</a> · <a href="/support.html" data-i="nav_support">Support</a></span><span id="engOnly" data-i="english_only" hidden></span></div></footer>
+<footer class="ft"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html" data-i="terms">Terms</a> · <a href="/privacy.html" data-i="privacy">Privacy</a> · <a href="/ideas/" data-i="nav_unsure">Hustle gallery</a> · <a href="/pricing.html">Pricing</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html" data-i="nav_contact">Contact</a> · <a href="/support.html" data-i="nav_support">Support</a></span><span id="engOnly" data-i="english_only" hidden></span></div></footer>
 <button id="helpBtn" type="button" aria-controls="help" aria-expanded="false" data-i="help">Help</button>
 <section id="help" aria-label="Help" aria-hidden="true">
 <div class="hh"><h2 data-i="help_title">Ask for help</h2><button class="x" id="closeHelp" type="button" aria-label="Close">×</button></div>
@@ -691,13 +700,15 @@ async function loadIdeas(){loadIdeas._l=lang;try{const d=await (await fetch('/ap
  let n=$('dNote');if(!n){n=document.createElement('p');n.id='dNote';n.className='enote';$('dLine').after(n)}n.textContent=(lang!=='en'&&loadIdeas._tr===false)?T('en_fallback'):'';drawWheel()}
 function useIdea(it){if(!it)return;$('skills').value=T('idea_prefix',{name:it.name});$('skills').dispatchEvent(new Event('input',{bubbles:true}));try{$('wheelDlg').close()}catch{};$('f').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>$('money').focus(),reduce?0:500)}
 $('dUse').onclick=()=>useIdea(IDEA_LIST[0]);
-const WCOL=['#e6533c','#14231b','#7b2ff7','#d8a43a','#1f7a5a','#c2185b','#2f6fd8','#ff8a3d'];
+const WCOL=['#ff4f6d','#ff9f1c','#ffd23f','#3ddc97','#00b4d8','#4361ee','#9b5de5','#f15bb5'];
 function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
-function drawWheel(){const w=$('wheel');if(!w)return;const list=IDEA_LIST.length?IDEA_LIST:[];const n=list.length||8;let h='';
+function drawWheel(){const w=$('wheel');if(!w)return;const list=IDEA_LIST.length?IDEA_LIST:[];const n=list.length||8;let h='<defs><radialGradient id="wsh"><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".22"/></radialGradient><radialGradient id="whub" cx="35%" cy="30%"><stop offset="0" stop-color="#fff8c4"/><stop offset="1" stop-color="#d8a43a"/></radialGradient></defs>';
  for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,r=100;const x0=Math.cos(a0)*r,y0=Math.sin(a0)*r,x1=Math.cos(a1)*r,y1=Math.sin(a1)*r;
-  h+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="1.5"/>`;
+  h+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="1.2"/>`;
   const mid=(a0+a1)/2,deg=mid*180/Math.PI,flip=Math.cos(mid)<0;h+=flip?`<text transform="rotate(${(deg+180).toFixed(1)}) translate(-18 2.5)" text-anchor="end">${esc(short(list[i]?.name||'',24))}</text>`:`<text transform="rotate(${deg.toFixed(1)}) translate(18 2.5)">${esc(short(list[i]?.name||'',24))}</text>`}
- h+='<circle r="12" fill="#fff" stroke="#14231b" stroke-width="2"/>';w.innerHTML=h}
+ h+='<circle r="100" fill="url(#wsh)"/><circle r="104" fill="none" stroke="#d8a43a" stroke-width="8"/><circle r="104" fill="none" stroke="#fff3b0" stroke-width="1.2" opacity=".7"/>';
+ for(let i=0;i<24;i++){const a=i/24*2*Math.PI;h+=`<circle class="wbulb${i%2}" cx="${(Math.cos(a)*104).toFixed(2)}" cy="${(Math.sin(a)*104).toFixed(2)}" r="2.4"/>`}
+ h+='<circle r="15" fill="url(#whub)" stroke="#fff" stroke-width="2.5"/><text text-anchor="middle" y="2.6" style="font:900 7px system-ui;fill:#5a3a00">SPIN</text>';w.innerHTML=h}
 let wRot=0,spinning=false;
 $('wheelOpen').onclick=()=>{$('wRes').innerHTML='';const d=$('wheelDlg');if(d.showModal)d.showModal();else d.setAttribute('open','')};
 $('wheelClose').onclick=()=>{try{$('wheelDlg').close()}catch{$('wheelDlg').removeAttribute('open')}};
