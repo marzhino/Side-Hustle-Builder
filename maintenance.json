@@ -1,1 +1,7 @@
-{"on": false}
+{
+ "on": true,
+ "progress": 40,
+ "eta": "about 30 minutes",
+ "note": "Adding discount codes to checkout",
+ "until": "2026-12-21T02:43:18Z"
+}
