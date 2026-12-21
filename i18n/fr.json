@@ -167,5 +167,12 @@
   "w_tip": "Touchez une part pour la choisir, ou tournez.",
   "w_numbers": "Voir les chiffres",
   "watch_btn": "Voir votre plan",
-  "watch_end": "Votre première étape"
+  "watch_end": "Votre première étape",
+  "coach_h": "Coach hebdo : continuez après le premier jour",
+  "coach_p": "12,99 £ par mois. Les 7 premiers jours sont gratuits. Annulez quand vous voulez.",
+  "coach_i1": "Un nouveau plan chaque semaine, selon ce que vous avez fait",
+  "coach_i2": "Un bilan chaque mois",
+  "coach_i3": "De l'aide quand vous bloquez, depuis votre page coach",
+  "coach_agree": "J'accepte 12,99 £ par mois après la semaine gratuite, jusqu'à résiliation. Voir les",
+  "coach_btn": "Essayer 7 jours gratuits"
 }

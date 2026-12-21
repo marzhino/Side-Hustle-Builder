@@ -172,6 +172,7 @@ a.brand{color:inherit;text-decoration:none}
 .wpdots{display:flex;gap:6px}.wpdots i{width:26px;height:5px;border-radius:9px;background:rgb(255 255 255/.25)}.wpdots i.done{background:#c6ff3d}.wpdots i.on{background:#ffb36b}
 .wpctl{display:flex;gap:10px}.wpctl button{width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;font-size:20px}
 @media (prefers-reduced-motion:reduce){.wpbg i,.wpcard,.wpcard li{animation:none!important}}
+.coach{border:2.5px solid #1d6b4a;border-radius:18px;padding:18px 18px 10px}.coachlist{margin:8px 0 12px;padding-left:20px}.coachlist li{margin:4px 0}.coachbtn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;background:#1d6b4a;color:#fff;cursor:pointer}.coachbtn:disabled{opacity:.5;cursor:not-allowed}.coacherr{color:#b3261e}
 </style>
 </head>
 <body>
@@ -571,6 +572,7 @@ function show(p,fromLog,quiet){
  ${p.paperwork?`<div class="sec"><h3>${esc(T('h_paper'))}</h3><p>${esc(p.paperwork)}</p></div>`:''}
  <div class="sec straight"><h3>${esc(T('h_straight'))}</h3><p>${esc(p.straightAnswer)}</p><p class="enote">${esc(T('legal_note'))}</p></div>
  ${buyHTML()}
+ ${coachHTML()}
  <div class="sec"><div class="acts"><button type="button" id="share">📸 ${esc(T('share'))}</button><button type="button" id="copy">${esc(T('copy'))}</button><button type="button" id="ask">${esc(T('ask_plan'))}</button><button type="button" id="again">${esc(T('again'))}</button></div></div>
  </article>`;
  const reveal=()=>{
@@ -588,7 +590,7 @@ function wire(p){
  $('ask').onclick=()=>help(true);
  const rb=$('retryPlan');if(rb)rb.onclick=()=>{$('f').requestSubmit?$('f').requestSubmit():$('go').click()};
  quest(p);road(p);$('share').onclick=()=>shareCard(p);
- wireBuy(p);
+ wireBuy(p);wireCoach(p);
  $('again').onclick=()=>{$('f').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('money').focus(),400)};
 }
 
@@ -663,6 +665,18 @@ function buyHTML(){
  <button class="buybtn" id="buyGo" type="button" disabled>${esc(T('buy_btn',{price:gbpP(price.now)}))}</button>
  <p class="buyerr" id="buyErr" role="alert"></p></div>`;
 }
+function coachHTML(){
+ if(!price||!price.enabled)return '<div id="coachBox" hidden></div>';
+ return `<div class="sec coach" id="coachBox"><h3>📅 ${esc(T('coach_h'))}</h3><p>${esc(T('coach_p'))}</p>
+ <ul class="coachlist"><li>${esc(T('coach_i1'))}</li><li>${esc(T('coach_i2'))}</li><li>${esc(T('coach_i3'))}</li></ul>
+ <label class="ck"><input type="checkbox" id="cAgree"><span>${esc(T('coach_agree'))} <a href="/terms.html#coach" target="_blank">${esc(T('terms_word'))}</a></span></label>
+ <button class="coachbtn" id="cGo" type="button" disabled>${esc(T('coach_btn'))}</button><p class="buyerr coacherr" id="cErr" role="alert"></p></div>`}
+function wireCoach(p){
+ const a=$('cAgree'),g=$('cGo');if(!a||!g)return;a.onchange=()=>{g.disabled=!a.checked};
+ g.onclick=async()=>{if(!a.checked)return;g.disabled=true;g.textContent=T('opening');const last=store.get()[0];
+  try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({consent:true,lang,input:last?last.input:{},planName:p.name,planLine:p.oneLiner})});
+   const d=await r.json().catch(()=>({}));if(!r.ok||!d.url)throw new Error(d.error||T('checkout_err'));location.href=d.url}
+  catch(e){$('cErr').textContent=e.message;g.disabled=false;g.textContent=T('coach_btn')}}}
 function wireBuy(p){
  const a=$('agree'),g=$('buyGo');if(!a||!g)return;
  a.onchange=()=>{g.disabled=!a.checked};
@@ -679,7 +693,7 @@ function wireBuy(p){
 {let saved=null;try{saved=localStorage.getItem('shb-cur')}catch{};const reg=(navigator.language||'').split('-')[1]?.toUpperCase();cur=CODES.includes(saved)?saved:(REG[reg]||(reg?'USD':'GBP'))}
 let startLang='en';try{startLang=localStorage.getItem('shb-lang')||''}catch{};
 if(!startLang){const n=(navigator.language||'en').slice(0,2).toLowerCase();startLang=LANGS.some(x=>x[0]===n)?n:'en'}
-fetch('/api/price').then(r=>r.json()).then(d=>{price=d;teaser();const b=$('buyBox');if(b&&current){b.outerHTML=buyHTML();wireBuy(current);b.classList&&0}const nb=$('buyBox');if(nb)nb.classList.add('in')}).catch(()=>{});
+fetch('/api/price').then(r=>r.json()).then(d=>{price=d;teaser();const b=$('buyBox');if(b&&current){b.outerHTML=buyHTML();wireBuy(current);b.classList&&0}const cb=$('coachBox');if(cb&&current){cb.outerHTML=coachHTML();wireCoach(current)}const nb=$('buyBox');if(nb)nb.classList.add('in')}).catch(()=>{});
 
 // ---- alive: letters, floating icons, ripples, voice hello ----
 function splitH1(){const h=document.querySelector('.intro h1');if(!h||reduce)return;const t=h.textContent;let i=0;

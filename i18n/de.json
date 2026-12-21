@@ -167,5 +167,12 @@
   "w_tip": "Tippe ein Feld an oder dreh das Rad.",
   "w_numbers": "Zahlen ansehen",
   "watch_btn": "Plan ansehen",
-  "watch_end": "Dein erster Schritt"
+  "watch_end": "Dein erster Schritt",
+  "coach_h": "Wochen-Coach: dranbleiben nach Tag eins",
+  "coach_p": "12,99 £ im Monat. Die ersten 7 Tage sind gratis. Jederzeit kündbar.",
+  "coach_i1": "Jede Woche ein neuer Plan, passend zu dem, was du geschafft hast",
+  "coach_i2": "Ein monatlicher Rückblick",
+  "coach_i3": "Hilfe, wenn du feststeckst, auf deiner Coach-Seite",
+  "coach_agree": "Ich stimme 12,99 £ pro Monat nach der Gratiswoche zu, bis ich kündige. Siehe",
+  "coach_btn": "7 Tage gratis testen"
 }

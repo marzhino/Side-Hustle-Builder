@@ -167,5 +167,12 @@
   "w_tip": "Seçmek için bir dilime dokun ya da çevir.",
   "w_numbers": "Rakamları gör",
   "watch_btn": "Planını izle",
-  "watch_end": "İlk adımın"
+  "watch_end": "İlk adımın",
+  "coach_h": "Haftalık koç: ilk günden sonra da devam et",
+  "coach_p": "Aylık 12,99 £. İlk 7 gün ücretsiz. İstediğin zaman iptal et.",
+  "coach_i1": "Geçen hafta yaptıklarına göre her hafta yeni bir plan",
+  "coach_i2": "Aylık durum değerlendirmesi",
+  "coach_i3": "Takıldığında koç sayfandan yardım",
+  "coach_agree": "Ücretsiz haftadan sonra iptal edene kadar aylık 12,99 £ ödemeyi kabul ediyorum. Bkz.",
+  "coach_btn": "7 gün ücretsiz dene"
 }

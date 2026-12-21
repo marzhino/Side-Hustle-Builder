@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Weekly Coach · SHB Side hustle builder</title>
+<meta name="description" content="Your SHB Weekly Coach.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Caveat:wght@700&family=Sora:wght@400;600;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src="/listen.js" defer></script>
+<script>try{const l=localStorage.getItem('shb-look');if(l)document.documentElement.dataset.look=l}catch{}</script>
+<meta name="robots" content="noindex">
+<style>
+.status{border-left:6px solid var(--stamp);padding:6px 0 6px 14px;margin:14px 0}
+.tasks{list-style:none;padding-left:0}.tasks li{margin:8px 0}.tasks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tasks input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#1d6b4a}.tasks input:checked+span{text-decoration:line-through;opacity:.6}
+.past{border-top:1px solid var(--line);padding:12px 0}.past summary{cursor:pointer;font-weight:700}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:#1d6b4a;width:0;transition:width .4s}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Side hustle builder</a><nav class="links"><a href="/">Build a plan</a><a href="/build.html">Find my kit</a><a href="/support.html">Support</a></nav></div></header>
+<main class="page"><div class="wrap"><div id="out" class="card" aria-live="polite"><h1 style="font-size:30px">Opening your Weekly Coach…</h1></div></div></main>
+<footer class="bottom"><div class="wrap"><span>SHB · Side hustle builder</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/pricing.html">Pricing</a> · <a href="/refunds.html">Refunds</a> · <a href="/contact.html">Contact</a> · <a href="/support.html">Support</a></span></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=new URLSearchParams(location.search);
+const day=s=>s?new Date(s).toLocaleDateString(undefined,{day:'numeric',month:'long'}):'';
+const post=async b=>{const r=await fetch('/api/coach',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));return {ok:r.ok,status:r.status,d}};
+const save=(sub,k)=>{try{localStorage.setItem('shb-coach',JSON.stringify({sub,k}))}catch{}};
+const saved=()=>{try{return JSON.parse(localStorage.getItem('shb-coach'))||{}}catch{return {}}};
+function fail(msg){$('out').innerHTML=`<h1 style="font-size:28px">We couldn't open your coach</h1><p>${esc(msg)}</p><p>Use the button in your latest Weekly Coach email, or <a href="/contact.html">contact us</a> with your order number.</p>`}
+async function start(){
+ let sub=q.get('sub'),k=q.get('k');const txn=q.get('txn');
+ if(txn&&!sub){for(let i=0;i<8;i++){const r=await post({action:'start',txn});if(r.ok){sub=r.d.sub;k=r.d.k;break}if(!r.d.wait){return fail(r.d.error||'Something went wrong.')}$('out').innerHTML='<h1 style="font-size:28px">Setting up your coach…</h1><p>This takes a few seconds after paying.</p>';await new Promise(s=>setTimeout(s,3000))}
+  if(!sub)return fail('Your payment is still going through. Refresh this page in a minute.')}
+ if(!sub){({sub,k}=saved())}
+ if(!sub||!k)return fail('This page needs the link from your Weekly Coach email.');
+ save(sub,k);history.replaceState(null,'','/coach.html?sub='+encodeURIComponent(sub)+'&k='+encodeURIComponent(k));
+ const r=await post({action:'get',sub,k});if(!r.ok)return fail(r.d.error||'Something went wrong.');draw(r.d,sub,k)}
+function draw(d,sub,k){
+ const w=d.weeks[d.weeks.length-1],idx=d.weeks.length-1;
+ let st='';
+ if(d.status==='trialing')st=`Your free week is running. Your first payment of £12.99 is on ${day(d.trialEnds||d.nextBill)}, unless you cancel before then.`;
+ else if(d.status==='active')st=d.cancelAt?`Cancelled. Your coach stays on until ${day(d.cancelAt)}.`:`Active. Next payment of £12.99 on ${day(d.nextBill)}.`;
+ else if(d.status==='past_due')st='Your last payment didn\'t go through. Update your card to keep your weekly plans coming.';
+ else st='This subscription has ended. Your past plans are below.';
+ if(d.trialEnds&&d.cancelAt)st=`Cancelled. You won't be charged. Your coach stays on until ${day(d.cancelAt)}.`;
+ $('out').innerHTML=`<p class="soft" style="margin:0">SHB Weekly Coach</p><h1 style="font-size:clamp(28px,5vw,40px);margin:.2em 0">${esc(d.plan.name||'Your business')}</h1><p>${esc(d.plan.line||'')}</p>
+ <p class="status">${esc(st)}</p>
+ ${w?`<section><h2>Week ${esc(w.n)}: ${esc(w.focus)}</h2><div class="bar"><i id="barI"></i></div><p class="soft" id="prog"></p>
+ <ul class="tasks">${w.tasks.map((t,i)=>`<li><label><input type="checkbox" data-id="${idx}.${i}"${d.done.includes(idx+'.'+i)?' checked':''}> <span>${esc(t)}</span></label></li>`).join('')}</ul>
+ ${w.tip?`<p><b>Tip:</b> ${esc(w.tip)}</p>`:''}${w.check?`<p><b>At the end of the week, ask yourself:</b> ${esc(w.check)}</p>`:''}
+ <p class="soft">Tick steps off as you go. Next week's plan builds on what you did, and arrives by email.</p></section>`:''}
+ ${d.weeks.length>1?`<h2>Earlier weeks</h2>${d.weeks.slice(0,-1).reverse().map(x=>`<details class="past"><summary>Week ${esc(x.n)}: ${esc(x.focus)}</summary><ul>${x.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}`:''}
+ <h2>Stuck?</h2><p>Ask the help box on the <a href="/">home page</a> anything about your business, or <a href="/support.html">get support</a>.</p>
+ <div class="acts">${/^https:\/\//.test(d.updateUrl||"")?`<a class="btn ghost" href="${esc(d.updateUrl)}" rel="noopener">Update my card</a>`:''}${/^https:\/\//.test(d.cancelUrl||"")&&!d.cancelAt?`<a class="btn ghost" href="${esc(d.cancelUrl)}" rel="noopener">Cancel my subscription</a>`:''}</div>`;
+ const boxes=[...document.querySelectorAll('.tasks input')];
+ const prog=()=>{const n=boxes.filter(b=>b.checked).length;if($('prog'))$('prog').textContent=`${n} of ${boxes.length} steps done this week`;if($('barI'))$('barI').style.width=(boxes.length?n/boxes.length*100:0)+'%'};
+ boxes.forEach(b=>b.onchange=()=>{prog();post({action:'progress',sub,k,done:boxes.filter(x=>x.checked).map(x=>x.dataset.id)})});prog()}
+start().catch(()=>fail('We lost connection. Refresh to try again.'));
+</script>
+</body>
+</html>

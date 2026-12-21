@@ -11,3 +11,7 @@ jobs:
         run: |
           curl -sS -X POST "https://side-hustle-builder.pages.dev/api/remind-run" \
             -H "Origin: https://side-hustle-builder.pages.dev" -H "content-type: application/json" -d '{}'
+      - name: Send this week's Weekly Coach plans
+        run: |
+          curl -sS -X POST "https://side-hustle-builder.pages.dev/api/coach-run" \
+            -H "Origin: https://side-hustle-builder.pages.dev" -H "content-type: application/json" -d '{}'

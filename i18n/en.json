@@ -169,5 +169,12 @@
   "w_tip": "Tap a slice to pick it, or spin.",
   "w_numbers": "See the numbers",
   "watch_btn": "Watch your plan",
-  "watch_end": "Your first step"
+  "watch_end": "Your first step",
+  "coach_h": "Weekly Coach: keep going after day one",
+  "coach_p": "£12.99 a month. Your first 7 days are free. Cancel any time.",
+  "coach_i1": "A fresh plan every week, built on what you ticked off last week",
+  "coach_i2": "A monthly check-in on how you're doing",
+  "coach_i3": "Help when you're stuck, from your coach page",
+  "coach_agree": "I agree to £12.99 a month after the free week, until I cancel. See the",
+  "coach_btn": "Try 7 days free"
 }

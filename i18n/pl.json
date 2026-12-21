@@ -167,5 +167,12 @@
   "w_tip": "Dotknij pola, aby je wybrać, albo zakręć.",
   "w_numbers": "Zobacz liczby",
   "watch_btn": "Obejrzyj swój plan",
-  "watch_end": "Twój pierwszy krok"
+  "watch_end": "Twój pierwszy krok",
+  "coach_h": "Cotygodniowy coach: działaj dalej po pierwszym dniu",
+  "coach_p": "12,99 £ miesięcznie. Pierwsze 7 dni za darmo. Anuluj w każdej chwili.",
+  "coach_i1": "Nowy plan co tydzień, oparty na tym, co zrobiłeś",
+  "coach_i2": "Comiesięczne podsumowanie postępów",
+  "coach_i3": "Pomoc, gdy utkniesz, na stronie coacha",
+  "coach_agree": "Zgadzam się na 12,99 £ miesięcznie po darmowym tygodniu, do anulowania. Zobacz",
+  "coach_btn": "Wypróbuj 7 dni za darmo"
 }

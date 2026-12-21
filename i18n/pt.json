@@ -167,5 +167,12 @@
   "w_tip": "Toca numa fatia para a escolher, ou gira.",
   "w_numbers": "Ver os números",
   "watch_btn": "Ver o teu plano",
-  "watch_end": "O teu primeiro passo"
+  "watch_end": "O teu primeiro passo",
+  "coach_h": "Coach semanal: continua depois do primeiro dia",
+  "coach_p": "12,99 £ por mês. Os primeiros 7 dias são grátis. Cancela quando quiseres.",
+  "coach_i1": "Um plano novo todas as semanas, com base no que fizeste",
+  "coach_i2": "Um ponto de situação mensal",
+  "coach_i3": "Ajuda quando ficares preso, na tua página de coach",
+  "coach_agree": "Aceito 12,99 £ por mês após a semana grátis, até cancelar. Ver os",
+  "coach_btn": "Experimenta 7 dias grátis"
 }
