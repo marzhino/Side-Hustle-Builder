@@ -150,5 +150,8 @@
   "prev_msg": "Jedna z Twoich gotowych wiadomości",
   "prev_msg_tpl": "Cześć! Właśnie zaczynam {name}. {line} Chcesz być jednym z moich pierwszych klientów?",
   "prev_cta": "Skontaktuj się",
-  "prev_note": "Pełny zestaw napisze to wszystko za Ciebie: całą stronę, więcej wiadomości, cennik, posty na start i Twój plan na 30 dni."
+  "prev_note": "Pełny zestaw napisze to wszystko za Ciebie: całą stronę, więcej wiadomości, cennik, posty na start i Twój plan na 30 dni.",
+  "nav_unsure": "Nie jestem pewien",
+  "unsure_btn": "🤔 Nie wiem, od czego zacząć",
+  "browse_h": "Albo przejrzyj pomysły:"
 }

@@ -150,5 +150,8 @@
   "prev_msg": "Youn nan mesaj ou yo ki pare pou voye",
   "prev_msg_tpl": "Bonjou! Mwen fèk kòmanse {name}. {line} Èske ou ta renmen youn nan premye kliyan mwen yo?",
   "prev_cta": "Kontakte m",
-  "prev_note": "Kit konplè ou a ekri tout sa pou ou: tout sit la, plis mesaj, yon lis pri, pòs pou lansman ak plan 30 jou ou."
+  "prev_note": "Kit konplè ou a ekri tout sa pou ou: tout sit la, plis mesaj, yon lis pri, pòs pou lansman ak plan 30 jou ou.",
+  "nav_unsure": "Mwen pa sèten",
+  "unsure_btn": "🤔 Mwen pa konnen kisa pou m kòmanse",
+  "browse_h": "Oswa gade lide yo:"
 }

@@ -150,5 +150,8 @@
   "prev_msg": "Moja ya ujumbe wako ulio tayari kutumwa",
   "prev_msg_tpl": "Habari! Nimeanza {name}. {line} Ungependa kuwa mmoja wa wateja wangu wa kwanza?",
   "prev_cta": "Wasiliana",
-  "prev_note": "Kifurushi kamili kinakuandikia yote haya: tovuti nzima, ujumbe zaidi, orodha ya bei, machapisho ya uzinduzi na mpango wako wa siku 30."
+  "prev_note": "Kifurushi kamili kinakuandikia yote haya: tovuti nzima, ujumbe zaidi, orodha ya bei, machapisho ya uzinduzi na mpango wako wa siku 30.",
+  "nav_unsure": "Sina uhakika",
+  "unsure_btn": "🤔 Sijui nianze nini",
+  "browse_h": "Au angalia mawazo:"
 }

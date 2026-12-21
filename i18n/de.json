@@ -150,5 +150,8 @@
   "prev_msg": "Eine deiner fertigen Nachrichten",
   "prev_msg_tpl": "Hallo! Ich habe gerade {name} gestartet. {line} Möchtest du einer meiner ersten Kunden sein?",
   "prev_cta": "Kontakt aufnehmen",
-  "prev_note": "Dein komplettes Kit schreibt all das für dich: die ganze Website, weitere Nachrichten, eine Preisliste, Launch-Posts und deinen 30-Tage-Plan."
+  "prev_note": "Dein komplettes Kit schreibt all das für dich: die ganze Website, weitere Nachrichten, eine Preisliste, Launch-Posts und deinen 30-Tage-Plan.",
+  "nav_unsure": "Ich weiß nicht",
+  "unsure_btn": "🤔 Ich weiß nicht, womit ich anfangen soll",
+  "browse_h": "Oder Ideen ansehen:"
 }

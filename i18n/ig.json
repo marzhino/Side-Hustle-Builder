@@ -150,5 +150,8 @@
   "prev_msg": "Otu n'ime ozi gị dị njikere iziga",
   "prev_msg_tpl": "Ndewo! Amalitere m {name}. {line} Ị ga-achọ ịbụ otu n'ime ndị ahịa m mbụ?",
   "prev_cta": "Kpọtụrụ m",
-  "prev_note": "Kit gị zuru ezu na-edere gị ihe ndị a niile: weebụsaịtị zuru ezu, ozi ndị ọzọ, ndepụta ọnụ ahịa, posts mmalite na atụmatụ ụbọchị 30 gị."
+  "prev_note": "Kit gị zuru ezu na-edere gị ihe ndị a niile: weebụsaịtị zuru ezu, ozi ndị ọzọ, ndepụta ọnụ ahịa, posts mmalite na atụmatụ ụbọchị 30 gị.",
+  "nav_unsure": "Ejighị m n'aka",
+  "unsure_btn": "🤔 Amaghị m ihe m ga-amalite",
+  "browse_h": "Ma ọ bụ lelee echiche:"
 }
