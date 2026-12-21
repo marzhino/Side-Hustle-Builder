@@ -140,5 +140,9 @@
 "err_rate": "Has pedido muchos planes en poco tiempo. Espera unos minutos y vuelve a intentarlo.",
 "bov_h": "Creando tu plan",
 "bov_note": "Suele tardar de 20 a 40 segundos.",
-"legal_note": "SHB no garantiza ningún ingreso. Este plan no es asesoramiento financiero, legal ni fiscal."
+"legal_note": "SHB no garantiza ningún ingreso. Este plan no es asesoramiento financiero, legal ni fiscal.",
+  "buy_i6": "Dónde encontrar tus primeros 10 clientes",
+  "buy_i7": "Herramientas gratis para llevarlo, y las normas y trámites que debes revisar",
+  "buy_i8": "Una respuesta sincera sobre qué esperar",
+  "buy_how": "Aparece en pantalla un minuto después de pagar. Guarda tu número de pedido: con él y tu email puedes abrir tu kit en cualquier dispositivo. Garantía de devolución de 30 días."
 }

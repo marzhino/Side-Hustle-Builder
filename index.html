@@ -566,13 +566,14 @@ $('hf').addEventListener('submit',e=>{e.preventDefault();const q=$('hq').value.t
 let price=null;
 const gbpP=p=>{try{return new Intl.NumberFormat(lang,{style:'currency',currency:'GBP'}).format(p/100)}catch{return '£'+(p/100).toFixed(2)}};
 function teaser(){const t=$('teaser');if(!t)return;if(!price||current){t.hidden=true;return}t.hidden=false;
- t.innerHTML=`<div><h3>${esc(T(price.enabled?'buy_h':'buy_soon_h'))}</h3><ul>${[1,2,3,4,5].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul></div><div class="tp">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}</div>`}
+ t.innerHTML=`<div><h3>${esc(T(price.enabled?'buy_h':'buy_soon_h'))}</h3><ul>${[1,2,3,4,5,6,7,8].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul></div><div class="tp">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}</div>`}
 function buyHTML(){
  if(!price||!price.enabled)return `<div class="sec buy" id="buyBox"><h3>${esc(T('buy_soon_h'))}</h3><p>${esc(T('buy_soon_p'))}</p></div>`;
  const terms=`<a href="/terms.html" target="_blank">${esc(T('terms_word'))}</a>`;
  return `<div class="sec buy" id="buyBox"><h3>${esc(T('buy_h'))}</h3>
  <p>${esc(T('buy_p'))}</p>
- <ul>${[1,2,3,4,5].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul>
+ <ul>${[1,2,3,4,5,6,7,8].map(n=>`<li>${esc(T('buy_i'+n))}</li>`).join('')}</ul>
+ <p class="soft" style="font-size:15px">${esc(T('buy_how'))}</p>
  <div class="pr">${price.salePercent?`<s>${gbpP(price.full)}</s>`:''}${gbpP(price.now)}${price.salePercent?`<span class="salet">${esc(price.saleLabel)} ${price.salePercent}% ${esc(T('off'))}</span>`:''}</div>
  <p style="font-size:14px;opacity:.85">${esc(T('oneoff'))}${price.test?' '+esc(T('test_mode')):''}</p>
  <label class="ck"><input type="checkbox" id="agree"><span>${esc(T('agree',{terms:'\u0001',refunds:'\u0002'})).replace('\u0001',terms).replace('\u0002',`<a href="/refunds.html" target="_blank">${esc(T('refunds_word'))}</a>`)}</span></label>

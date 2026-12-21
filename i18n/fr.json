@@ -140,5 +140,9 @@
 "err_rate": "Tu as demandé beaucoup de plans en peu de temps. Attends quelques minutes et réessaie.",
 "bov_h": "Création de ton plan",
 "bov_note": "Cela prend en général 20 à 40 secondes.",
-"legal_note": "SHB ne garantit aucun revenu. Ce plan n'est pas un conseil financier, juridique ou fiscal."
+"legal_note": "SHB ne garantit aucun revenu. Ce plan n'est pas un conseil financier, juridique ou fiscal.",
+  "buy_i6": "Où trouver vos 10 premiers clients",
+  "buy_i7": "Des outils gratuits pour le gérer, et les règles et démarches à vérifier",
+  "buy_i8": "Une réponse honnête sur ce qui vous attend",
+  "buy_how": "Affiché à l'écran environ une minute après le paiement. Gardez votre numéro de commande : avec lui et votre e-mail, vous rouvrez votre kit sur n'importe quel appareil. Satisfait ou remboursé 30 jours."
 }

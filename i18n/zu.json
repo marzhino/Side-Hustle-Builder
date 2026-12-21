@@ -140,5 +140,9 @@
 "err_rate": "Ucele izinhlelo eziningi ngesikhathi esifushane. Linda imizuzu embalwa uzame futhi.",
 "bov_h": "Sakha uhlelo lwakho",
 "bov_note": "Ngokuvamile kuthatha imizuzwana engu-20 kuya ku-40.",
-"legal_note": "I-SHB ayiqinisekisi noma iyiphi imali engenayo. Lolu hlelo aluyona iseluleko sezezimali, somthetho noma sentela."
+"legal_note": "I-SHB ayiqinisekisi noma iyiphi imali engenayo. Lolu hlelo aluyona iseluleko sezezimali, somthetho noma sentela.",
+  "buy_i6": "Lapho uzothola khona amakhasimende akho okuqala ayi-10",
+  "buy_i7": "Amathuluzi amahhala okuyiqhuba, kanye nemithetho namaphepha okufanele uwahlole",
+  "buy_i8": "Impendulo eqotho ngalokho okufanele ukulindele",
+  "buy_how": "Kuvela esikrinini cishe ngemuva komzuzu owodwa ukhokhile. Gcina inombolo ye-oda yakho: ngayo kanye ne-imeyili yakho ungavula ikhithi yakho kunoma iyiphi idivayisi. Isiqinisekiso sokubuyiselwa imali sezinsuku ezingama-30."
 }

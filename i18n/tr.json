@@ -140,5 +140,9 @@
 "err_rate": "Kısa sürede çok plan istedin. Birkaç dakika bekleyip tekrar dene.",
 "bov_h": "Planın hazırlanıyor",
 "bov_note": "Genellikle 20 ila 40 saniye sürer.",
-"legal_note": "SHB herhangi bir gelir garanti etmez. Bu plan finansal, hukuki veya vergi tavsiyesi değildir."
+"legal_note": "SHB herhangi bir gelir garanti etmez. Bu plan finansal, hukuki veya vergi tavsiyesi değildir.",
+  "buy_i6": "İlk 10 müşterini nerede bulacağın",
+  "buy_i7": "İşi yürütmek için ücretsiz araçlar, ayrıca kontrol edilecek kurallar ve evraklar",
+  "buy_i8": "Ne bekleyeceğine dair dürüst bir cevap",
+  "buy_how": "Ödemeden yaklaşık bir dakika sonra ekranda görünür. Sipariş numaranı sakla: onunla ve e-postanla kitini her cihazda açabilirsin. 30 gün para iade garantisi."
 }

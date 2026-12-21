@@ -140,5 +140,9 @@
 "err_rate": "Umeomba mipango mingi kwa muda mfupi. Subiri dakika chache ujaribu tena.",
 "bov_h": "Tunajenga mpango wako",
 "bov_note": "Kwa kawaida huchukua sekunde 20 hadi 40.",
-"legal_note": "SHB haihakikishi mapato yoyote. Mpango huu si ushauri wa kifedha, kisheria au wa kodi."
+"legal_note": "SHB haihakikishi mapato yoyote. Mpango huu si ushauri wa kifedha, kisheria au wa kodi.",
+  "buy_i6": "Mahali pa kupata wateja wako 10 wa kwanza",
+  "buy_i7": "Zana za bure za kuendesha biashara, pamoja na sheria na makaratasi ya kukagua",
+  "buy_i8": "Jibu la ukweli kuhusu unachotarajia",
+  "buy_how": "Inaonekana kwenye skrini takriban dakika moja baada ya kulipa. Hifadhi namba ya oda yako: kwa hiyo na barua pepe yako unaweza kufungua kifurushi chako kwenye kifaa chochote. Dhamana ya kurudishiwa pesa ndani ya siku 30."
 }

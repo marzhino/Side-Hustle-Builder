@@ -140,5 +140,9 @@
 "err_rate": "W krótkim czasie poprosiłeś o wiele planów. Odczekaj kilka minut i spróbuj ponownie.",
 "bov_h": "Tworzymy twój plan",
 "bov_note": "Zwykle trwa to od 20 do 40 sekund.",
-"legal_note": "SHB nie gwarantuje żadnych dochodów. Ten plan nie jest poradą finansową, prawną ani podatkową."
+"legal_note": "SHB nie gwarantuje żadnych dochodów. Ten plan nie jest poradą finansową, prawną ani podatkową.",
+  "buy_i6": "Gdzie znaleźć pierwszych 10 klientów",
+  "buy_i7": "Darmowe narzędzia do prowadzenia oraz przepisy i formalności do sprawdzenia",
+  "buy_i8": "Szczera odpowiedź, czego się spodziewać",
+  "buy_how": "Pojawia się na ekranie około minuty po płatności. Zachowaj numer zamówienia: z nim i swoim e-mailem otworzysz zestaw na każdym urządzeniu. 30-dniowa gwarancja zwrotu pieniędzy."
 }
