@@ -571,8 +571,79 @@ export const IDEAS = [
     tools: ['Instagram', 'Local wedding fairs', 'Hitched and wedding directories'] },
   { name: 'Car servicing pick-up and drop-off', kw: 'cars driving garage mot errands busy people', price: 30, unit: 'run', monthly: false, hrs: 1.5, cost: 3,
     sell: 'You collect a customer\'s car, take it to their chosen garage for its service or MOT, and bring it back, so they don\'t lose half a day. Get insurance that covers you driving other people\'s cars.', who: 'Busy workers, parents and older drivers without a lift home from the garage.',
-    tools: ['Nextdoor', 'Local garages', 'Facebook local groups'] },
+    tools: ['Nextdoor', 'Local garages', 'Facebook local groups'] },  { name: 'Chimney sweeping', kw: 'chimney sweep wood burner fireplace trades homes', price: 70, unit: 'sweep', monthly: false, hrs: 1.25, cost: 15,
+    sell: 'You sweep chimneys and flues for homes with open fires and wood burners, check the flue draws properly, and leave a sweeping certificate that insurers often ask for. Train on a recognised chimney sweep course and carry public liability insurance.', who: 'Homeowners with open fires or wood burners, especially before winter.',
+    tools: ['Nextdoor', 'Facebook local groups', 'Google Business Profile'] },
+  { name: 'Lawn feeding and scarifying rounds', kw: 'lawns grass garden outdoors seasonal rounds', price: 35, unit: 'visit', monthly: false, hrs: 0.75, cost: 6,
+    sell: 'You visit gardens four or five times a year to feed the lawn, treat moss and weeds, scarify and aerate in autumn, and overseed bare patches, so the grass stays thick and green. Follow the label on every lawn product you use.', who: 'Homeowners who mow their own lawn but want it to look better.',
+    tools: ['Nextdoor', 'Leaflets', 'Google Business Profile'] },
+  { name: 'Seasonal tyre swaps at home', kw: 'cars tyres wheels mobile mechanics seasonal', price: 40, unit: 'swap', monthly: false, hrs: 0.75, cost: 4,
+    sell: 'You visit customers at home to swap their winter and summer wheels, check tyre pressures and tread, tighten wheel nuts to the right torque, and store the spare set if they have no room. Carry motor trade insurance.', who: 'Drivers in colder areas who run winter tyres, and families with no space to store a second set.',
+    tools: ['Facebook local groups', 'Nextdoor', 'Calendly (free)'] },
+  { name: 'Child car seat fitting checks', kw: 'parents babies cars safety fitting', price: 30, unit: 'check', monthly: false, hrs: 0.6, cost: 2,
+    sell: 'You visit parents to check their child car seat is the right one for the child\'s size and is fitted correctly in their car, and show them how to fit it themselves. Train on a recognised car seat fitting course and always follow the seat maker\'s manual.', who: 'Expecting parents, new parents and grandparents with a second car seat.',
+    tools: ['Local baby groups', 'Instagram', 'Facebook local groups'] },
+  { name: 'Sign language taster classes', kw: 'sign language deaf teaching classes communication', price: 12, unit: 'person', monthly: false, hrs: 0.2, cost: 1,
+    sell: 'You run friendly beginner sessions in your local sign language for workplaces, schools and community groups, covering greetings, fingerspelling and everyday phrases. You need a recognised sign language qualification to teach it.', who: 'Workplaces, schools, parents and anyone with a deaf friend or relative.',
+    tools: ['Eventbrite', 'Local libraries and community centres', 'LinkedIn'] },
+  { name: 'Baby massage classes', kw: 'babies parents classes wellbeing baby groups', price: 10, unit: 'person', monthly: false, hrs: 0.25, cost: 1,
+    sell: 'You run calm weekly baby massage courses in a community hall, teaching parents gentle strokes and songs to soothe their baby and help them bond. Train on a recognised baby massage instructor course and carry insurance.', who: 'Parents on parental leave with babies under one year old.',
+    tools: ['Local baby groups', 'Facebook local groups', 'Eventbrite'] },
+  { name: 'Science parties for kids', kw: 'kids parties science entertainment experiments', price: 180, unit: 'party', monthly: false, hrs: 4, cost: 25,
+    sell: 'You bring a kit of safe, messy experiments to children\'s birthday parties: slime, fizzing rockets, colour-changing potions and dry-ice-free bubble clouds, with every child making something to take home. Get a background check for working with children and carry public liability insurance.', who: 'Parents of 5 to 10 year olds planning a birthday party.',
+    tools: ['Facebook local groups', 'Instagram', 'Local schools and nurseries'] },
+  { name: 'Drama classes for kids', kw: 'drama theatre acting kids classes performing arts', price: 8, unit: 'child', monthly: false, hrs: 0.15, cost: 1,
+    sell: 'You run weekly after-school drama clubs with games, improvisation and short scenes, building to a small show for families at the end of each term. Get a background check for working with children and carry insurance.', who: 'Parents of shy or lively 6 to 14 year olds.',
+    tools: ['Local schools', 'Facebook local groups', 'Local libraries and community centres'] },
+  { name: 'School holiday activity camps', kw: 'kids holidays childcare activities sports crafts', price: 30, unit: 'camp day', monthly: false, hrs: 0.6, cost: 2,
+    sell: 'You run day camps in the school holidays at a hired hall or school, mixing sport, crafts and games so working parents have reliable cover. You need background checks for every helper, first aid training and insurance, and some countries need you to register as a childcare provider.', who: 'Working parents of 5 to 11 year olds during school holidays.',
+    tools: ['Local schools', 'Facebook local groups', 'Eventbrite'] },
+  { name: 'Grassroots football refereeing', kw: 'football soccer sport referee weekends', price: 35, unit: 'match', monthly: false, hrs: 2, cost: 3,
+    sell: 'You referee youth and adult amateur football matches at weekends and on weekday evenings, paid a fee per match by the league or clubs. Take your national football association\'s referee course first; it is often cheap or free.', who: 'Local youth leagues, Sunday leagues and five-a-side clubs that are short of referees.',
+    tools: ['Your county football association', 'Local league websites', 'WhatsApp'] },
+  { name: 'YouTube thumbnail design', kw: 'design youtube creators graphics online', price: 25, unit: 'thumbnail', monthly: false, hrs: 0.6, cost: 0,
+    sell: 'You design bold, readable thumbnails for YouTube creators, with clear faces, short text and strong colour, and offer two versions so they can test which gets more clicks. Only use photos and fonts the creator owns or has the right to use.', who: 'Small and mid-sized YouTube channels posting every week.',
+    tools: ['Canva free', 'Photopea (free)', 'X and YouTube creator communities'] },
+  { name: 'Song mixing and mastering for musicians', kw: 'music audio mixing recording bands', price: 90, unit: 'song', monthly: false, hrs: 3, cost: 10,
+    sell: 'You take the recorded parts of a song from a band or solo artist, balance and polish them into a finished mix, then master it so it sounds loud and clear on streaming services. Offer two rounds of changes.', who: 'Independent bands, singer-songwriters and rappers releasing their own music.',
+    tools: ['Reaper (cheap licence)', 'SoundBetter', 'Instagram'] },
+  { name: 'Menu design for cafés and restaurants', kw: 'design menus restaurants cafes print hospitality', price: 150, unit: 'menu', monthly: false, hrs: 5, cost: 0,
+    sell: 'You redesign menus for cafés, pubs and takeaways so they are easy to read, show allergen information clearly, and steer people towards the dishes that make the most money, then arrange the printing.', who: 'Independent cafés, pubs and takeaways with tired or hard-to-read menus.',
+    tools: ['Canva free', 'Local print shops', 'Instagram'] },
+  { name: 'Community magazine with local adverts', kw: 'publishing magazine advertising local writing sales', price: 60, unit: 'advert', monthly: true, hrs: 0.5, cost: 0,
+    sell: 'You publish a free monthly magazine for your neighbourhood with local news, events and puzzles, delivered through letterboxes, and pay for it by selling advert spaces to local businesses. Print costs come out of the advert money, so sell enough adverts before each issue goes to print.', who: 'Local trades, shops, cafés and services that want to reach nearby homes.',
+    tools: ['Canva free', 'Local print shops', 'Nextdoor'] },
+  { name: 'Soy candles and wax melts', kw: 'candles crafts handmade gifts home fragrance', price: 18, unit: 'candle', monthly: false, hrs: 0.3, cost: 5,
+    sell: 'You hand-pour scented soy candles and wax melts in reusable jars and sell them online and at craft markets, with seasonal scents for Christmas and gift sets. Put the safety warnings your country requires on every label.', who: 'Gift buyers, home decor fans and local gift shops.',
+    tools: ['Etsy', 'Instagram', 'Local craft markets'] },
+  { name: 'Bird boxes and feeders', kw: 'woodwork wildlife garden birds handmade', price: 30, unit: 'box', monthly: false, hrs: 1, cost: 8,
+    sell: 'You build sturdy wooden bird boxes, bat boxes and feeders from untreated timber, with the right hole sizes for common garden birds, and sell them online, at garden centres and at markets.', who: 'Gardeners, nature lovers, schools and people buying gifts for grandparents.',
+    tools: ['Etsy', 'Local garden centres', 'Facebook Marketplace'] },
+  { name: 'Mobility scooter and wheelchair servicing', kw: 'mobility repairs older people disability servicing mechanics', price: 60, unit: 'service', monthly: false, hrs: 1.25, cost: 10,
+    sell: 'You visit people at home to service mobility scooters and wheelchairs: check batteries, brakes, tyres and wiring, fix small faults and tell them honestly when a part needs a specialist. Carry public liability insurance.', who: 'Older people, disabled people and care homes with scooters and powered chairs.',
+    tools: ['Local community centres', 'Nextdoor', 'Facebook local groups'] },
+  { name: 'Clock repairs and servicing', kw: 'clocks repairs antiques mechanics restoration', price: 120, unit: 'clock', monthly: false, hrs: 5, cost: 20,
+    sell: 'You clean, oil and repair mechanical clocks such as mantel clocks, wall clocks and grandfather clocks, and visit homes to set up and regulate grandfather clocks after a move.', who: 'Families with inherited clocks, antique shops and people who have just moved house.',
+    tools: ['Local antique shops', 'Facebook local groups', 'Google Business Profile'] },
+  { name: 'Picture framing', kw: 'framing art prints photos craft retail', price: 45, unit: 'frame', monthly: false, hrs: 1, cost: 15,
+    sell: 'You make made-to-measure frames with card mounts for prints, photos, certificates and kids\' artwork, and frame sports shirts and medals in deep box frames.', who: 'Home owners, local artists, graduates and sports fans.',
+    tools: ['Instagram', 'Local artists and galleries', 'Facebook Marketplace'] },
+  { name: 'Lash extensions at home', kw: 'beauty lashes mobile salon', price: 50, unit: 'set', monthly: false, hrs: 2, cost: 8,
+    sell: 'You apply eyelash extensions in clients\' homes or a home studio, then do refills every two to three weeks. Train on an accredited lash course, patch test every new client, and carry beauty insurance.', who: 'Women who want lashes for holidays, weddings or every day.',
+    tools: ['Instagram', 'Booksy', 'Facebook local groups'] },
 ];
+
+// Plural of a unit such as 'child', 'party', 'class seat' or 'item sold'.
+const IRREGULAR = { child: 'children', person: 'people', loaf: 'loaves' };
+const pluralWord = w => IRREGULAR[w] || (/(s|x|z|ch|sh)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's');
+export const pluralUnit = u => {
+  const words = u.split(' ');
+  if (/^(hundred|thousand)$/.test(words[0])) return u; // 'thousand leaflets' is already plural
+  // 'child per session', 'minute of audio', 'client a month', 'item sold': the first word is the counted one
+  const at = words.length > 1 && (words[words.length - 1] === 'sold' || ['per', 'of', 'a'].includes(words[1])) ? 0 : words.length - 1;
+  words[at] = pluralWord(words[at]);
+  return words.join(' ');
+};
 
 const round = n => { const m = n >= 1000 ? 50 : n >= 100 ? 10 : 1; return Math.max(m, Math.round(n / m) * m); };
 
@@ -608,7 +679,7 @@ export function libraryPlan({ cur, sym, money, hours, target, skills, avoid, use
       { item: i.monthly ? `Monthly plan (per ${i.unit})` : `One ${i.unit}`, price: f(price) + (i.monthly ? '/month' : ''), note: 'Your main income' },
       { item: 'Bundle of 5, paid up front', price: f(price * 4.5), note: 'Brings cash in early' },
     ],
-    unitsNeeded: `${units} ${i.unit}${units === 1 ? '' : 's'}${i.monthly ? '' : ' a month'}`,
+    unitsNeeded: `${units} ${units === 1 ? i.unit : pluralUnit(i.unit)}${i.monthly ? '' : ' a month'}`,
     maths: `${units} × ${f(price)}${per} = ${f(units * price)} a month. That takes about ${Math.round(need)} hours a month, and you have about ${Math.round(cap)} at ${hours} hours a day${need > cap ? ', so you will need to raise prices or get help to reach the full target' : ''}.`,
     target,
     mainPrice: price,

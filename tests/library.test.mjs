@@ -41,3 +41,20 @@ test('library: no two ideas describe the same thing word for word', () => {
 test('library: holds no more than 300 ideas', () => {
   assert.ok(IDEAS.length <= 300, `Library has ${IDEAS.length} ideas; the cap is 300`);
 });
+
+test('library: unit plurals read naturally', async () => {
+  const { pluralUnit } = await import('../functions/api/_library.js');
+  assert.equal(pluralUnit('child'), 'children');
+  assert.equal(pluralUnit('person'), 'people');
+  assert.equal(pluralUnit('party'), 'parties');
+  assert.equal(pluralUnit('class'), 'classes');
+  assert.equal(pluralUnit('weekly box'), 'weekly boxes');
+  assert.equal(pluralUnit('item sold'), 'items sold');
+  assert.equal(pluralUnit('class seat'), 'class seats');
+  assert.equal(pluralUnit('day'), 'days');
+  assert.equal(pluralUnit('client'), 'clients');
+  assert.equal(pluralUnit('child per session'), 'children per session');
+  assert.equal(pluralUnit('minute of audio'), 'minutes of audio');
+  assert.equal(pluralUnit('thousand leaflets'), 'thousand leaflets');
+  assert.equal(pluralUnit('loaf'), 'loaves');
+});
