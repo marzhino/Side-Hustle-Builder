@@ -24,7 +24,7 @@ textarea{min-height:130px;resize:vertical}
 .note{background:color-mix(in srgb,var(--line) 30%,transparent);padding:12px 14px;margin:14px 0}
 footer.bottom{border-top:2px solid var(--ink);padding:22px 0 90px;font-size:14px;color:var(--soft)}
 footer.bottom .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;max-width:1180px}
-footer.bottom a{color:var(--soft)}
+footer.bottom a{color:var(--soft);display:inline-block;padding:6px 2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 html[data-look=bold]{color-scheme:dark;--paper:#160733;--ink:#f7f1ff;--soft:#bcaee6;--card:#22104a;--line:#4a2f8a;--stamp:#ff6b5b;--pen:#c6ff3d;--rad:22px;--head:Sora,system-ui,sans-serif}
